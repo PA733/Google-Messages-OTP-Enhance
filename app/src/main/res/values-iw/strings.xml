@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">זיהוי קודים בהודעות</string>
+    <string name="description">זיהוי קודי אימות בשפות נוספות ב-Google Messages.</string>
+    <string name="title">קודי אימות</string>
+    <string name="intro">הבחירה תחול על הודעות חדשות. אין צורך להפעיל מחדש את האפליקציה.</string>
+    <string name="connected">פעיל ב-Google Messages</string>
+    <string name="missing">יש להפעיל את המודול עבור Google Messages ב-LSPosed ואז לפתוח מחדש את Google Messages.</string>
+    <string name="connecting">מתבצעת בדיקה של LSPosed…</string>
+    <string name="notifications_only">הבחירה חלה רק על התראות. באפליקציית Google Messages ימשיכו לחול הכללים המקוריים.</string>
+    <string name="notifications">הצעות להעתקת קודים בהתראות של Google Messages</string>
+    <string name="notification_detail">אם המערכת לא מציעה להעתיק, ייעשה שימוש בכללים שנבחרו. כדי להעתיק יש להקיש על ההצעה.</string>
+    <string name="notification_setup">יש להפעיל את המודול עבור Android System Intelligence ב־LSPosed ולהפעיל מחדש את הטלפון.</string>
+    <string name="notification_native">כדי לקבל הצעות נוספות להעתקה, יש לבחור ב־2FHey או בתוסף.</string>
+    <string name="notification_twofhey">זיהוי קודים בעברית, בסינית ובשפות נוספות.</string>
+    <string name="system_only">הצעות המערכת בלבד</string>
+    <string name="notification_unsupported">הצעות נוספות להעתקה לא זמינות במכשיר או בגרסה האלה.</string>
+    <string name="built_in">אפשרויות מובנות</string>
+    <string name="twofhey">\u200F2FHey</string>
+    <string name="default_label">ברירת מחדל</string>
+    <string name="twofhey_desc">זיהוי קודים בעברית, בסינית ובשפות נוספות. אם לא נמצא קוד, מתבצעת בדיקה לפי הכללים של Google Messages.</string>
+    <string name="native_name">\u200FGoogle Messages</string>
+    <string name="native_desc">שימוש בכללים המקוריים של Google Messages בלבד.</string>
+    <string name="plugins">תוספים</string>
+    <string name="empty">אין תוספים תואמים מותקנים.</string>
+    <string name="privacy">התוספים מספקים מילות מפתח בלבד. ההודעות והקודים שלך לא נשלחים אליהם.</string>
+    <string name="loading">הכללים נטענים…</string>
+    <string name="failed">לא ניתן לטעון את התוסף. הבחירה הקודמת נשארה בתוקף.</string>
+    <string name="write_error">לא ניתן לשמור את הבחירה. יש לפתוח מחדש את האפליקציה ולנסות שוב.</string>
+    <string name="snapshot">כללים שמורים של תוסף</string>
+    <string name="snapshot_hint">התוסף הזה אינו זמין. הכללים השמורים יישארו בתוקף עד לבחירת אפשרות אחרת.</string>
+    <string name="credits">מידע ורישיונות</string>
+    <string name="about">זיהוי קודים בהודעות\n\nהכללים מבוססים על \u2066SoFriendly/2fhey (CC0 1.0)\u2069 ומותאמים לשפות נוספות.\n\nפותח באמצעות \u2066libxposed API 102\u2069 ו-DexKit.\n\nOTPHelper הוא תוסף אופציונלי המבוסס על \u2066jd1378/otphelper (AGPLv3)\u2069 ומותקן בנפרד.</string>
+</resources>

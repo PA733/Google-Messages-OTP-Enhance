@@ -1,0 +1,5 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<resources>
+    <string name="app_name">Wtyczka językowa OTPHelper</string>
+    <string name="description">Rozpoznaje kody m.in. w języku polskim, fińskim, chińskim i perskim.</string>
+</resources>

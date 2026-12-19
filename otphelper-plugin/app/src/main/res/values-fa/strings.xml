@@ -1,0 +1,5 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<resources>
+    <string name="app_name">افزونهٔ زبان OTPHelper</string>
+    <string name="description">کدهای تأیید را در پیام‌های فارسی، چینی، لهستانی، فنلاندی و زبان‌های دیگر تشخیص می‌دهد.</string>
+</resources>

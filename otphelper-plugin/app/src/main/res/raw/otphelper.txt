@@ -1,0 +1,129 @@
+otp-language/1
+word	OTP
+word	one time password
+word	one-time password
+word	verification code
+word	security code
+word	kod
+word	kodu
+word	kodunuz
+word	şifreniz
+word	sifreniz
+word	kodi
+word	kods
+word	smsTAN
+word	mTAN
+word	codice
+word	Einmalkennwort
+word	vahvistuskoodi
+word	kertakäyttökoodisi
+word	kod autoryzacji
+word	kod weryfikacyjny
+word	contraseña
+word	código
+word	codigo
+word	el siguiente PIN
+word	код
+word	код подтверждения
+word	пароль
+word	parol dlya podtverzhdeniya
+word	کد
+word	رمز
+word	کد تایید
+word	کد تأیید
+word	رمز یکبار مصرف
+word	رمز پویا
+word	شناسه تایید
+word	הקוד
+word	קוד
+word	קוד האימות
+word	סיסמה
+word	doğrulama kodunuz
+word	codice di verifica
+word	Bestätigungscode
+word	Sicherheitscode
+word	vahvistuskoodisi
+word	kertakäyttökoodi
+word	kod autoryzacyjny
+word	kod potwierdzenia
+word	código de verificación
+word	código de verificação
+word	code de vérification
+word	одноразовый пароль
+word	رمز یکبارمصرف
+word	رمز التحقق
+word	رمز التحقق الخاص بك
+word	सत्यापन कोड
+word	mã xác thực
+word	kode verifikasi
+word	kod pengesahan
+word	doğrulama kodu
+inline	验证码
+inline	校验码
+inline	动态密码
+inline	驗證碼
+inline	識別碼
+inline	認證碼
+inline	認証番号
+inline	認証コード
+inline	ワンタイムパスワード
+inline	인증번호
+inline	动态码
+inline	验证密码
+inline	动态口令
+inline	動態密碼
+inline	校驗碼
+inline	動態碼
+inline	確認コード
+inline	인증 번호
+inline	인증코드
+inline	รหัสยืนยัน
+join	是
+join	为
+join	為
+join	is
+join	ist
+join	lautet
+join	to
+join	on
+join	es
+join	は
+join	는
+join	입니다
+join	شما
+join	שלך
+join	هو
+join	은
+join	est
+join	é
+join	è
+join	của bạn là
+join	anda
+join	anda adalah
+join	คือ
+join	है
+join	שלך הוא
+reverse	is your
+reverse	是您的
+reverse	是您的登录
+reverse	为您的
+reverse	您的
+reverse	ваш
+reverse	הוא
+reverse	on
+ignore	تخفیف
+ignore	takhfif
+ignore	اشتباه وارد شده
+ignore	RatingCode
+ignore	vscode
+ignore	versionCode
+ignore	unicode
+ignore	discount code
+ignore	fancode
+ignore	barcode
+ignore	codex
+ignore	发票验证码
+ignore	發票驗證碼
+currency	USD
+currency	EUR
+currency	GBP

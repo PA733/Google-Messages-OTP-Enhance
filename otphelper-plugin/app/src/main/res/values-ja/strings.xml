@@ -1,0 +1,5 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<resources>
+    <string name="app_name">OTPHelper 言語プラグイン</string>
+    <string name="description">中国語、ペルシャ語、ポーランド語、フィンランド語などの認証コードを認識します。</string>
+</resources>

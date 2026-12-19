@@ -1,0 +1,5 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<resources>
+    <string name="app_name">Plugin bahasa OTPHelper</string>
+    <string name="description">Mengenali kode dalam bahasa Mandarin, Persia, Polandia, Finlandia, dan bahasa lainnya.</string>
+</resources>

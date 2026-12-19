@@ -1,0 +1,5 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<resources>
+    <string name="app_name">Plugin linguistico OTPHelper</string>
+    <string name="description">Riconosce i codici in cinese, persiano, polacco, finlandese e altre lingue.</string>
+</resources>

@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">Codes SMS améliorés</string>
+    <string name="description">Permettez à Google Messages de reconnaître les codes de validation dans plus de langues.</string>
+    <string name="title">Codes de validation</string>
+    <string name="intro">Votre choix s’applique aux nouveaux messages, sans redémarrer l’application.</string>
+    <string name="connected">Activé pour Google Messages</string>
+    <string name="missing">Dans LSPosed, activez ce module pour Google Messages, puis rouvrez Google Messages.</string>
+    <string name="connecting">Vérification de LSPosed…</string>
+    <string name="notifications_only">Votre choix concerne uniquement les notifications. Google Messages conserve ses propres règles dans l’application.</string>
+    <string name="notifications">Proposer de copier les codes dans les notifications de Google Messages</string>
+    <string name="notification_detail">Si le système ne propose pas de copie, les règles choisies sont utilisées. Appuyez sur la suggestion pour copier.</string>
+    <string name="notification_setup">Activez ce module pour Android System Intelligence dans LSPosed, puis redémarrez votre téléphone.</string>
+    <string name="notification_native">Choisissez 2FHey ou un module complémentaire pour ajouter des suggestions de copie.</string>
+    <string name="notification_twofhey">Reconnaît les codes en français, en chinois et dans d’autres langues.</string>
+    <string name="system_only">Suggestions du système uniquement</string>
+    <string name="notification_unsupported">Les suggestions de copie supplémentaires sont indisponibles sur cet appareil ou cette version.</string>
+    <string name="built_in">Options intégrées</string>
+    <string name="twofhey">2FHey</string>
+    <string name="default_label">Par défaut</string>
+    <string name="twofhey_desc">Reconnaît les codes en français, en chinois et dans d’autres langues. Si nécessaire, utilise ensuite les règles de Google Messages.</string>
+    <string name="native_name">Google Messages</string>
+    <string name="native_desc">Utiliser uniquement les règles de Google Messages.</string>
+    <string name="plugins">Extensions</string>
+    <string name="empty">Aucune extension compatible installée.</string>
+    <string name="privacy">Les extensions fournissent des mots-clés. Elles ne reçoivent ni vos messages ni vos codes.</string>
+    <string name="loading">Chargement des règles…</string>
+    <string name="failed">Impossible de charger l’extension. Votre choix précédent reste actif.</string>
+    <string name="write_error">Impossible d’enregistrer votre choix. Rouvrez l’application et réessayez.</string>
+    <string name="snapshot">Règles d’extension enregistrées</string>
+    <string name="snapshot_hint">Cette extension est indisponible. Ses règles restent actives jusqu’à ce que vous choisissiez une autre option.</string>
+    <string name="credits">À propos et licences</string>
+    <string name="about">Codes SMS améliorés\n\nRègles adaptées de SoFriendly/2fhey (CC0 1.0) avec prise en charge de langues supplémentaires.\n\nDéveloppé avec libxposed API 102 et DexKit.\n\nOTPHelper est une extension facultative à installer séparément, basée sur jd1378/otphelper (AGPLv3).</string>
+</resources>

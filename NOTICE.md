@@ -1,0 +1,6 @@
+# 来源与许可
+
+- [SoFriendly/2fhey](https://github.com/SoFriendly/2fhey/tree/7a340a2280ae787a40ed95f225c6b1761223d860/TwoFHey/OTPKeywords) 提供语言词表和部分服务模板。保留的副本位于 [third_party/2fhey](third_party/2fhey)，附有 [CC0 1.0](third_party/2fhey/LICENSE)。`tools/import_2fhey.py` 将筛选后的词条转为 Java 常量，供本地匹配模板使用。项目与上游没有从属关系。
+- [libxposed API 102](https://github.com/libxposed/api) 为编译期接口。[libxposed service](https://github.com/libxposed/service) 用于框架设置通信。[DexKit 2.3.1](https://github.com/LuckyPray/DexKit/releases/tag/2.3.1) 用于 Android 配置方法定位。其他依赖包括 [Kotlin 标准库](https://github.com/JetBrains/kotlin)、[FlatBuffers](https://github.com/google/flatbuffers) 和 [Gradle Wrapper](https://github.com/gradle/gradle)。上游代码与二进制适用各自的许可。
+- [OTPHelper 插件](otphelper-plugin/README.md) 是另一个独立的 Android 应用。来源和修改见[插件说明](otphelper-plugin/NOTICE.md)，完整许可见 [AGPLv3](otphelper-plugin/LICENSE)。主模块的 Gradle 构建没有链接插件实现，两个 APK 通过公开的本地接口交换静态语言规则。
+- Google 信息及 Android System Intelligence 为 Google 提供的应用。ASI 适配参考 Android 17 的 [libtextclassifier 模型定义](https://android.googlesource.com/platform/external/libtextclassifier/+/refs/heads/android17-release/native/actions/actions_model.fbs)，在设备上用 [FlatBuffers Java](https://github.com/google/flatbuffers/tree/v23.5.26/java) 组合本机模型的元数据和用户选择的语言规则。发行包和源码归档不包含 Google 信息、ASI、ExtServices 的安装包、反编译代码、原始配置、模型或原生库。

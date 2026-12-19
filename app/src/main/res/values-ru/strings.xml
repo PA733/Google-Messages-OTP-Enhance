@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">Распознавание кодов из СМС</string>
+    <string name="description">Распознавайте коды подтверждения на разных языках в Google Сообщениях.</string>
+    <string name="title">Коды подтверждения</string>
+    <string name="intro">Выбор действует для новых сообщений. Перезапускать приложение не нужно.</string>
+    <string name="connected">Включено для Google Сообщений</string>
+    <string name="missing">В LSPosed включите модуль для Google Сообщений и заново откройте Google Сообщения.</string>
+    <string name="connecting">Проверка LSPosed…</string>
+    <string name="notifications_only">Ваш выбор касается только уведомлений. В приложении Google Сообщения действуют прежние правила.</string>
+    <string name="notifications">Предлагать копировать коды в уведомлениях Google Сообщений</string>
+    <string name="notification_detail">Если система не предлагает копирование, применяются выбранные правила. Чтобы скопировать код, нажмите на подсказку.</string>
+    <string name="notification_setup">Включите этот модуль для Android System Intelligence в LSPosed и перезагрузите телефон.</string>
+    <string name="notification_native">Выберите 2FHey или плагин, чтобы добавить подсказки для копирования.</string>
+    <string name="notification_twofhey">Распознаёт коды на русском, китайском и других языках.</string>
+    <string name="system_only">Только системные подсказки</string>
+    <string name="notification_unsupported">На этом устройстве или в этой версии дополнительные подсказки для копирования недоступны.</string>
+    <string name="built_in">Встроенные варианты</string>
+    <string name="twofhey">2FHey</string>
+    <string name="default_label">По умолчанию</string>
+    <string name="twofhey_desc">Распознаёт коды на русском, китайском и других языках. Если код не найден, применяются правила Google Сообщений.</string>
+    <string name="native_name">Google Сообщения</string>
+    <string name="native_desc">Использовать только стандартные правила Google Сообщений.</string>
+    <string name="plugins">Плагины</string>
+    <string name="empty">Совместимые плагины не установлены.</string>
+    <string name="privacy">Плагины предоставляют только ключевые слова. Им не передаются ваши сообщения и коды.</string>
+    <string name="loading">Загрузка правил…</string>
+    <string name="failed">Не удалось загрузить плагин. Предыдущий выбор остаётся в силе.</string>
+    <string name="write_error">Не удалось сохранить выбор. Заново откройте приложение и повторите попытку.</string>
+    <string name="snapshot">Сохранённые правила плагина</string>
+    <string name="snapshot_hint">Плагин недоступен. Сохранённые правила действуют, пока вы не выберете другой вариант.</string>
+    <string name="credits">О приложении и лицензии</string>
+    <string name="about">Распознавание кодов из СМС\n\nПравила основаны на SoFriendly/2fhey (CC0 1.0) и дополнены поддержкой других языков.\n\nИспользуются libxposed API 102 и DexKit.\n\nOTPHelper — необязательный плагин на основе jd1378/otphelper (AGPLv3). Устанавливается отдельно.</string>
+</resources>

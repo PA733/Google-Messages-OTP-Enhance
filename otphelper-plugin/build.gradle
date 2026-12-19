@@ -1,0 +1,10 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:9.2.1'
+    }
+}

@@ -1,0 +1,6 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<resources>
+    <string name="app_name">OTPHelper language plugin</string>
+    <string name="engine_name" translatable="false">OTPHelper</string>
+    <string name="description">Recognize codes in Chinese, Persian, Polish, Finnish and other languages.</string>
+</resources>

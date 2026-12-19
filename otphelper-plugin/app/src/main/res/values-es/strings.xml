@@ -1,0 +1,5 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<resources>
+    <string name="app_name">Complemento de idiomas de OTPHelper</string>
+    <string name="description">Reconoce códigos en chino, persa, polaco, finés y otros idiomas.</string>
+</resources>

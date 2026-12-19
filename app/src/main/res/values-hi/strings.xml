@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">एसएमएस कोड पहचान</string>
+    <string name="description">Google Messages में और भी भाषाओं के पुष्टि कोड पहचानें।</string>
+    <string name="title">पुष्टि कोड</string>
+    <string name="intro">आपकी पसंद नए मैसेज पर लागू होगी। ऐप को फिर से शुरू करने की ज़रूरत नहीं है।</string>
+    <string name="connected">Google Messages के लिए चालू है</string>
+    <string name="missing">LSPosed में Google Messages के लिए यह मॉड्यूल चालू करें। फिर Google Messages दोबारा खोलें।</string>
+    <string name="connecting">LSPosed की जाँच हो रही है…</string>
+    <string name="notifications_only">आपकी पसंद सिर्फ़ सूचनाओं पर लागू होती है। Google Messages ऐप में उसके अपने नियम लागू रहेंगे।</string>
+    <string name="notifications">Google Messages की सूचनाओं में कोड कॉपी करने का सुझाव दें</string>
+    <string name="notification_detail">सिस्टम में कॉपी का विकल्प न मिलने पर चुने हुए नियम आज़माए जाते हैं। कॉपी करने के लिए सुझाव पर टैप करें।</string>
+    <string name="notification_setup">LSPosed में Android System Intelligence के लिए यह मॉड्यूल चालू करें और फ़ोन रीस्टार्ट करें।</string>
+    <string name="notification_native">कॉपी करने के और सुझाव पाने के लिए 2FHey या कोई प्लगइन चुनें।</string>
+    <string name="notification_twofhey">हिंदी, चीनी और अन्य भाषाओं में कोड पहचानता है।</string>
+    <string name="system_only">सिर्फ़ सिस्टम के सुझाव</string>
+    <string name="notification_unsupported">इस डिवाइस या वर्शन पर कॉपी करने के अतिरिक्त सुझाव उपलब्ध नहीं हैं।</string>
+    <string name="built_in">पहले से मौजूद विकल्प</string>
+    <string name="twofhey">2FHey</string>
+    <string name="default_label">डिफ़ॉल्ट</string>
+    <string name="twofhey_desc">हिंदी, चीनी और अन्य भाषाओं में कोड पहचानता है। कोड नहीं मिलने पर Google Messages के नियम आज़माता है।</string>
+    <string name="native_name">Google Messages</string>
+    <string name="native_desc">सिर्फ़ Google Messages के मूल नियम इस्तेमाल करें।</string>
+    <string name="plugins">प्लगइन</string>
+    <string name="empty">कोई संगत प्लगइन इंस्टॉल नहीं है।</string>
+    <string name="privacy">प्लगइन सिर्फ़ कीवर्ड देते हैं। आपके मैसेज या कोड उन्हें नहीं भेजे जाते।</string>
+    <string name="loading">नियम लोड हो रहे हैं…</string>
+    <string name="failed">प्लगइन लोड नहीं हुआ। आपका पिछला विकल्प अब भी लागू है।</string>
+    <string name="write_error">आपकी पसंद सेव नहीं हुई। ऐप दोबारा खोलकर फिर कोशिश करें।</string>
+    <string name="snapshot">प्लगइन के सेव किए गए नियम</string>
+    <string name="snapshot_hint">यह प्लगइन उपलब्ध नहीं है। दूसरा विकल्प चुनने तक सेव किए गए नियम लागू रहेंगे।</string>
+    <string name="credits">ऐप और लाइसेंस की जानकारी</string>
+    <string name="about">एसएमएस कोड पहचान\n\nSoFriendly/2fhey (CC0 1.0) के नियमों में और भाषाओं के लिए सहायता जोड़ी गई है।\n\nlibxposed API 102 और DexKit से बनाया गया है।\n\nOTPHelper एक वैकल्पिक प्लगइन है। यह jd1378/otphelper (AGPLv3) पर आधारित है और अलग से इंस्टॉल होता है।</string>
+</resources>

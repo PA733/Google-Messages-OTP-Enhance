@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">信息验证码增强</string>
+    <string name="description">让 Google 信息识别更多语言的验证码。</string>
+    <string name="title">验证码识别</string>
+    <string name="intro">切换后从下一条短信开始生效，无需重启 Google 信息。</string>
+    <string name="connected">已为 Google 信息启用</string>
+    <string name="missing">请在 LSPosed 中为 Google 信息启用此模块，然后重新打开 Google 信息。</string>
+    <string name="connecting">正在检查 LSPosed…</string>
+    <string name="notifications_only">以下选择只适用于通知。应用内仍使用 Google 信息原有的规则。</string>
+    <string name="notifications">在 Google 信息通知中补充复制建议</string>
+    <string name="notification_detail">系统未建议复制时，尝试使用所选规则。点按建议才会复制。</string>
+    <string name="notification_setup">请在 LSPosed 中为 Android System Intelligence 启用此模块，然后重启手机。</string>
+    <string name="notification_native">选择 2FHey 或插件后，才能补充复制建议。</string>
+    <string name="notification_twofhey">支持中文等多种语言。</string>
+    <string name="system_only">仅使用系统原有建议</string>
+    <string name="notification_unsupported">此设备或版本暂不支持在通知中补充复制建议。</string>
+    <string name="built_in">内置选项</string>
+    <string name="twofhey">2FHey</string>
+    <string name="default_label">默认</string>
+    <string name="twofhey_desc">支持中文等多种语言。找不到验证码时，再尝试 Google 信息的原有规则。</string>
+    <string name="native_name">Google 信息</string>
+    <string name="native_desc">仅使用 Google 信息自带的识别规则。</string>
+    <string name="plugins">外部插件</string>
+    <string name="empty">尚未安装兼容的插件。</string>
+    <string name="privacy">插件只提供词表，不会收到短信或验证码。</string>
+    <string name="loading">正在加载规则…</string>
+    <string name="failed">无法加载此插件，已保留之前的选择。</string>
+    <string name="write_error">无法保存选择，请重新打开应用后重试。</string>
+    <string name="snapshot">已保存的插件规则</string>
+    <string name="snapshot_hint">此插件暂不可用。已保存的规则会继续生效，直到你切换识别方式。</string>
+    <string name="credits">关于与许可</string>
+    <string name="about">信息验证码增强\n\n识别规则改编自 SoFriendly/2fhey（CC0 1.0），并增加了对更多语言的支持。\n\n使用 libxposed API 102 和 DexKit 构建。\n\nOTPHelper 是可单独安装的插件，改编自 jd1378/otphelper（AGPLv3）。</string>
+</resources>

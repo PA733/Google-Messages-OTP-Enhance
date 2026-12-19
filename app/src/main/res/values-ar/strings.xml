@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">تحسين رموز الرسائل</string>
+    <string name="description">تعرّف على رموز التحقق بمزيد من اللغات في «رسائل Google».</string>
+    <string name="title">رموز التحقق</string>
+    <string name="intro">يسري اختيارك على الرسائل الجديدة دون الحاجة إلى إعادة تشغيل التطبيق.</string>
+    <string name="connected">مفعّل لتطبيق «رسائل Google»</string>
+    <string name="missing">فعِّل هذه الوحدة لتطبيق «رسائل Google» في LSPosed، ثم افتح «رسائل Google» من جديد.</string>
+    <string name="connecting">جارٍ التحقّق من LSPosed…</string>
+    <string name="notifications_only">ينطبق اختيارك على الإشعارات فقط. يظل تطبيق رسائل Google يستخدم قواعده الخاصة.</string>
+    <string name="notifications">اقتراح نسخ الرموز في إشعارات رسائل Google</string>
+    <string name="notification_detail">تُستخدم القواعد المحددة إذا لم يقترح النظام النسخ. انقر على الاقتراح لنسخ الرمز.</string>
+    <string name="notification_setup">فعّل هذه الوحدة لتطبيق Android System Intelligence في LSPosed، ثم أعِد تشغيل هاتفك.</string>
+    <string name="notification_native">اختر 2FHey أو إضافة لتفعيل اقتراحات النسخ الإضافية.</string>
+    <string name="notification_twofhey">يتعرّف على الرموز بالعربية والصينية ولغات أخرى.</string>
+    <string name="system_only">اقتراحات النظام فقط</string>
+    <string name="notification_unsupported">لا تتوفّر اقتراحات نسخ إضافية على هذا الجهاز أو الإصدار.</string>
+    <string name="built_in">الخيارات المدمجة</string>
+    <string name="twofhey">\u200F2FHey</string>
+    <string name="default_label">افتراضي</string>
+    <string name="twofhey_desc">يتعرّف على الرموز بالعربية والصينية ولغات أخرى. إذا لم يعثر على رمز، يجرّب قواعد «رسائل Google».</string>
+    <string name="native_name">رسائل Google</string>
+    <string name="native_desc">استخدام القواعد الأصلية لتطبيق «رسائل Google» فقط.</string>
+    <string name="plugins">الإضافات</string>
+    <string name="empty">لم يتم تثبيت أي إضافات متوافقة.</string>
+    <string name="privacy">توفّر الإضافات كلمات مفتاحية فقط، ولا تتلقّى رسائلك أو رموزك.</string>
+    <string name="loading">جارٍ تحميل القواعد…</string>
+    <string name="failed">تعذّر تحميل الإضافة. لا يزال اختيارك السابق ساريًا.</string>
+    <string name="write_error">تعذّر حفظ اختيارك. افتح التطبيق من جديد وحاول مرة أخرى.</string>
+    <string name="snapshot">قواعد الإضافة المحفوظة</string>
+    <string name="snapshot_hint">هذه الإضافة غير متاحة. تظل القواعد المحفوظة سارية إلى أن تختار خيارًا آخر.</string>
+    <string name="credits">حول التطبيق والتراخيص</string>
+    <string name="about">تحسين رموز الرسائل\n\nقواعد مقتبسة من \u2066SoFriendly/2fhey (CC0 1.0)\u2069 مع دعم لغات إضافية.\n\nتم التطوير باستخدام \u2066libxposed API 102\u2069 وDexKit.\n\nإضافة OTPHelper اختيارية ومبنية على \u2066jd1378/otphelper (AGPLv3)\u2069، ويمكن تثبيتها بشكل منفصل.</string>
+</resources>

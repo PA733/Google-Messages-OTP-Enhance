@@ -1,0 +1,5 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<resources>
+    <string name="app_name">ปลั๊กอินภาษาของ OTPHelper</string>
+    <string name="description">ตรวจหารหัสยืนยันในข้อความภาษาจีน เปอร์เซีย โปแลนด์ ฟินแลนด์ และภาษาอื่น ๆ</string>
+</resources>

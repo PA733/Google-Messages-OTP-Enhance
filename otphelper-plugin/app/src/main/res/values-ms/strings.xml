@@ -1,0 +1,5 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<resources>
+    <string name="app_name">Pemalam bahasa OTPHelper</string>
+    <string name="description">Mengecam kod dalam bahasa Cina, Parsi, Poland, Finland dan bahasa lain.</string>
+</resources>

@@ -1,0 +1,6 @@
+gradlew text eol=lf
+gradlew.bat text eol=crlf
+*.java text eol=lf
+*.xml text eol=lf
+*.txt text eol=lf
+*.jar binary

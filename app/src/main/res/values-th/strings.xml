@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">การตรวจหารหัส SMS</string>
+    <string name="description">ให้ Google Messages ตรวจหารหัสยืนยันได้ในภาษาที่หลากหลายขึ้น</string>
+    <string name="title">รหัสยืนยัน</string>
+    <string name="intro">ตัวเลือกนี้จะมีผลกับข้อความใหม่โดยไม่ต้องเปิดแอปอีกครั้ง</string>
+    <string name="connected">เปิดใช้กับ Google Messages แล้ว</string>
+    <string name="missing">เปิดใช้โมดูลนี้กับ Google Messages ใน LSPosed แล้วเปิด Google Messages อีกครั้ง</string>
+    <string name="connecting">กำลังตรวจสอบ LSPosed…</string>
+    <string name="notifications_only">ตัวเลือกนี้มีผลกับการแจ้งเตือนเท่านั้น แอป Google Messages ยังคงใช้กฎเดิม</string>
+    <string name="notifications">แนะนำให้คัดลอกรหัสในการแจ้งเตือนของ Google Messages</string>
+    <string name="notification_detail">ใช้กฎที่เลือกเมื่อระบบไม่มีตัวเลือกให้คัดลอก แตะคำแนะนำเพื่อคัดลอก</string>
+    <string name="notification_setup">เปิดใช้งานโมดูลนี้สำหรับ Android System Intelligence ใน LSPosed แล้วรีสตาร์ทโทรศัพท์</string>
+    <string name="notification_native">เลือก 2FHey หรือปลั๊กอินเพื่อเพิ่มคำแนะนำในการคัดลอก</string>
+    <string name="notification_twofhey">รองรับภาษาไทย ภาษาจีน และภาษาอื่น ๆ</string>
+    <string name="system_only">เฉพาะคำแนะนำของระบบ</string>
+    <string name="notification_unsupported">อุปกรณ์หรือเวอร์ชันนี้ไม่รองรับคำแนะนำเพิ่มเติมในการคัดลอก</string>
+    <string name="built_in">ตัวเลือกในตัว</string>
+    <string name="twofhey">2FHey</string>
+    <string name="default_label">ค่าเริ่มต้น</string>
+    <string name="twofhey_desc">รองรับภาษาไทย ภาษาจีน และภาษาอื่น ๆ หากไม่พบรหัส จะลองใช้กฎของ Google Messages</string>
+    <string name="native_name">Google Messages</string>
+    <string name="native_desc">ใช้เฉพาะกฎเดิมของ Google Messages</string>
+    <string name="plugins">ปลั๊กอิน</string>
+    <string name="empty">ยังไม่ได้ติดตั้งปลั๊กอินที่ใช้ร่วมกันได้</string>
+    <string name="privacy">ปลั๊กอินให้เฉพาะรายการคำสำคัญ โดยจะไม่ได้รับข้อความหรือรหัสของคุณ</string>
+    <string name="loading">กำลังโหลดกฎ…</string>
+    <string name="failed">โหลดปลั๊กอินไม่ได้ ตัวเลือกเดิมยังคงมีผล</string>
+    <string name="write_error">บันทึกตัวเลือกไม่ได้ โปรดเปิดแอปอีกครั้งแล้วลองใหม่</string>
+    <string name="snapshot">กฎของปลั๊กอินที่บันทึกไว้</string>
+    <string name="snapshot_hint">ปลั๊กอินนี้ไม่พร้อมใช้งาน กฎที่บันทึกไว้จะยังคงมีผลจนกว่าคุณจะเลือกตัวเลือกอื่น</string>
+    <string name="credits">เกี่ยวกับและใบอนุญาต</string>
+    <string name="about">การตรวจหารหัส SMS\n\nปรับกฎจาก SoFriendly/2fhey (CC0 1.0) ให้รองรับภาษาเพิ่มเติม\n\nพัฒนาด้วย libxposed API 102 และ DexKit\n\nOTPHelper เป็นปลั๊กอินเสริมที่ติดตั้งแยกต่างหาก โดยพัฒนาจาก jd1378/otphelper (AGPLv3)</string>
+</resources>

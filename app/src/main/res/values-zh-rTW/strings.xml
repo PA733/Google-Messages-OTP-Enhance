@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">訊息驗證碼增強</string>
+    <string name="description">讓 Google 訊息辨識更多語言的驗證碼。</string>
+    <string name="title">驗證碼辨識</string>
+    <string name="intro">切換後從下一封簡訊開始生效，無須重新啟動 Google 訊息。</string>
+    <string name="connected">已為 Google 訊息啟用</string>
+    <string name="missing">請在 LSPosed 中為 Google 訊息啟用此模組，然後重新開啟 Google 訊息。</string>
+    <string name="connecting">正在檢查 LSPosed…</string>
+    <string name="notifications_only">以下選擇僅適用於通知。應用程式內仍使用 Google 訊息原有的規則。</string>
+    <string name="notifications">在 Google 訊息通知中增加複製建議</string>
+    <string name="notification_detail">系統未建議複製時，會嘗試使用所選規則。輕觸建議才會複製。</string>
+    <string name="notification_setup">請在 LSPosed 中為 Android System Intelligence 啟用此模組，然後重新啟動手機。</string>
+    <string name="notification_native">選擇 2FHey 或外掛程式後，才能增加複製建議。</string>
+    <string name="notification_twofhey">支援中文等多種語言。</string>
+    <string name="system_only">僅使用系統原有的建議</string>
+    <string name="notification_unsupported">這個裝置或版本暫不支援在通知中增加複製建議。</string>
+    <string name="built_in">內建選項</string>
+    <string name="twofhey">2FHey</string>
+    <string name="default_label">預設</string>
+    <string name="twofhey_desc">支援中文等多種語言。若未辨識出驗證碼，會再套用 Google 訊息原有的規則。</string>
+    <string name="native_name">Google 訊息</string>
+    <string name="native_desc">僅使用 Google 訊息內建的辨識規則。</string>
+    <string name="plugins">外掛程式</string>
+    <string name="empty">尚未安裝相容的外掛程式。</string>
+    <string name="privacy">外掛程式只提供詞庫，不會收到簡訊或驗證碼。</string>
+    <string name="loading">正在載入規則…</string>
+    <string name="failed">無法載入此外掛程式，已保留原本的選擇。</string>
+    <string name="write_error">無法儲存選擇，請重新開啟應用程式後再試。</string>
+    <string name="snapshot">已儲存的外掛程式規則</string>
+    <string name="snapshot_hint">此外掛程式目前無法使用。已儲存的規則會繼續生效，直到你切換辨識方式。</string>
+    <string name="credits">關於與授權</string>
+    <string name="about">訊息驗證碼增強\n\n辨識規則改編自 SoFriendly/2fhey（CC0 1.0），並新增了更多語言支援。\n\n使用 libxposed API 102 和 DexKit 建置。\n\nOTPHelper 是可另行安裝的外掛程式，改編自 jd1378/otphelper（AGPLv3）。</string>
+</resources>

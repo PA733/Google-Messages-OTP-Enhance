@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">تشخیص کد پیامک</string>
+    <string name="description">با Google Messages کدهای تأیید را به زبان‌های بیشتری تشخیص دهید.</string>
+    <string name="title">کدهای تأیید</string>
+    <string name="intro">انتخاب شما برای پیام‌های جدید اعمال می‌شود. نیازی به راه‌اندازی دوباره برنامه نیست.</string>
+    <string name="connected">برای Google Messages فعال است</string>
+    <string name="missing">این ماژول را در LSPosed برای Google Messages فعال کنید و Google Messages را دوباره باز کنید.</string>
+    <string name="connecting">در حال بررسی LSPosed…</string>
+    <string name="notifications_only">انتخاب شما فقط برای اعلان‌ها است. Google Messages در برنامه همچنان از قواعد خود استفاده می‌کند.</string>
+    <string name="notifications">پیشنهاد کپی کد در اعلان‌های Google Messages</string>
+    <string name="notification_detail">اگر سیستم گزینهٔ کپی را نشان ندهد، از قواعد انتخابی استفاده می‌شود. برای کپی روی پیشنهاد بزنید.</string>
+    <string name="notification_setup">در LSPosed این ماژول را برای Android System Intelligence فعال کنید و گوشی را دوباره راه‌اندازی کنید.</string>
+    <string name="notification_native">برای افزودن پیشنهادهای کپی، 2FHey یا یک افزونه را انتخاب کنید.</string>
+    <string name="notification_twofhey">کدها را به زبان چینی و زبان‌های دیگر تشخیص می‌دهد.</string>
+    <string name="system_only">فقط پیشنهادهای سیستم</string>
+    <string name="notification_unsupported">پیشنهادهای بیشتر برای کپی در این دستگاه یا نسخه در دسترس نیست.</string>
+    <string name="built_in">گزینه‌های داخلی</string>
+    <string name="twofhey">\u200F2FHey</string>
+    <string name="default_label">پیش‌فرض</string>
+    <string name="twofhey_desc">کدها را به زبان چینی و زبان‌های دیگر تشخیص می‌دهد. اگر کدی پیدا نشود، قواعد Google Messages را هم بررسی می‌کند.</string>
+    <string name="native_name">\u200FGoogle Messages</string>
+    <string name="native_desc">فقط از قواعد اصلی Google Messages استفاده شود.</string>
+    <string name="plugins">افزونه‌ها</string>
+    <string name="empty">هیچ افزونه سازگاری نصب نشده است.</string>
+    <string name="privacy">افزونه‌ها فقط واژه‌های کلیدی را فراهم می‌کنند و پیام‌ها یا کدهای شما را دریافت نمی‌کنند.</string>
+    <string name="loading">در حال بارگیری قواعد…</string>
+    <string name="failed">افزونه بارگیری نشد. انتخاب قبلی شما همچنان فعال است.</string>
+    <string name="write_error">انتخاب شما ذخیره نشد. برنامه را دوباره باز کنید و مجدداً امتحان کنید.</string>
+    <string name="snapshot">قواعد ذخیره‌شده افزونه</string>
+    <string name="snapshot_hint">این افزونه در دسترس نیست. تا وقتی گزینه دیگری انتخاب نکنید، قواعد ذخیره‌شده فعال می‌مانند.</string>
+    <string name="credits">درباره برنامه و مجوزها</string>
+    <string name="about">تشخیص کد پیامک\n\nقواعد برگرفته از \u2066SoFriendly/2fhey (CC0 1.0)\u2069 با پشتیبانی از زبان‌های بیشتر.\n\nساخته‌شده با \u2066libxposed API 102\u2069 و DexKit.\n\nافزونه اختیاری OTPHelper بر پایه \u2066jd1378/otphelper (AGPLv3)\u2069 ساخته شده و جداگانه نصب می‌شود.</string>
+</resources>

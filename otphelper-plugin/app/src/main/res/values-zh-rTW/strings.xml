@@ -1,0 +1,5 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<resources>
+    <string name="app_name">OTPHelper 驗證碼外掛程式</string>
+    <string name="description">可辨識中文、波斯文、波蘭文、芬蘭文等多種語言的驗證碼。</string>
+</resources>

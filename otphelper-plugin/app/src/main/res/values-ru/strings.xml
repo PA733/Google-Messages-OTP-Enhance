@@ -1,0 +1,5 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<resources>
+    <string name="app_name">Языковой плагин OTPHelper</string>
+    <string name="description">Распознаёт коды на китайском, персидском, польском, финском и других языках.</string>
+</resources>

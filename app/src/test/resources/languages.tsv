@@ -1,0 +1,88 @@
+# language, expected digits after host normalization (or - for no match), synthetic text
+zh	314159	【示例】您的登录验证码为314159，5分钟内有效，请勿泄露。
+zh	0123	验证码：0123
+zh	31415926	您的验证码是 31415926。
+zh	314159	【示例】校验码：314159，5分钟内有效。
+zh	314159	动态密码:314159，交易金额 88.00 元
+zh	314159	卡号尾号 8888，动态密码是【314159】，5分钟内有效。
+zh	314159	【验证码】314159
+zh	314159	本次验证码为： 314159
+zh	314159	验证码（OTP）: 314159
+zh	314159	验证码 OTP: 314159
+zh	314159	验证码如下：314159。
+zh	314159	验证码　314 159，不要提供给他人。
+zh	314159	校验码「314-159」有效期 3 分钟。
+zh	314159	验证码：​314159
+zh	314159	【验证密码】314159，5分钟内有效。
+zh	314159	314159 是您的验证码。
+zh	314159	G-314159 是您的 Example 验证码。
+zh	314159	【示例】314159（登录验证码），5分钟内有效
+zh	314159	【示例】314159为您本次提交【个人设置】业务的验证码。
+zh	314159	【示例】(314159) 您的示例账号验证码
+zh	314159	314159（示例账号安全验证），请勿泄露。
+zh	314159	【示例】314159短信登录验证码，5分钟内有效。
+zh	314159	【示例】314159，短信验证码5分钟内有效。
+zh	314159	您的订单号为 11112222，验证码为314159，3分钟内有效。
+zh	314159	验证码有效期为5分钟，本次验证码为314159。
+zh-Hant	314159	您的驗證碼是 314159。
+zh-Hant	314159	【範例】動態密碼為【314159】。
+zh-Hant	314159	314159 為您的登入驗證碼
+zh-Hant	314159	簡訊確認碼：314159，請勿轉發。
+en	314159	Your verification code is 314159.
+en	314159	OTP：314159
+en	３１４１５９	Your verification code is ３１４１５９.
+en	314159	【示例】Verification code：314159，5分钟内有效。
+ja	314159	認証コードは314159です。
+ja	314159	【例】確認コード： 314159
+ja	314159	ワンタイムパスワードは「314159」です。
+ko	314159	[인증번호] 인증 번호는 314159입니다.
+ko	314159	인증코드: 314159
+de	314159	Ihr Bestätigungscode lautet 314159.
+de	314159	314159 ist Ihr Sicherheitscode.
+fr	314159	Votre code de vérification est 314159.
+fr	314159	314159 est votre code de confirmation.
+es	314159	Tu código de verificación es 314159.
+es	314159	314159 es tu código de seguridad.
+pt	314159	Seu código de verificação é 314159.
+pt	314159	314159 é o seu código de confirmação.
+it	314159	Il tuo codice di verifica è 314159.
+ru	314159	Ваш код подтверждения: 314159.
+tr	314159	Doğrulama kodunuz: 314159.
+vi	314159	Mã xác thực của bạn là 314159.
+id	314159	Kode verifikasi Anda adalah 314159.
+ms	314159	Kod pengesahan anda: 314159.
+th	314159	รหัสยืนยันของคุณคือ 314159
+hi	३१४१५९	आपका सत्यापन कोड है ३१४१५९
+ar	٣١٤١٥٩	رمز التحقق الخاص بك هو ٣١٤١٥٩
+he	314159	קוד האימות שלך הוא 314159
+negative	-	314159
+negative	-	【示例】您的订单编号为314159，稍后可查询。
+negative	-	【快递】取件码：314159，有效期3天
+negative	-	取餐码:314159。请勿泄露验证码。
+negative	-	发票验证码: 314159
+negative	-	客服不会索要验证码，客服电话 4001234567。
+negative	-	验证码有效期为5分钟，请联系 12345
+negative	-	请勿向他人泄露验证码。卡号尾号 3141。
+negative	-	验证码:123
+negative	-	验证码：123456789
+negative	-	验证码 12345678901
+negative	-	验证码 1234.56元
+negative	-	验证码 2026-12-19
+negative	-	验证码 123456秒后失效
+negative	-	验证码 123 456 789
+negative	-	验证码 123-456-789
+negative	-	验证码 123456ABCDE
+negative	-	订单号码 123456，短信验证码已发送。
+negative	-	订单号：314159，您的验证码已过期
+negative	-	Your order number is 314159.
+negative	-	Your code reference is 314159
+negative	-	Promo code: 314159
+negative	-	hOTP:314159
+negative	-	OTP 1234-5678-9012
+negative	-	アイテム番号は314159です。
+negative	-	주문번호는 314159입니다.
+negative	-	Código postal: 314159
+negative	-	早上 10:20 收到验证码申请，请确认是否本人操作。
+zh	A3CD5K	【示例】登录验证码：A3CD5K，请勿泄露
+negative	-	验证码：STOP2END
+negative	-	https://example.invalid/?otp=314159

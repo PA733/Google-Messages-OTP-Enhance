@@ -1,0 +1,5 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<resources>
+    <string name="app_name">Tiện ích ngôn ngữ OTPHelper</string>
+    <string name="description">Nhận diện mã xác minh bằng tiếng Trung, tiếng Ba Tư, tiếng Ba Lan, tiếng Phần Lan và các ngôn ngữ khác.</string>
+</resources>

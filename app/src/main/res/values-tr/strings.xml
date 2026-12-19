@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">Gelişmiş SMS kodları</string>
+    <string name="description">Google Mesajlar’ın daha fazla dilde doğrulama kodu tanımasını sağlayın.</string>
+    <string name="title">Doğrulama kodları</string>
+    <string name="intro">Seçiminiz yeni mesajlara uygulanır. Uygulamayı yeniden başlatmanız gerekmez.</string>
+    <string name="connected">Google Mesajlar için etkin</string>
+    <string name="missing">LSPosed’da bu modülü Google Mesajlar için etkinleştirin ve Google Mesajlar’ı yeniden açın.</string>
+    <string name="connecting">LSPosed kontrol ediliyor…</string>
+    <string name="notifications_only">Seçiminiz yalnızca bildirimler için geçerlidir. Google Mesajlar uygulamasında mevcut kurallar kullanılmaya devam eder.</string>
+    <string name="notifications">Google Mesajlar bildirimlerinde kodları kopyalamayı öner</string>
+    <string name="notification_detail">Sistem kopyalama seçeneği sunmadığında seçilen kurallar kullanılır. Kopyalamak için öneriye dokunun.</string>
+    <string name="notification_setup">LSPosed içinde Android System Intelligence için bu modülü etkinleştirin ve telefonunuzu yeniden başlatın.</string>
+    <string name="notification_native">Kopyalama önerileri eklemek için 2FHey veya bir eklenti seçin.</string>
+    <string name="notification_twofhey">Türkçe, Çince ve diğer dillerdeki kodları tanır.</string>
+    <string name="system_only">Yalnızca sistem önerileri</string>
+    <string name="notification_unsupported">Bu cihazda veya sürümde ek kopyalama önerileri kullanılamıyor.</string>
+    <string name="built_in">Yerleşik seçenekler</string>
+    <string name="twofhey">2FHey</string>
+    <string name="default_label">Varsayılan</string>
+    <string name="twofhey_desc">Türkçe, Çince ve diğer dillerdeki kodları tanır. Kod bulunamazsa Google Mesajlar’ın kuralları uygulanır.</string>
+    <string name="native_name">Google Mesajlar</string>
+    <string name="native_desc">Yalnızca Google Mesajlar’ın kendi kurallarını kullanın.</string>
+    <string name="plugins">Eklentiler</string>
+    <string name="empty">Yüklü uyumlu eklenti yok.</string>
+    <string name="privacy">Eklentiler yalnızca anahtar kelimeleri sağlar. Mesajlarınız ve kodlarınız eklentilere gönderilmez.</string>
+    <string name="loading">Kurallar yükleniyor…</string>
+    <string name="failed">Eklenti yüklenemedi. Önceki seçiminiz hâlâ geçerli.</string>
+    <string name="write_error">Seçiminiz kaydedilemedi. Uygulamayı yeniden açıp tekrar deneyin.</string>
+    <string name="snapshot">Kayıtlı eklenti kuralları</string>
+    <string name="snapshot_hint">Bu eklenti kullanılamıyor. Başka bir seçenek belirleyene kadar kayıtlı kurallar etkin kalır.</string>
+    <string name="credits">Hakkında ve lisanslar</string>
+    <string name="about">Gelişmiş SMS kodları\n\nSoFriendly/2fhey (CC0 1.0) kuralları daha fazla dili destekleyecek şekilde uyarlandı.\n\nlibxposed API 102 ve DexKit ile geliştirildi.\n\nOTPHelper, jd1378/otphelper (AGPLv3) tabanlı, ayrı olarak yüklenen isteğe bağlı bir eklentidir.</string>
+</resources>

@@ -1,0 +1,5 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<resources>
+    <string name="app_name">OTPHelper 验证码插件</string>
+    <string name="description">支持识别中文、波斯语、波兰语和芬兰语等多种语言的验证码。</string>
+</resources>

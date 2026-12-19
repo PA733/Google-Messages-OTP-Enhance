@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">Codici SMS avanzati</string>
+    <string name="description">Consenti a Google Messaggi di riconoscere i codici di verifica in più lingue.</string>
+    <string name="title">Codici di verifica</string>
+    <string name="intro">La scelta si applica ai nuovi messaggi senza riavviare l’app.</string>
+    <string name="connected">Attivo per Google Messaggi</string>
+    <string name="missing">In LSPosed, attiva questo modulo per Google Messaggi e riapri Google Messaggi.</string>
+    <string name="connecting">Verifica di LSPosed…</string>
+    <string name="notifications_only">La scelta vale solo per le notifiche. Google Messaggi continua a usare le proprie regole nell’app.</string>
+    <string name="notifications">Suggerisci di copiare i codici nelle notifiche di Google Messaggi</string>
+    <string name="notification_detail">Se il sistema non propone di copiare, vengono usate le regole scelte. Tocca il suggerimento per copiare.</string>
+    <string name="notification_setup">Attiva questo modulo per Android System Intelligence in LSPosed, poi riavvia il telefono.</string>
+    <string name="notification_native">Scegli 2FHey o un plug-in per aggiungere suggerimenti di copia.</string>
+    <string name="notification_twofhey">Riconosce i codici in italiano, cinese e altre lingue.</string>
+    <string name="system_only">Solo suggerimenti di sistema</string>
+    <string name="notification_unsupported">I suggerimenti di copia aggiuntivi non sono disponibili su questo dispositivo o questa versione.</string>
+    <string name="built_in">Opzioni integrate</string>
+    <string name="twofhey">2FHey</string>
+    <string name="default_label">Predefinito</string>
+    <string name="twofhey_desc">Riconosce i codici in italiano, cinese e altre lingue. Se non trova un codice, prova le regole di Google Messaggi.</string>
+    <string name="native_name">Google Messaggi</string>
+    <string name="native_desc">Usa solo le regole originali di Google Messaggi.</string>
+    <string name="plugins">Plugin</string>
+    <string name="empty">Nessun plugin compatibile installato.</string>
+    <string name="privacy">I plugin forniscono solo parole chiave. Non ricevono i tuoi messaggi o codici.</string>
+    <string name="loading">Caricamento delle regole…</string>
+    <string name="failed">Impossibile caricare il plugin. La scelta precedente rimane attiva.</string>
+    <string name="write_error">Impossibile salvare la scelta. Riapri l’app e riprova.</string>
+    <string name="snapshot">Regole salvate del plugin</string>
+    <string name="snapshot_hint">Questo plugin non è disponibile. Le regole salvate rimangono attive finché non scegli un’altra opzione.</string>
+    <string name="credits">Informazioni e licenze</string>
+    <string name="about">Codici SMS avanzati\n\nRegole adattate da SoFriendly/2fhey (CC0 1.0) con il supporto per altre lingue.\n\nSviluppato con libxposed API 102 e DexKit.\n\nOTPHelper è un plugin facoltativo basato su jd1378/otphelper (AGPLv3) che si installa separatamente.</string>
+</resources>

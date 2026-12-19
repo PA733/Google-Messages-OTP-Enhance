@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">Códigos SMS mejorados</string>
+    <string name="description">Permite que Mensajes de Google reconozca códigos de verificación en más idiomas.</string>
+    <string name="title">Códigos de verificación</string>
+    <string name="intro">Tu elección se aplica a los mensajes nuevos sin reiniciar la aplicación.</string>
+    <string name="connected">Activado para Mensajes de Google</string>
+    <string name="missing">Activa este módulo para Mensajes de Google en LSPosed y vuelve a abrir Mensajes de Google.</string>
+    <string name="connecting">Comprobando LSPosed…</string>
+    <string name="notifications_only">Tu selección solo se aplica a las notificaciones. Mensajes de Google mantiene sus propias reglas en la aplicación.</string>
+    <string name="notifications">Sugerir copiar códigos en las notificaciones de Mensajes de Google</string>
+    <string name="notification_detail">Si el sistema no ofrece la opción de copiar, se usan las reglas elegidas. Toca la sugerencia para copiar.</string>
+    <string name="notification_setup">Activa este módulo para Android System Intelligence en LSPosed y reinicia el teléfono.</string>
+    <string name="notification_native">Elige 2FHey o un complemento para añadir sugerencias de copia.</string>
+    <string name="notification_twofhey">Reconoce códigos en español, chino y otros idiomas.</string>
+    <string name="system_only">Solo sugerencias del sistema</string>
+    <string name="notification_unsupported">Este dispositivo o versión no admite sugerencias adicionales para copiar códigos.</string>
+    <string name="built_in">Opciones integradas</string>
+    <string name="twofhey">2FHey</string>
+    <string name="default_label">Predeterminado</string>
+    <string name="twofhey_desc">Reconoce códigos en español, chino y otros idiomas. Si no encuentra un código, prueba las reglas de Mensajes de Google.</string>
+    <string name="native_name">Mensajes de Google</string>
+    <string name="native_desc">Usar solo las reglas originales de Mensajes de Google.</string>
+    <string name="plugins">Complementos</string>
+    <string name="empty">No hay complementos compatibles instalados.</string>
+    <string name="privacy">Los complementos solo proporcionan palabras clave. Nunca reciben tus mensajes ni tus códigos.</string>
+    <string name="loading">Cargando reglas…</string>
+    <string name="failed">No se ha podido cargar el complemento. Se mantiene tu elección anterior.</string>
+    <string name="write_error">No se ha podido guardar tu elección. Vuelve a abrir la aplicación e inténtalo de nuevo.</string>
+    <string name="snapshot">Reglas guardadas del complemento</string>
+    <string name="snapshot_hint">Este complemento no está disponible. Sus reglas seguirán activas hasta que elijas otra opción.</string>
+    <string name="credits">Información y licencias</string>
+    <string name="about">Códigos SMS mejorados\n\nReglas adaptadas de SoFriendly/2fhey (CC0 1.0) con soporte para más idiomas.\n\nCreado con libxposed API 102 y DexKit.\n\nOTPHelper es un complemento opcional basado en jd1378/otphelper (AGPLv3) que se instala por separado.</string>
+</resources>

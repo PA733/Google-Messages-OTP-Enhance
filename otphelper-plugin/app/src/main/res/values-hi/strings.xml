@@ -1,0 +1,5 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<resources>
+    <string name="app_name">OTPHelper भाषा प्लगइन</string>
+    <string name="description">चीनी, फ़ारसी, पोलिश, फ़िनिश और अन्य भाषाओं के मैसेज में पुष्टि कोड पहचानता है।</string>
+</resources>

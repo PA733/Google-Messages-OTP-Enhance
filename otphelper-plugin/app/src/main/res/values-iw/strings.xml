@@ -1,0 +1,5 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<resources>
+    <string name="app_name">תוסף השפות של OTPHelper</string>
+    <string name="description">מזהה קודי אימות בסינית, בפרסית, בפולנית, בפינית ובשפות נוספות.</string>
+</resources>

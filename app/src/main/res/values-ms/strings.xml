@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">Pengecaman Kod SMS</string>
+    <string name="description">Kenal pasti kod pengesahan dalam lebih banyak bahasa di Google Messages.</string>
+    <string name="title">Kod pengesahan</string>
+    <string name="intro">Pilihan anda digunakan untuk mesej baharu tanpa perlu memulakan semula apl.</string>
+    <string name="connected">Diaktifkan untuk Google Messages</string>
+    <string name="missing">Aktifkan modul ini untuk Google Messages dalam LSPosed, kemudian buka semula Google Messages.</string>
+    <string name="connecting">Sedang menyemak LSPosed…</string>
+    <string name="notifications_only">Pilihan anda hanya digunakan untuk pemberitahuan. Google Messages terus menggunakan peraturan asal dalam apl.</string>
+    <string name="notifications">Cadangkan penyalinan kod dalam pemberitahuan Google Messages</string>
+    <string name="notification_detail">Gunakan peraturan pilihan jika sistem tidak menawarkan pilihan salin. Ketik cadangan untuk menyalin.</string>
+    <string name="notification_setup">Dayakan modul ini untuk Android System Intelligence dalam LSPosed, kemudian mulakan semula telefon.</string>
+    <string name="notification_native">Pilih 2FHey atau pemalam untuk menambah cadangan salin.</string>
+    <string name="notification_twofhey">Mengecam kod dalam bahasa Melayu, bahasa Cina dan bahasa lain.</string>
+    <string name="system_only">Cadangan sistem sahaja</string>
+    <string name="notification_unsupported">Cadangan salin tambahan tidak tersedia pada peranti atau versi ini.</string>
+    <string name="built_in">Pilihan terbina dalam</string>
+    <string name="twofhey">2FHey</string>
+    <string name="default_label">Lalai</string>
+    <string name="twofhey_desc">Mengecam kod dalam bahasa Melayu, bahasa Cina dan bahasa lain. Jika kod tidak ditemui, peraturan Google Messages akan digunakan.</string>
+    <string name="native_name">Google Messages</string>
+    <string name="native_desc">Gunakan peraturan asal Google Messages sahaja.</string>
+    <string name="plugins">Pemalam</string>
+    <string name="empty">Tiada pemalam serasi yang dipasang.</string>
+    <string name="privacy">Pemalam hanya membekalkan kata kunci. Mesej dan kod anda tidak dihantar kepada pemalam.</string>
+    <string name="loading">Sedang memuatkan peraturan…</string>
+    <string name="failed">Pemalam tidak dapat dimuatkan. Pilihan anda sebelum ini masih aktif.</string>
+    <string name="write_error">Pilihan tidak dapat disimpan. Buka semula apl dan cuba lagi.</string>
+    <string name="snapshot">Peraturan pemalam yang disimpan</string>
+    <string name="snapshot_hint">Pemalam ini tidak tersedia. Peraturan yang disimpan kekal aktif sehingga anda membuat pilihan lain.</string>
+    <string name="credits">Perihal dan lesen</string>
+    <string name="about">Pengecaman Kod SMS\n\nPeraturan disesuaikan daripada SoFriendly/2fhey (CC0 1.0) dengan sokongan bahasa tambahan.\n\nDibina dengan libxposed API 102 dan DexKit.\n\nOTPHelper ialah pemalam pilihan berasaskan jd1378/otphelper (AGPLv3) yang dipasang secara berasingan.</string>
+</resources>

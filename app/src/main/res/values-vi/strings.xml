@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">Nhận diện mã SMS</string>
+    <string name="description">Giúp Google Tin nhắn nhận diện mã xác minh bằng nhiều ngôn ngữ hơn.</string>
+    <string name="title">Mã xác minh</string>
+    <string name="intro">Lựa chọn áp dụng cho tin nhắn mới mà không cần khởi động lại ứng dụng.</string>
+    <string name="connected">Đã bật cho Google Tin nhắn</string>
+    <string name="missing">Bật mô-đun này cho Google Tin nhắn trong LSPosed, rồi mở lại Google Tin nhắn.</string>
+    <string name="connecting">Đang kiểm tra LSPosed…</string>
+    <string name="notifications_only">Lựa chọn này chỉ áp dụng cho thông báo. Google Tin nhắn vẫn dùng quy tắc riêng trong ứng dụng.</string>
+    <string name="notifications">Đề xuất sao chép mã trong thông báo của Google Tin nhắn</string>
+    <string name="notification_detail">Dùng quy tắc đã chọn khi hệ thống không đề xuất sao chép. Nhấn vào đề xuất để sao chép.</string>
+    <string name="notification_setup">Bật mô-đun này cho Android System Intelligence trong LSPosed rồi khởi động lại điện thoại.</string>
+    <string name="notification_native">Chọn 2FHey hoặc một trình bổ trợ để thêm đề xuất sao chép.</string>
+    <string name="notification_twofhey">Nhận diện mã bằng tiếng Việt, tiếng Trung và các ngôn ngữ khác.</string>
+    <string name="system_only">Chỉ dùng đề xuất của hệ thống</string>
+    <string name="notification_unsupported">Thiết bị hoặc phiên bản này không hỗ trợ đề xuất sao chép bổ sung.</string>
+    <string name="built_in">Tuỳ chọn có sẵn</string>
+    <string name="twofhey">2FHey</string>
+    <string name="default_label">Mặc định</string>
+    <string name="twofhey_desc">Nhận diện mã bằng tiếng Việt, tiếng Trung và các ngôn ngữ khác. Nếu không tìm thấy mã, ứng dụng sẽ thử quy tắc của Google Tin nhắn.</string>
+    <string name="native_name">Google Tin nhắn</string>
+    <string name="native_desc">Chỉ dùng quy tắc có sẵn của Google Tin nhắn.</string>
+    <string name="plugins">Trình bổ trợ</string>
+    <string name="empty">Chưa cài đặt trình bổ trợ tương thích nào.</string>
+    <string name="privacy">Trình bổ trợ chỉ cung cấp từ khoá và không nhận tin nhắn hay mã của bạn.</string>
+    <string name="loading">Đang tải quy tắc…</string>
+    <string name="failed">Không tải được trình bổ trợ. Lựa chọn trước đó vẫn có hiệu lực.</string>
+    <string name="write_error">Không lưu được lựa chọn. Hãy mở lại ứng dụng và thử lại.</string>
+    <string name="snapshot">Quy tắc đã lưu của trình bổ trợ</string>
+    <string name="snapshot_hint">Trình bổ trợ này không khả dụng. Quy tắc đã lưu vẫn có hiệu lực cho đến khi bạn chọn chế độ khác.</string>
+    <string name="credits">Giới thiệu và giấy phép</string>
+    <string name="about">Nhận diện mã SMS\n\nQuy tắc được điều chỉnh từ SoFriendly/2fhey (CC0 1.0) và hỗ trợ thêm nhiều ngôn ngữ.\n\nĐược phát triển bằng libxposed API 102 và DexKit.\n\nOTPHelper là trình bổ trợ tuỳ chọn dựa trên jd1378/otphelper (AGPLv3), được cài đặt riêng.</string>
+</resources>

@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">Messages OTP Enhance</string>
+    <string name="description">Let Google Messages recognize verification codes in more languages.</string>
+    <string name="title">Verification codes</string>
+    <string name="intro">Your choice applies to new messages. No restart needed.</string>
+    <string name="connected">Enabled for Google Messages</string>
+    <string name="missing">Enable this module for Google Messages in LSPosed, then reopen Google Messages.</string>
+    <string name="connecting">Checking LSPosed…</string>
+    <string name="notifications_only">Your selection applies only to notifications. Google Messages keeps its own rules in the app.</string>
+    <string name="notifications">Suggest copying codes in Google Messages notifications</string>
+    <string name="notification_detail">Use the selected rules when the system offers no copy option. Tap a suggestion to copy.</string>
+    <string name="notification_setup">Enable this module for Android System Intelligence in LSPosed, then restart your phone.</string>
+    <string name="notification_native">Choose 2FHey or a plugin to add copy suggestions.</string>
+    <string name="notification_twofhey">Recognizes codes in Chinese and other languages.</string>
+    <string name="system_only">System suggestions only</string>
+    <string name="notification_unsupported">Extra copy suggestions are unavailable on this device or version.</string>
+    <string name="built_in">Built-in options</string>
+    <string name="twofhey">2FHey</string>
+    <string name="default_label">Default</string>
+    <string name="twofhey_desc">Recognizes codes in Chinese and other languages. If needed, it also tries the rules in Google Messages.</string>
+    <string name="native_name">Google Messages</string>
+    <string name="native_desc">Use only the original Google Messages rules.</string>
+    <string name="plugins">Plugins</string>
+    <string name="empty">No compatible plugins installed.</string>
+    <string name="privacy">Plugins supply keywords only. They never receive your messages or codes.</string>
+    <string name="loading">Loading rules…</string>
+    <string name="failed">Could not load the plugin. Your previous choice is still active.</string>
+    <string name="write_error">Could not save your choice. Reopen the app and try again.</string>
+    <string name="snapshot">Saved plugin rules</string>
+    <string name="snapshot_hint">This plugin is unavailable. Its saved rules stay active until you choose another option.</string>
+    <string name="credits">About and licenses</string>
+    <string name="about">Messages OTP Enhance\n\nRules adapted from SoFriendly/2fhey (CC0 1.0) with additional language support.\n\nBuilt with libxposed API 102 and DexKit.\n\nOTPHelper is an optional, separate plugin based on jd1378/otphelper (AGPLv3).</string>
+</resources>

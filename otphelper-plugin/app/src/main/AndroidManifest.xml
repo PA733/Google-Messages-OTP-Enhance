@@ -1,0 +1,21 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <application android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:icon="@drawable/ic_language_plugin"
+        android:supportsRtl="true"
+        android:label="@string/app_name"
+        android:description="@string/description">
+        <!-- Any app may request the public vocabulary already included in the APK.
+             No access to SMS, notifications or private storage is provided. -->
+        <service android:name=".RulesService" android:exported="true"
+            tools:ignore="ExportedService"
+            android:label="@string/engine_name"
+            android:description="@string/description">
+            <intent-filter>
+                <action android:name="com.ypemc.messagesotpenhance.action.LANGUAGE_RULES" />
+            </intent-filter>
+        </service>
+    </application>
+</manifest>

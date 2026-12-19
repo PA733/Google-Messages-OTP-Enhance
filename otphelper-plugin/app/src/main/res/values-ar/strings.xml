@@ -1,0 +1,5 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<resources>
+    <string name="app_name">إضافة اللغات لتطبيق OTPHelper</string>
+    <string name="description">تتعرّف على رموز التحقّق بالصينية والفارسية والبولندية والفنلندية ولغات أخرى.</string>
+</resources>

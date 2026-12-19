@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">Pengenal Kode SMS</string>
+    <string name="description">Kenali kode verifikasi dalam lebih banyak bahasa di Google Messages.</string>
+    <string name="title">Kode verifikasi</string>
+    <string name="intro">Pilihan Anda berlaku untuk pesan baru tanpa perlu memulai ulang aplikasi.</string>
+    <string name="connected">Aktif untuk Google Messages</string>
+    <string name="missing">Aktifkan modul ini untuk Google Messages di LSPosed, lalu buka kembali Google Messages.</string>
+    <string name="connecting">Memeriksa LSPosed…</string>
+    <string name="notifications_only">Pilihan Anda hanya berlaku untuk notifikasi. Google Messages tetap menggunakan aturannya sendiri di aplikasi.</string>
+    <string name="notifications">Sarankan penyalinan kode di notifikasi Google Messages</string>
+    <string name="notification_detail">Gunakan aturan yang dipilih jika sistem tidak menawarkan opsi salin. Ketuk saran untuk menyalin.</string>
+    <string name="notification_setup">Aktifkan modul ini untuk Android System Intelligence di LSPosed, lalu mulai ulang ponsel.</string>
+    <string name="notification_native">Pilih 2FHey atau plugin untuk menambahkan saran salin.</string>
+    <string name="notification_twofhey">Mengenali kode dalam bahasa Indonesia, Mandarin, dan bahasa lainnya.</string>
+    <string name="system_only">Hanya saran sistem</string>
+    <string name="notification_unsupported">Saran salin tambahan tidak tersedia di perangkat atau versi ini.</string>
+    <string name="built_in">Pilihan bawaan</string>
+    <string name="twofhey">2FHey</string>
+    <string name="default_label">Default</string>
+    <string name="twofhey_desc">Mengenali kode dalam bahasa Indonesia, Mandarin, dan bahasa lainnya. Jika kode tidak ditemukan, aturan Google Messages akan digunakan.</string>
+    <string name="native_name">Google Messages</string>
+    <string name="native_desc">Gunakan aturan bawaan Google Messages saja.</string>
+    <string name="plugins">Plugin</string>
+    <string name="empty">Belum ada plugin kompatibel yang terinstal.</string>
+    <string name="privacy">Plugin hanya menyediakan kata kunci. Pesan dan kode Anda tidak dikirim ke plugin.</string>
+    <string name="loading">Memuat aturan…</string>
+    <string name="failed">Plugin gagal dimuat. Pilihan sebelumnya tetap aktif.</string>
+    <string name="write_error">Pilihan gagal disimpan. Buka kembali aplikasi dan coba lagi.</string>
+    <string name="snapshot">Aturan plugin tersimpan</string>
+    <string name="snapshot_hint">Plugin ini tidak tersedia. Aturan yang disimpan tetap aktif hingga Anda memilih opsi lain.</string>
+    <string name="credits">Tentang aplikasi dan lisensi</string>
+    <string name="about">Pengenal Kode SMS\n\nAturan diadaptasi dari SoFriendly/2fhey (CC0 1.0) dengan dukungan bahasa tambahan.\n\nDibuat dengan libxposed API 102 dan DexKit.\n\nOTPHelper adalah plugin opsional berbasis jd1378/otphelper (AGPLv3) yang diinstal secara terpisah.</string>
+</resources>
