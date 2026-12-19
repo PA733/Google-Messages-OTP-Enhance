@@ -9,7 +9,7 @@
     <string name="notifications_only">以下选择只适用于通知。应用内仍使用 Google 信息原有的规则。</string>
     <string name="notifications">在 Google 信息通知中补充复制建议</string>
     <string name="notification_detail">系统未建议复制时，尝试使用所选规则。点按建议才会复制。</string>
-    <string name="notification_setup">请在 LSPosed 中为 Android System Intelligence 启用此模块，然后重启手机。</string>
+    <string name="notification_setup">请在 LSPosed 中为系统框架启用此模块，然后重启手机。</string>
     <string name="notification_native">选择 2FHey 或插件后，才能补充复制建议。</string>
     <string name="notification_twofhey">支持中文等多种语言。</string>
     <string name="system_only">仅使用系统原有建议</string>

@@ -9,7 +9,7 @@
     <string name="notifications_only">Pilihan Anda hanya berlaku untuk notifikasi. Google Messages tetap menggunakan aturannya sendiri di aplikasi.</string>
     <string name="notifications">Sarankan penyalinan kode di notifikasi Google Messages</string>
     <string name="notification_detail">Gunakan aturan yang dipilih jika sistem tidak menawarkan opsi salin. Ketuk saran untuk menyalin.</string>
-    <string name="notification_setup">Aktifkan modul ini untuk Android System Intelligence di LSPosed, lalu mulai ulang ponsel.</string>
+    <string name="notification_setup">Aktifkan modul ini untuk System Framework di LSPosed, lalu mulai ulang ponsel.</string>
     <string name="notification_native">Pilih 2FHey atau plugin untuk menambahkan saran salin.</string>
     <string name="notification_twofhey">Mengenali kode dalam bahasa Indonesia, Mandarin, dan bahasa lainnya.</string>
     <string name="system_only">Hanya saran sistem</string>

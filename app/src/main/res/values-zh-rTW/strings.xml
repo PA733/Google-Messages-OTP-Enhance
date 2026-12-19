@@ -9,7 +9,7 @@
     <string name="notifications_only">以下選擇僅適用於通知。應用程式內仍使用 Google 訊息原有的規則。</string>
     <string name="notifications">在 Google 訊息通知中增加複製建議</string>
     <string name="notification_detail">系統未建議複製時，會嘗試使用所選規則。輕觸建議才會複製。</string>
-    <string name="notification_setup">請在 LSPosed 中為 Android System Intelligence 啟用此模組，然後重新啟動手機。</string>
+    <string name="notification_setup">請在 LSPosed 中為系統框架啟用此模組，然後重新啟動手機。</string>
     <string name="notification_native">選擇 2FHey 或外掛程式後，才能增加複製建議。</string>
     <string name="notification_twofhey">支援中文等多種語言。</string>
     <string name="system_only">僅使用系統原有的建議</string>

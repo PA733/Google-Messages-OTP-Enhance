@@ -2,7 +2,7 @@
 
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Weverything"
-#include "../../../../../third_party/xdl/cpp/xdl.c"
+#include "xdl.c"
 #pragma clang diagnostic pop
 
 void *xdl_dsym_prefix(void *handle, const char *symbol, size_t *symbol_size) {

@@ -9,7 +9,7 @@
     <string name="notifications_only">הבחירה חלה רק על התראות. באפליקציית Google Messages ימשיכו לחול הכללים המקוריים.</string>
     <string name="notifications">הצעות להעתקת קודים בהתראות של Google Messages</string>
     <string name="notification_detail">אם המערכת לא מציעה להעתיק, ייעשה שימוש בכללים שנבחרו. כדי להעתיק יש להקיש על ההצעה.</string>
-    <string name="notification_setup">יש להפעיל את המודול עבור Android System Intelligence ב־LSPosed ולהפעיל מחדש את הטלפון.</string>
+    <string name="notification_setup">יש להפעיל את המודול עבור System Framework ב־LSPosed ולהפעיל מחדש את הטלפון.</string>
     <string name="notification_native">כדי לקבל הצעות נוספות להעתקה, יש לבחור ב־2FHey או בתוסף.</string>
     <string name="notification_twofhey">זיהוי קודים בעברית, בסינית ובשפות נוספות.</string>
     <string name="system_only">הצעות המערכת בלבד</string>

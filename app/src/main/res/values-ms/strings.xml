@@ -9,7 +9,7 @@
     <string name="notifications_only">Pilihan anda hanya digunakan untuk pemberitahuan. Google Messages terus menggunakan peraturan asal dalam apl.</string>
     <string name="notifications">Cadangkan penyalinan kod dalam pemberitahuan Google Messages</string>
     <string name="notification_detail">Gunakan peraturan pilihan jika sistem tidak menawarkan pilihan salin. Ketik cadangan untuk menyalin.</string>
-    <string name="notification_setup">Dayakan modul ini untuk Android System Intelligence dalam LSPosed, kemudian mulakan semula telefon.</string>
+    <string name="notification_setup">Dayakan modul ini untuk System Framework dalam LSPosed, kemudian mulakan semula telefon.</string>
     <string name="notification_native">Pilih 2FHey atau pemalam untuk menambah cadangan salin.</string>
     <string name="notification_twofhey">Mengecam kod dalam bahasa Melayu, bahasa Cina dan bahasa lain.</string>
     <string name="system_only">Cadangan sistem sahaja</string>

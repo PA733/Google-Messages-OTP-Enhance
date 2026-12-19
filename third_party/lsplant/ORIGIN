@@ -1,0 +1,10 @@
+Upstream: https://github.com/LSPosed/LSPlant
+License: LGPL-3.0-only (see LICENSE)
+Base revision: 35510e11ff50af206ff11d53fc6504318fe47d5a
+
+The JNI sources are flattened for this project's CMake build. The local copy
+removes the C++23 std module dependency for the Android NDK 29 toolchain and
+keeps the upstream Android 17 ART handling. DexBuilder under external/ is the
+upstream dependency bundled with LSPlant; its sources were adapted to the same
+NDK/CMake toolchain. See NOTICE.md and the upstream repositories for licensing
+and provenance.

@@ -1,35 +1,58 @@
 # Android 17 上 ASI 的 PCC 进程与模块加载
 
-2026-12-19 复核。**本机的 1.1.0 能在独立进程生成正确的复制建议，但尚未在提供通知建议的常驻 ASI 进程观察到模块生效。** 框架对 Private Compute Core（PCC）进程的兼容性是首要排查方向。现有证据不足以断言是哪一层拒绝了加载。
+2026-12-20 更新。PCC 方案不再让 LSPosed 直接注入 `com.google.android.as`：模块只声明 Google 信息和 **系统框架（`system`）** 两个静态作用域。`system_server` 在绑定 ASI 主用户 PCC 进程（本机 UID 30167）时，把模块 APK 作为 `splitSourceDirs` 挂入 ASI 的 `PathClassLoader`，随后由模块内的 `PccEntryFactory` 在 `AiaiApplication.onCreate()` 和任何 Service 创建前初始化 LSPlant，接管原来的 4 个方法拦截点。
 
-## 本机证据
+## 加载链路
 
-Pixel 11 Pro XL，Android 17（API 37），构建号 `CP4A.261205.008.B2`。ASI `17013181`、Google 信息 `331393100`、主模块 `1.1.0`。LSPosed `2.2.3 (7982)`、Zygisk Next `1.5.2 (864)`。后两项与检查当日的 [LSPosed 更新清单](https://lsposed.zip/update.json)和 [Zygisk Next 更新清单](https://lsposed.zip/zygisk-next/update.json)一致。
+1. **作用域**  
+   [scope.list](../app/src/main/resources/META-INF/xposed/scope.list) 只包含 `com.google.android.apps.messaging` 和 `system`。设置页按 `system` 判断通知增强是否已被 LSPosed 授权，旧版框架返回 `android` 时也兼容。
 
-| 观察点 | 实测结果 | 能说明什么 |
-|---|---|---|
-| 用户设置 | 两个宿主均已勾选，通知增强已开启，选中 OTPHelper | 已授权且选择了规则 |
-| Google 信息 | 主进程和 RCS 进程均报告插件规则就绪。与通知时间精确匹配的来信有 OTP 标记 | 应用内识别已触发。只确认标记存在，未检查验证码值 |
-| ASI 身份 | 包管理器登记 UID 为 10167。通知助理和文本分类器在同一个主进程，运行 UID 为 30167，系统标为 `ISOLATED`，安全域为 `pcc_component` | 处理通知的进程使用 PCC 身份 |
-| 模块运行状态 | 未发现本模块在该进程的适配器加载、规则就绪或失败记录，也没观察到补充模型的内存文件 | 没有证据表明补充模型在该进程生效。缺少日志无法区分框架未加载和模块提前返回 |
-| 系统界面 | 通知可见，应用自带三个操作，展开视图没有智能操作或智能回复 | 此条通知未显示复制建议。仅凭按钮缺失无法判断分类器具体返回了什么 |
+2. **system_server 侧定位目标**  
+   [SystemServerPcc.java](../app/src/main/java/com/ypemc/messagesotpenhance/SystemServerPcc.java) 在 `onSystemServerStarting()` 中 Hook 两个点：
+   - `ActivityManagerService.attachApplication(IApplicationThread, long)`：在目标进程调用 attach 的 Binder 线程上记录 `Binder.getCallingUid()`，仅当主用户且 `Process.isPrivateComputeCoreUid(uid)` 为真时设置线程局部目标；
+   - `IApplicationThread$Stub$Proxy.bindApplication(...)`：同一线程内、同一代理对象调用时，额外核对 `arg[0] == "com.google.android.as"`、包名一致、UID 与 `ApplicationInfo.pccUid` / `Process.getPrivateComputeCoreUidForAppUid()` 一致。其他进程直接 `proceed()`，不进入改写。
 
-Google 将[通知操作按钮](https://support.google.com/pixelphone/answer/12112173?hl=zh-Hans)列为 ASI 的功能。Android 17 的 [Process 定义](https://android.googlesource.com/platform/prebuilts/fullsdk/sources/+/refs/heads/androidx-main/android-37.0/android/os/Process.java#329)为 PCC 预留了单独的 UID 范围。包名相同、进程名相同，仍可能具有不同的运行身份。其他同包进程的日志不能证明服务所在进程已加载模块。
+3. **克隆与挂载**  
+   只有通过过滤的目标进程会拿到 `new ApplicationInfo(orig)` 克隆：
+   - 不修改 `sharedLibraryFiles`。Android 17 的 `LoadedApk.makePaths` 会跳过其中以 `.apk` 结尾的项（本机 framework.jar 已复核）。
+   - 确认 `!requestsIsolatedSplitLoading()` 后，把模块 APK 追加到 `splitSourceDirs`。`makePaths` 会把模块 DEX 加入 ASI 同一个 `PathClassLoader`，并把 `module.apk!/lib/<abi>` 加入 Native 搜索路径。
+   - 设置 `appComponentFactory = com.ypemc.messagesotpenhance.PccEntryFactory`；若 ASI 将来已有自定义工厂，原类名随引导参数传入并由 `PccEntryFactory` 委托所有工厂方法。
+   - 克隆 `arg[19]`（`coreSettings`）并写入匿名 Binder 与路径字符串；同时在克隆的 `ApplicationInfo.metaData` 中写入同一组引导值。`PccEntryFactory` 通过公开的 `ApplicationInfo.metaData` 读取，因为 Android 17 上反射访问 `ActivityThread.mCoreSettings` 会被 `SoonBlockedPrivateApi` 限制。`arg[19]` 仍保留完整的 `putBinder` 引导通道。
 
-## 社区与稳定版
+4. **PCC 入口与 LSPlant**  
+   [PccEntryFactory.java](../app/src/main/java/com/ypemc/messagesotpenhance/PccEntryFactory.java) 的 `instantiateApplication()` 在创建 `AiaiApplication` 之前调用 [PccBootstrap.java](../app/src/main/java/com/ypemc/messagesotpenhance/PccBootstrap.java)：
+   - `PccAsiRuntime` 实现 `AsiHooks.Runtime`，把 `hook` 委托给 [PccHooker.java](../app/src/main/java/com/ypemc/messagesotpenhance/PccHooker.java)；
+   - `PccHooker` 通过 `System.loadLibrary("otphook")` 从模块 APK 内原地加载 `libotphook.so`，不向 `dataDir` 解压 `.so` 或 `.dex`；
+   - `JNI_OnLoad` 用 xDL 解析 `libart.so` 的 `dynsym` / `symtab`，初始化 [LSPlant](../third_party/lsplant/ORIGIN)，静态链接 DexBuilder，使用 Dobby 做内联 Hook，并按 16 KiB 页对齐构建；
+   - 4 个拦截点仍由 [AsiLocator.java](../app/src/main/java/com/ypemc/messagesotpenhance/AsiLocator.java) 定位，[AsiHost.java](../app/src/main/java/com/ypemc/messagesotpenhance/AsiHost.java)、[AsiHooks.java](../app/src/main/java/com/ypemc/messagesotpenhance/AsiHooks.java)、[AsiRequestGuard.java](../app/src/main/java/com/ypemc/messagesotpenhance/AsiRequestGuard.java) 与独立测试体系保持复用；模块仍不读取短信正文、发件人或验证码值。
 
-- [Vector #1071 的讨论](https://github.com/JingMatrix/Vector/pull/1071)记录了 Pixel 10 Pro 在 Android 17 上的同类现象，涉及同一 ASI 包的主进程和迁移进程。作者报告在实验环境中用旧式模块观察到了主进程加载记录，系统设置也出现了通知整理功能。这是作者对另一项功能的验证，尚不能证明本项目所用的现代 API 102、规则加载和复制建议能一起工作。
-- 该提案于 2026-11-08 提交，12-19 由作者关闭，GitHub 显示未合并。查到的 [Vector 稳定版 v2.2](https://github.com/JingMatrix/Vector/releases/tag/v2.2) 发布于 08-04，早于该提案。
-- [Aevix #11](https://github.com/pingranQi/Aevix/pull/11)也涉及 PCC 进程与作用域，引用了同一个 Vector 提案，11-19 关闭且未合并。[PublicComputeServices #47](https://github.com/KieronQuinn/PublicComputeServices/pull/47) 和 [#48](https://github.com/KieronQuinn/PublicComputeServices/pull/48)同样引用该提案。不能把这些引用算成多次独立复现。
-- 本机运行的是 LSPosed。[2.2.3 发布记录](https://github.com/LSPosed/LSPosed/releases/tag/v2.2.3)及[变更日志](https://github.com/LSPosed/LSPosed/blob/docs/CHANGELOG.md)没有明确说明支持本场景。在上述项目公开的 issue、PR 和提交标题中，未找到可确认已发布此项支持的记录。其他项目的提案不能证明 LSPosed 的内部行为。未合并也不能排除以其他方式实现。
+5. **配置与模型跨进程通道**  
+   [PccModelBridge.java](../app/src/main/java/com/ypemc/messagesotpenhance/PccModelBridge.java) 是驻留在 `system_server` 的匿名 Binder：
+   - 第一次由 PCC 请求时才读取 LSPosed `RemotePreferences` 并注册监听，避免 `onSystemServerStarting` 过早读取到默认值；
+   - 在 `system_server` 内读取 ExtServices 的 `textclassifier/actions_suggestions.universal.model`，调用 [AsiModel.java](../app/src/main/java/com/ypemc/messagesotpenhance/AsiModel.java) 生成模型；
+   - 每次请求校验 `Binder.getCallingUid() == expectedPccUid`（主用户 PCC UID），通过后以 memfd（`ParcelFileDescriptor`）返回模型字节，并在偏好变化后通知 PCC 拉取新版本；只用匿名 Binder 传递配置与模型，不经过 LSPosed 服务。
 
-## 如何判断是否生效
+6. **异常与回退**  
+   找不到唯一 ASI 绑定、宿主开启隔离 split、反射核对失败、LSPlant 初始化失败或配置/模型构建出错时，不发布补充分类器，继续使用系统原有建议。`SharedPreferences` 读取、模型资产读取和模型生成都只记录状态或异常类名，不记录消息内容。
 
-1. **已选择作用域**。当前[设置页](../app/src/main/java/com/ypemc/messagesotpenhance/SettingsActivity.java)检查版本、作用域和用户选择。开关只能表示设置意图。
-2. **框架报告已加载**。[libxposed service 102 的运行目标查询](https://github.com/libxposed/service/blob/102.0.0/service/src/main/java/io/github/libxposed/service/XposedService.java#L255-L278)可用于区分当前模块的已加载进程和[已选作用域](https://github.com/libxposed/service/blob/102.0.0/service/src/main/java/io/github/libxposed/service/XposedService.java#L213-L225)。1.1.0 没有调用这一查询。框架不支持或服务不可用时，状态应记为未知。
-3. **适配器与规则已就绪**。还需要对应服务进程中的模块初始化和模型就绪证据。[入口](../app/src/main/java/com/ypemc/messagesotpenhance/MessagesModule.java)中有早于首次状态日志的返回条件，所以不能用“没有日志”单独判定框架故障。
-4. **界面结果**。[独立 ART 测试](../tools/asi/README.md)证明给定模型与分类库可配合工作。它模拟框架分发，无法检验 PCC 内的模块加载。实际按钮还受系统筛选和显示条件影响。
+7. **启动稳定性**  
+   - `onSystemServerStarting` 可能早于系统上下文就绪，且模块刚覆盖安装时 LSPosed 返回的旧 `ApplicationInfo.sourceDir` 可能已被删除。`SystemServerPcc` 会从 `/proc/self/maps` 找出当前已加载的模块 APK，并回退到 `PackageManager` 查询；若仍不可用，则在主线程队列中有限重试安装 Hook。实机日志可见先记录 `PCC mount deferred. Module APK unavailable.`，约 13 秒后在重试中记录 `PCC system hook ready.`，随后首个 ASI PCC 进程绑定时正常执行 `PCC app factory prepared.`。
+   - `PccBootstrap` 在首次安装失败后会通过主线程消息队列有限重试（最多 5 次，间隔约 0.3–2 秒）；一旦安装成功即停止重试。`AsiHooks` 还会在 `onSuggestConversationActions` 首次进入时补做一次懒启动，避免服务 `onCreate` 早于 Hook 安装时错过订阅。
+   - `PccModelBridge` 不在 `onSystemServerStarting` 读取偏好，而是在 PCC 首次请求时读取并注册监听，避免开机早期拿到空默认值。
+   - **安装/更新模块或更换签名后必须完整重启手机**。实测旧模块被替换后，仅软重启 zygote 时 LSPosed 的 `XposedProvider` 尚未向模块设置页发送服务 Binder，设置开关会保持灰色；完整重启后服务绑定恢复，开关即可使用。
 
-未发现允许普通第三方模块向 ASI 注册规则的公开接口。[PccSandboxManager](https://developer.android.com/reference/android/app/privatecompute/PccSandboxManager)中与迁移有关的接口服务于调用应用自身的数据迁移，没有提供向 ASI 安装插件的能力。当前不宜把增加关键词、切换引擎或重复勾选作用域当作解决加载问题的方法。
+## 构建与来源
 
-如需向维护者反馈，可只提供系统和框架版本、两个服务是否共用 PCC 进程、作用域和运行目标是否一致，以及初始化状态。无需附带短信正文、验证码、号码、通知标识或完整设备日志。
+LSPlant 源码以 `35510e11ff50af206ff11d53fc6504318fe47d5a` 为基线，为当前 Android NDK 29 / CMake 工具链移除了 `import std` 并扁平化 JNI 目录；保留上游 Android 17 的 ART 兼容处理。来源与许可见 [lsplant/ORIGIN](../third_party/lsplant/ORIGIN)、[lsplant/LICENSE](../third_party/lsplant/LICENSE)、[xdl/ORIGIN](../third_party/xdl/ORIGIN) 和 [NOTICE.md](../NOTICE.md)。
+
+## 实机验证（2026-12-20 开发测试）
+
+设备为 Pixel 11 Pro XL，Android 17（API 37，`CP4A.261205.008.B2`），ASI `17013181`，LSPosed `2.2.3`。为避免覆盖已安装的发布签名模块，使用并排安装的测试包 `com.ypemc.messagesotpenhance.pcctest`（只勾选 `system` 作用域并打开通知增强开关）：
+
+- LSPosed 模块日志出现 `PCC system hook starting.`、`PCC system hook ready.`、`PCC app factory prepared.`；
+- ASI PCC 进程日志出现 `LSPlant init ready` 与 `PCC notification adapter ready.`，`nativeloader` 从模块 APK 直接加载 `libdexkit.so` 与 `libotphook.so`；
+- LSPlant 日志确认 4 个目标方法已 Hook：`qsf.run`、`QAiaiTextClassifierService.onSuggestConversationActions`、`TextClassifierLibImpl.c`、`QAiaiTextClassifierService.onCreate`；
+- PCC 内日志出现 `PCC notification adapter ready.`、`Model request ready.` 和 `Notification language rules ready.`，说明 system_server 的 RemotePreferences → ExtServices 资产 → `AsiModel.build` → memfd → PCC 分类器配置链路已在真实 PCC 进程跑通；
+- `python3 tools/asi/check.py -s 192.168.137.49:38989` 通过：2FHey 198 正例 / 120 中文混排 / 12 负例，语言集 57/57，OTPHelper 198 正例 / 120 中文混排 / 12 负例、语言集 41/57；并新增 LSPlant 独立实例/静态方法 Hook、proceed 与 unhook 验证。
+
+本次验证的是模块加载、LSPlant Hook、模型分发和分类器初始化。测试包之外的公开探测调用因调用包不是 Google 信息而被来源校验按设计拒绝；尚未在这台设备上重新确认真实 Google 信息来信的通知展开视图按钮，也尚未用发布签名覆盖安装正式 APK。

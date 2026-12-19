@@ -9,7 +9,7 @@
     <string name="notifications_only">選択したルールは通知のみに適用されます。Google メッセージのアプリ内では従来のルールが使われます。</string>
     <string name="notifications">Google メッセージの通知でコードのコピーを提案</string>
     <string name="notification_detail">システムがコピーを提案しない場合に、選択したルールを使います。タップするとコピーされます。</string>
-    <string name="notification_setup">LSPosed で Android System Intelligence 用にこのモジュールを有効にし、スマートフォンを再起動してください。</string>
+    <string name="notification_setup">LSPosed で System Framework 用にこのモジュールを有効にし、スマートフォンを再起動してください。</string>
     <string name="notification_native">コピーの提案を追加するには、2FHey またはプラグインを選択してください。</string>
     <string name="notification_twofhey">日本語や中国語などに対応。</string>
     <string name="system_only">システムの提案のみ</string>

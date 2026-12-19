@@ -9,7 +9,7 @@
     <string name="notifications_only">Wybór dotyczy tylko powiadomień. W aplikacji Wiadomości Google nadal obowiązują jej własne reguły.</string>
     <string name="notifications">Sugeruj kopiowanie kodów w powiadomieniach z Wiadomości Google</string>
     <string name="notification_detail">Gdy system nie proponuje kopiowania, stosowane są wybrane reguły. Aby skopiować kod, kliknij sugestię.</string>
-    <string name="notification_setup">Włącz ten moduł dla Android System Intelligence w LSPosed i uruchom telefon ponownie.</string>
+    <string name="notification_setup">Włącz ten moduł dla System Framework w LSPosed i uruchom telefon ponownie.</string>
     <string name="notification_native">Wybierz 2FHey lub wtyczkę, aby dodać sugestie kopiowania.</string>
     <string name="notification_twofhey">Rozpoznaje kody po chińsku i w innych językach.</string>
     <string name="system_only">Tylko sugestie systemowe</string>

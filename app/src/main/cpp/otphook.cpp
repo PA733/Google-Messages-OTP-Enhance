@@ -1,4 +1,5 @@
 #include <dobby.h>
+#include <android/log.h>
 #include <jni.h>
 #include <sys/mman.h>
 #include <unistd.h>
@@ -13,6 +14,7 @@ import lsplant;
 
 namespace {
 bool g_ready = false;
+constexpr const char *kLogTag = "MessagesOTPEnhance";
 
 uintptr_t PageSize() {
     static const auto size = static_cast<uintptr_t>(sysconf(_SC_PAGESIZE));
@@ -71,6 +73,7 @@ JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM *vm, void *) {
     auto art = std::unique_ptr<void, decltype(&xdl_close)>{
             xdl_open("libart.so", XDL_DEFAULT), xdl_close};
     if (!art) {
+        __android_log_print(ANDROID_LOG_WARN, kLogTag, "LSPlant: libart.so unavailable");
         return JNI_VERSION_1_6;
     }
 
@@ -91,5 +94,7 @@ JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM *vm, void *) {
         .generated_source_name = "OTP",
     };
     g_ready = lsplant::Init(env, info);
+    __android_log_print(g_ready ? ANDROID_LOG_INFO : ANDROID_LOG_WARN, kLogTag,
+                        "LSPlant init %s", g_ready ? "ready" : "failed");
     return JNI_VERSION_1_6;
 }

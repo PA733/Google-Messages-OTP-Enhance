@@ -14,9 +14,12 @@ python3 tools/asi/check.py -s SERIAL --release
 ## 检查内容
 
 - 在独立 ART 进程中加载模块、手机已安装的 ASI 及其自带的分类库。用测试用的框架分发器接收模块注册的回调。进程内构造虚构的用户、通知、分类请求和原始结果。测试输入均来自本仓库，未接入真实通知。
+- 在同一个独立 ART 进程中用 `CheckPcc` 直接调用模块的 LSPlant 桥，验证实例方法、静态方法、原方法 `proceed` 和 `unhook`。脚本会从 APK 中提取 `libdexkit.so` 与 `libotphook.so` 到临时目录，验证的是 PCC 使用的同一份原生库。
 - 补充识别和热切换经过生产代码及 ASI 分类库。检测[模板集](../../docs/asi-template-results.csv)中 33 个正例模板和两个反例模板，每种六个数字，含前导零。再检查[语言集](../../app/src/test/resources/languages.tsv)。测试只报计数和断言位置，错误匹配、误报或覆盖回退会导致失败。
 - 使用 ASI 内置的 Android 转换器检查两套规则的公开 `ConversationAction` 类型和示例值。单独校验应用关闭系统建议、来源不符、其他用户、保密通知、分类敏感、建议上限、已有复制、其他回复、重复候选、损坏词表以及设置切换。并发关联另由 JVM 测试覆盖。
 - 与当前版本对照的待验证项包括框架真实安装、系统跨线程调用、设备当时的模型和策略、通知展开视图及按钮。这个工具无法代替这些检查。完整数据和升级流程见 [ASI 识别说明](../../docs/asi-extraction.md)。
+- 脚本同时核对模块的 `scope.list` 为 Google 信息与 `system`；真实 system_server / PCC 挂载结果见 [PCC 实机复核](../../docs/asi-pcc.md)。
+- 设置页依赖 LSPosed `XposedProvider` 发送的服务 Binder。安装或更新模块后若开关为灰色，请完整重启设备后再打开设置页；软重启 zygote 不保证重新投递该 Binder。
 
 ## 本次参考文件
 

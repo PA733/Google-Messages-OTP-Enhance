@@ -9,7 +9,7 @@
     <string name="notifications_only">Lựa chọn này chỉ áp dụng cho thông báo. Google Tin nhắn vẫn dùng quy tắc riêng trong ứng dụng.</string>
     <string name="notifications">Đề xuất sao chép mã trong thông báo của Google Tin nhắn</string>
     <string name="notification_detail">Dùng quy tắc đã chọn khi hệ thống không đề xuất sao chép. Nhấn vào đề xuất để sao chép.</string>
-    <string name="notification_setup">Bật mô-đun này cho Android System Intelligence trong LSPosed rồi khởi động lại điện thoại.</string>
+    <string name="notification_setup">Bật mô-đun này cho System Framework trong LSPosed rồi khởi động lại điện thoại.</string>
     <string name="notification_native">Chọn 2FHey hoặc một trình bổ trợ để thêm đề xuất sao chép.</string>
     <string name="notification_twofhey">Nhận diện mã bằng tiếng Việt, tiếng Trung và các ngôn ngữ khác.</string>
     <string name="system_only">Chỉ dùng đề xuất của hệ thống</string>

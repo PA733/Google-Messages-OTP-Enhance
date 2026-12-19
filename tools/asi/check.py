@@ -43,8 +43,10 @@ def build(work, release):
         raise ValueError('Unexpected module package')
     with zipfile.ZipFile(module) as z:
         if z.read('META-INF/xposed/scope.list').decode().splitlines() != [
-                'com.google.android.apps.messaging', 'com.google.android.as']:
+                'com.google.android.apps.messaging', 'system']:
             raise ValueError('Unexpected module scope')
+        (work / 'libdexkit.so').write_bytes(z.read('lib/arm64-v8a/libdexkit.so'))
+        (work / 'libotphook.so').write_bytes(z.read('lib/arm64-v8a/libotphook.so'))
     cache = Path(os.getenv('GRADLE_USER_HOME', Path.home() / '.gradle'))
     aar = cache / 'caches/modules-2/files-2.1/io.github.libxposed/api/102.0.0'
     api = work / 'api.jar'
@@ -60,7 +62,8 @@ def build(work, release):
     classes = work / 'classes'
     classes.mkdir()
     run('javac', '--release', '17', '-encoding', 'UTF-8', '-cp',
-        os.pathsep.join(map(str, (android, cp, api))), '-d', classes, HERE / 'CheckAsi.java')
+        os.pathsep.join(map(str, (android, cp, api))), '-d', classes,
+        HERE / 'CheckAsi.java', HERE / 'CheckPcc.java')
     run(tools / 'd8', '--lib', android, '--min-api', '32', '--classpath', cp,
         '--output', work, api, *classes.rglob('*.class'))
     print(variant, 'module SHA-256', digest(module), flush=True)
@@ -103,7 +106,8 @@ def check(work, serial):
     if not re.fullmatch(r'/data/local/tmp/asi-languages-[A-Za-z0-9]{6}', directory):
         raise ValueError('Unexpected scratch directory')
     try:
-        for name in ['module.apk', 'classes.dex', jni.name, 'cases.tsv', 'profile.txt', 'languages.tsv']:
+        for name in ['module.apk', 'classes.dex', 'libdexkit.so', 'libotphook.so', jni.name,
+                     'cases.tsv', 'profile.txt', 'languages.tsv']:
             file = work / name
             dst = f'{directory}/{name}'
             adb('push', file, dst)
@@ -112,6 +116,9 @@ def check(work, serial):
         cmd = (f'LD_LIBRARY_PATH={directory} CLASSPATH={directory}/classes.dex:{directory}/module.apk:{apk} '
                f'app_process /system/bin {APP}.CheckAsi {directory}')
         subprocess.run(['adb', '-s', serial, 'shell', cmd], check=True, timeout=80)
+        hook_cmd = (f'LD_LIBRARY_PATH={directory} CLASSPATH={directory}/classes.dex:{directory}/module.apk '
+                    f'app_process /system/bin {APP}.CheckPcc')
+        subprocess.run(['adb', '-s', serial, 'shell', hook_cmd], check=True, timeout=40)
     finally:
         adb('shell', f'rm -r {directory}')
 

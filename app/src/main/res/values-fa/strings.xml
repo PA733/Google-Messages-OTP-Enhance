@@ -9,7 +9,7 @@
     <string name="notifications_only">انتخاب شما فقط برای اعلان‌ها است. Google Messages در برنامه همچنان از قواعد خود استفاده می‌کند.</string>
     <string name="notifications">پیشنهاد کپی کد در اعلان‌های Google Messages</string>
     <string name="notification_detail">اگر سیستم گزینهٔ کپی را نشان ندهد، از قواعد انتخابی استفاده می‌شود. برای کپی روی پیشنهاد بزنید.</string>
-    <string name="notification_setup">در LSPosed این ماژول را برای Android System Intelligence فعال کنید و گوشی را دوباره راه‌اندازی کنید.</string>
+    <string name="notification_setup">در LSPosed این ماژول را برای System Framework فعال کنید و گوشی را دوباره راه‌اندازی کنید.</string>
     <string name="notification_native">برای افزودن پیشنهادهای کپی، 2FHey یا یک افزونه را انتخاب کنید.</string>
     <string name="notification_twofhey">کدها را به زبان چینی و زبان‌های دیگر تشخیص می‌دهد.</string>
     <string name="system_only">فقط پیشنهادهای سیستم</string>

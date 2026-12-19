@@ -9,7 +9,7 @@
     <string name="notifications_only">Sua escolha vale apenas para as notificações. O Google Mensagens continua usando as próprias regras no app.</string>
     <string name="notifications">Sugerir a cópia de códigos nas notificações do Google Mensagens</string>
     <string name="notification_detail">Se o sistema não oferecer a opção de copiar, serão usadas as regras escolhidas. Toque na sugestão para copiar.</string>
-    <string name="notification_setup">Ative este módulo para o Android System Intelligence no LSPosed e reinicie o smartphone.</string>
+    <string name="notification_setup">Ative este módulo para o System Framework no LSPosed e reinicie o smartphone.</string>
     <string name="notification_native">Escolha 2FHey ou um plug-in para receber mais sugestões de cópia.</string>
     <string name="notification_twofhey">Reconhece códigos em português, chinês e outros idiomas.</string>
     <string name="system_only">Apenas sugestões do sistema</string>

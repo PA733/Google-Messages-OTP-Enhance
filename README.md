@@ -16,20 +16,20 @@
 
 ## 可选的通知复制建议
 
-**默认关闭。** 在 LSPosed 中额外勾选 **Android System Intelligence**（ASI），重启手机。在模块设置中选择 **2FHey** 或 **OTPHelper**，打开 **在 Google 信息通知中补充复制建议**。无需勾选 SystemUI、ExtServices 或系统框架。
+**默认关闭。** 在 LSPosed 中额外勾选 **系统框架 / System Framework**（作用域名 `system`），重启手机。在模块设置中选择 **2FHey** 或 **OTPHelper**，打开 **在 Google 信息通知中补充复制建议**。无需勾选 SystemUI、ExtServices 或 ASI（`com.google.android.as`）。
 
-系统先照常识别。没有复制建议且仍有位置时，才会尝试所选规则。关闭开关不影响应用内识别。选择 **Google 信息** 会暂停补充识别，切回扩展规则时恢复此前的开关选择。若只为 ASI 启用模块，应用内仍使用原有规则，设置页将原生选项显示为 **仅使用系统原有建议**。规则在后台加载，准备期间沿用系统结果。更换模块 APK 或首次变更宿主作用域后需让相应进程重新加载模块。
+系统先照常识别。没有复制建议且仍有位置时，才会尝试所选规则。关闭开关不影响应用内识别。选择 **Google 信息** 会暂停补充识别，切回扩展规则时恢复此前的开关选择。若只为系统框架启用模块，应用内仍使用原有规则，设置页将原生选项显示为 **仅使用系统原有建议**。规则在后台加载，准备期间沿用系统结果。安装、更新模块或更换签名后请**完整重启手机**；仅重启 zygote 时 LSPosed 设置服务可能尚未绑定，通知增强开关会暂时不可用。
 
-独立测试使用 Android 17（API 37）主用户、ASI `17013181` 和 ExtServices 内置的指定 v103 模型。增强只面向 Google 信息发出的合格消息通知，同包的 RCS 消息也可能符合条件。未验证的构建或模型保留原有建议。**在 Pixel 11 Pro XL 和 LSPosed 2.2.3 上，开关与作用域均已启用，仍未观察到增强在常驻 ASI 进程中生效。** 详见 [PCC 实机复核与社区报告](docs/asi-pcc.md)和[模型测试](docs/asi-extraction.md)。
+独立测试使用 Android 17（API 37）主用户、ASI `17013181` 和 ExtServices 内置的指定 v103 模型。增强只面向 Google 信息发出的合格消息通知，同包的 RCS 消息也可能符合条件。未验证的构建或模型保留原有建议。2026-12-20 的并排测试包已在 Pixel 11 Pro XL / Android 17 / LSPosed 2.2.3 上完成 system_server → PCC 挂载、LSPlant 初始化、4 个方法 Hook 和规则模型加载（日志见 [PCC 实机复核](docs/asi-pcc.md)）；真实来信在通知栏的按钮显示仍需按[验证边界](docs/asi-pcc.md)另行确认。
 
 Google 信息会话列表中的快捷按钮另有未读和最近两小时等条件。参见[两条实际来信复核](docs/notification-diagnosis.md)、[设备分析](Google-Messages-OTP.md)及 [Google 信息帮助](https://support.google.com/messages/answer/6089066?hl=zh-Hans)。
 
 ## 设计与隐私
 
-- 主模块包名为 `com.ypemc.messagesotpenhance`。静态作用域包含 Google 信息（`com.google.android.apps.messaging`，主进程及同包 RCS 进程）和 ASI（`com.google.android.as`，仅主进程）。插件包名为 `com.ypemc.messagesotpenhance.otphelper`。
+- 主模块包名为 `com.ypemc.messagesotpenhance`。静态作用域包含 Google 信息（`com.google.android.apps.messaging`，主进程及同包 RCS 进程）和系统框架（`system`）；ASI 的 PCC 进程由 system_server 在绑定时挂载模块，不再直接勾选 ASI 作用域。插件包名为 `com.ypemc.messagesotpenhance.otphelper`。
 - [DexKit](https://github.com/LuckyPray/DexKit) 通过配置方法签名、规则刷新日志和解析标识定位加载器。启动时缓存一次定位结果，安装路径、文件信息或 DEX 校验值改变时重新查找。找不到唯一匹配时保留原生行为。
 - Google 信息的唯一拦截点接收语言规则配置。模块在内存中把新增规则放在原始表之前，不写 Google 信息的偏好设置或消息数据库。遇到空配置、无法识别的结构或异常的插件选项时保留原生配置。模块会在目标应用的代码缓存中保存方法定位信息。
-- ASI 仍使用原来的通知和分类服务。模块在处理期间核对通知来源、用户、允许的操作和请求标识，只把附加规则交给 ASI 自身的文本分类库。模块不读取通知正文、发件人或建议中的验证码值，不创建复制操作，不变更敏感内容标记、锁屏策略和模型文件。
+- ASI 仍使用原来的通知和分类服务。system_server 在 ASI PCC 进程绑定时用 `splitSourceDirs` 挂载模块，PCC 进程从模块 APK 原地加载独立的 LSPlant 完成方法拦截；配置和编译好的规则模型由 system_server 的匿名 Binder 提供。模块在处理期间核对通知来源、用户、允许的操作和请求标识，只把附加规则交给 ASI 自身的文本分类库。模块不读取通知正文、发件人或建议中的验证码值，不创建复制操作，不变更敏感内容标记、锁屏策略和模型文件。
 - [libxposed API 102](https://github.com/libxposed/api) 与 [RemotePreferences](https://github.com/libxposed/service) 传递用户选择的规则。外部插件使用 Android Messenger 通信。插件接收的请求仅含协议版本和回复地址，模块验证回复 UID、长度与词表结构。插件不能发送任意正则或可执行代码。4 秒内没有有效回复时保留此前选择。
 - 两个 APK 的清单都未申请权限。模块代码会运行在获授权的宿主进程中，安装时仍应信任提供方。发布代码不读取短信库或剪贴板，不记录验证码，不访问网络。选择插件后保存一份静态词表，卸载插件也能继续用这份词表。若要停用，请切换回内置选项。
 - 主模块和插件各有 21 套界面语言资源，简、繁中文分别提供。界面语言跟随系统，在 Android 13 或更新版本上可单独设置主模块语言。识别语言由所选规则决定。
@@ -65,7 +65,7 @@ python3 tools/hybrid_sign.py --verify
 
 ## 验证与来源
 
-- [1.1.0 的 ASI 识别适配与实测结果](docs/asi-extraction.md)和[独立 ART 复核工具](tools/asi/README.md)
+- [1.1.0 的 ASI 识别适配与实测结果](docs/asi-extraction.md)、[Android 17 PCC/LSPlant 加载链](docs/asi-pcc.md)和[独立 ART 复核工具](tools/asi/README.md)
 - [1.1.0 签名与安装验证及 1.0.0 发行记录](docs/validation.md)
 - [Pixel 上的通知复制建议由谁决定](docs/asi-routing.md)
 - [ASI 与 1.0.0 模块的兼容性评估](docs/asi-module-review.md)

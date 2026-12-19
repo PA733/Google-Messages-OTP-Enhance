@@ -1,0 +1,6 @@
+Upstream: https://github.com/hexhacking/xDL
+License: MIT (see LICENSE)
+Revision: 1e0b6254165a2ddcbd32f77a371700c69155acf8
+
+The upstream C sources and public header are kept in cpp/ with an added prefix
+symbol resolver for LSPlant's Android 17 ART lookup.

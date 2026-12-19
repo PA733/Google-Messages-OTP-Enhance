@@ -55,7 +55,7 @@ final class AsiHooks {
     private final ThreadPoolExecutor worker = new ThreadPoolExecutor(0, 1, 10, TimeUnit.SECONDS,
             new LinkedBlockingQueue<>(), task -> new Thread(task, "NotificationLanguages"));
     private Context context;
-    private boolean started;
+    private volatile boolean started;
     private volatile long revision;
     private volatile Active active;
 
@@ -111,8 +111,8 @@ final class AsiHooks {
     private synchronized void start(Context app) throws Exception {
         if (started || app == null || !AsiModel.PACKAGE.equals(app.getPackageName())) return;
         context = app;
-        started = true;
         runtime.subscribe(app, this::schedule);
+        started = true;
     }
 
     private synchronized void schedule(ModelLoader loader) {
@@ -152,6 +152,17 @@ final class AsiHooks {
     }
 
     private Object service(Chain chain) throws Throwable {
+        if (!started) {
+            Object receiver = chain.thisObject();
+            if (receiver instanceof Context) {
+                try {
+                    start(((Context) receiver).getApplicationContext());
+                } catch (Exception | Error failure) {
+                    runtime.log(Log.WARN, TAG,
+                            "Notification settings unavailable. Keeping system suggestions.");
+                }
+            }
+        }
         Active current = active;
         if (current != null && current.guard.hasPending())
             AsiHost.authorize(current.guard, (ConversationActions.Request) chain.arg(1));

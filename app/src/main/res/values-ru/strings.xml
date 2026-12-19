@@ -9,7 +9,7 @@
     <string name="notifications_only">Ваш выбор касается только уведомлений. В приложении Google Сообщения действуют прежние правила.</string>
     <string name="notifications">Предлагать копировать коды в уведомлениях Google Сообщений</string>
     <string name="notification_detail">Если система не предлагает копирование, применяются выбранные правила. Чтобы скопировать код, нажмите на подсказку.</string>
-    <string name="notification_setup">Включите этот модуль для Android System Intelligence в LSPosed и перезагрузите телефон.</string>
+    <string name="notification_setup">Включите этот модуль для System Framework в LSPosed и перезагрузите телефон.</string>
     <string name="notification_native">Выберите 2FHey или плагин, чтобы добавить подсказки для копирования.</string>
     <string name="notification_twofhey">Распознаёт коды на русском, китайском и других языках.</string>
     <string name="system_only">Только системные подсказки</string>

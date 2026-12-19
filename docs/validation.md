@@ -1,5 +1,16 @@
 # Messages OTP Enhance 验证记录
 
+## 2026-12-20 PCC / LSPlant 集成验证
+
+在 Pixel 11 Pro XL（Android 17，API 37，`CP4A.261205.008.B2`，LSPosed 2.2.3）上，使用并排安装的测试包 `com.ypemc.messagesotpenhance.pcctest` 验证了新的系统框架加载链，未覆盖正式签名 APK：
+
+- LSPosed 作用域为 `system`，模块在 `system_server` 成功安装 attach/bind 观察点，并在 ASI PCC 进程绑定时输出 `PCC app factory prepared.`；
+- PCC 进程日志确认 `PccEntryFactory` 先于 `AiaiApplication.onCreate()` 运行，`libdexkit.so`、`libotphook.so` 均直接从模块 APK 加载，LSPlant 初始化成功并 Hook 了 `AsiHooks` 的 4 个方法；
+- 系统侧匿名 Binder 的模型通道成功返回模型，PCC 输出 `Model request ready.` 与 `Notification language rules ready.`；进程在手工结束 ASI 主进程后可重复完成挂载与初始化；
+- `tools/asi/check.py` 通过：2FHey 198 个正例、120 个中文/混排、12 个负例；语言集 57/57；OTPHelper 198 个正例、120 个中文/混排、12 个负例、语言集 41/57；新增的 LSPlant 实例/静态 Hook、proceed 和 unhook 检查通过。
+
+尚未在本次验证中重新确认 Google 信息真实来信的通知展开视图按钮，也未用新的发布签名覆盖设备上的 1.1.0 正式包。详细链路和日志依据见 [Android 17 上 ASI 的 PCC 进程与模块加载](asi-pcc.md)。
+
 ## 1.1.0 构建、签名与安装验证
 
 2026-12-19，主模块 versionCode 2。下表三份 APK 分别运行了 [ASI 独立进程检查](../tools/asi/README.md)，包含两套词表、切换、负例与 Android 操作对象转换。正式包复用同一探针，运行前替换临时目录里的未签名 APK 并验签。详见[分组数据和未验证范围](asi-extraction.md)。三份 APK 都通过 16 KiB 对齐检查，权限清单为空，作用域只有 Google 信息和 ASI。

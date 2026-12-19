@@ -9,7 +9,7 @@
     <string name="notifications_only">आपकी पसंद सिर्फ़ सूचनाओं पर लागू होती है। Google Messages ऐप में उसके अपने नियम लागू रहेंगे।</string>
     <string name="notifications">Google Messages की सूचनाओं में कोड कॉपी करने का सुझाव दें</string>
     <string name="notification_detail">सिस्टम में कॉपी का विकल्प न मिलने पर चुने हुए नियम आज़माए जाते हैं। कॉपी करने के लिए सुझाव पर टैप करें।</string>
-    <string name="notification_setup">LSPosed में Android System Intelligence के लिए यह मॉड्यूल चालू करें और फ़ोन रीस्टार्ट करें।</string>
+    <string name="notification_setup">LSPosed में System Framework के लिए यह मॉड्यूल चालू करें और फ़ोन रीस्टार्ट करें।</string>
     <string name="notification_native">कॉपी करने के और सुझाव पाने के लिए 2FHey या कोई प्लगइन चुनें।</string>
     <string name="notification_twofhey">हिंदी, चीनी और अन्य भाषाओं में कोड पहचानता है।</string>
     <string name="system_only">सिर्फ़ सिस्टम के सुझाव</string>

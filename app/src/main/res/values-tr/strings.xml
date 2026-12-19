@@ -9,7 +9,7 @@
     <string name="notifications_only">Seçiminiz yalnızca bildirimler için geçerlidir. Google Mesajlar uygulamasında mevcut kurallar kullanılmaya devam eder.</string>
     <string name="notifications">Google Mesajlar bildirimlerinde kodları kopyalamayı öner</string>
     <string name="notification_detail">Sistem kopyalama seçeneği sunmadığında seçilen kurallar kullanılır. Kopyalamak için öneriye dokunun.</string>
-    <string name="notification_setup">LSPosed içinde Android System Intelligence için bu modülü etkinleştirin ve telefonunuzu yeniden başlatın.</string>
+    <string name="notification_setup">LSPosed içinde System Framework için bu modülü etkinleştirin ve telefonunuzu yeniden başlatın.</string>
     <string name="notification_native">Kopyalama önerileri eklemek için 2FHey veya bir eklenti seçin.</string>
     <string name="notification_twofhey">Türkçe, Çince ve diğer dillerdeki kodları tanır.</string>
     <string name="system_only">Yalnızca sistem önerileri</string>

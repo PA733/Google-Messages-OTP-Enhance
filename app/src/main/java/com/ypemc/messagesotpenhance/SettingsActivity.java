@@ -136,7 +136,8 @@ public final class SettingsActivity extends Activity {
             try {
                 List<String> scope = service.getScope();
                 messagesScope = scope.contains(GrammarLocator.PACKAGE);
-                asiScope = scope.contains(AsiModel.PACKAGE);
+                asiScope = scope.contains(PccProtocol.SYSTEM_SCOPE)
+                        || scope.contains(PccProtocol.LEGACY_SYSTEM_SCOPE);
                 if (messagesScope || (asiScope && asiSupported)) {
                     prefs = service.getRemotePreferences(Engines.GROUP);
                     selection = prefs.getString(Engines.KEY, Engines.DEFAULT);

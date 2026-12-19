@@ -9,7 +9,7 @@
     <string name="notifications_only">Deine Auswahl gilt nur für Benachrichtigungen. Google Messages verwendet in der App weiter die eigenen Regeln.</string>
     <string name="notifications">Kopieren von Codes in Benachrichtigungen von Google Messages vorschlagen</string>
     <string name="notification_detail">Die gewählten Regeln greifen, wenn das System keine Kopieroption anbietet. Zum Kopieren auf den Vorschlag tippen.</string>
-    <string name="notification_setup">Aktiviere dieses Modul in LSPosed für Android System Intelligence und starte dein Smartphone neu.</string>
+    <string name="notification_setup">Aktiviere dieses Modul in LSPosed für System Framework und starte dein Smartphone neu.</string>
     <string name="notification_native">Wähle 2FHey oder ein Plug-in für zusätzliche Kopiervorschläge.</string>
     <string name="notification_twofhey">Erkennt Codes auf Deutsch, Chinesisch und in weiteren Sprachen.</string>
     <string name="system_only">Nur Systemvorschläge</string>

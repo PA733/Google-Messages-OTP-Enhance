@@ -4,6 +4,7 @@ import android.app.Notification;
 import android.content.Context;
 import android.content.ContextWrapper;
 import android.content.SharedPreferences;
+import android.content.res.Resources;
 import android.os.Bundle;
 import android.os.Looper;
 import android.os.UserHandle;
@@ -19,6 +20,7 @@ import java.lang.reflect.Field;
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
+import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashMap;
@@ -43,6 +45,8 @@ public final class CheckAsi {
     private final Map<String,Object> choices = new HashMap<>();
     private SharedPreferences.OnSharedPreferenceChangeListener listener;
     private SharedPreferences prefs;
+    private AsiHooks.ConfigObserver configObserver;
+    private AsiHooks.ModelLoader modelLoader;
     private final AsiHost host;
     private final Context context;
     private final Path dir;
@@ -70,7 +74,7 @@ public final class CheckAsi {
     private CheckAsi(Context ctx, Path directory) throws Exception {
         context = ctx;
         dir = directory;
-        host = new AsiHost(LOADER);
+        host = new AsiHost(LOADER, ctx.getApplicationInfo().sourceDir);
         notification = sample(MESSAGES, MESSAGES, 0, true);
         task = task(notification);
         empty = result(List.of(), false);
@@ -95,6 +99,38 @@ public final class CheckAsi {
         });
     }
 
+    private AsiHooks.Unregister hook(Method method, AsiHooks.Interceptor interceptor) {
+        XposedInterface.HookHandle handle = hook(method).intercept(chain ->
+                interceptor.intercept(new AsiHooks.Chain() {
+                    @Override public Object thisObject() {
+                        return chain.getThisObject();
+                    }
+
+                    @Override public Object arg(int index) {
+                        return chain.getArg(index);
+                    }
+
+                    @Override public Object proceed() throws Throwable {
+                        return chain.proceed();
+                    }
+
+                    @Override public Object proceedWith(Object instance) throws Throwable {
+                        return chain.proceedWith(instance);
+                    }
+                }));
+        return handle::unhook;
+    }
+
+    private byte[] model(Context app) throws Exception {
+        if (!Boolean.TRUE.equals(choices.get(Engines.NOTIFICATIONS))) return null;
+        String selection = (String) choices.getOrDefault(Engines.KEY, Engines.DEFAULT);
+        if (AsiModel.patterns(selection) == null) return null;
+        Resources resources = app.getPackageManager().getResourcesForApplication(AsiModel.EXT);
+        try (InputStream asset = resources.getAssets().open(AsiModel.ASSET)) {
+            return AsiModel.build(asset, selection);
+        }
+    }
+
     private void install() throws Throwable {
         prefs = proxy(SharedPreferences.class, (self, method, args) -> switch (method.getName()) {
             case "registerOnSharedPreferenceChangeListener" -> {
@@ -104,28 +140,30 @@ public final class CheckAsi {
             case "getString", "getBoolean" -> choices.getOrDefault(args[0], args[1]);
             default -> throw new AssertionError(method);
         });
-        XposedInterface framework = proxy(XposedInterface.class, (self, method, args) -> switch (method.getName()) {
-            case "hook" -> hook((Method)args[0]);
-            case "getRemotePreferences" -> prefs;
-            case "log" -> {
-                String event = (String)args[2];
-                if (!event.equals("Notification adapter loaded.")) states.add(event);
-                yield null;
+        AsiHooks.Runtime runtime = new AsiHooks.Runtime() {
+            @Override public AsiHooks.Unregister hook(Method method, AsiHooks.Interceptor interceptor) {
+                return CheckAsi.this.hook(method, interceptor);
             }
-            default -> throw new AssertionError(method);
-        });
-        MessagesModule module = new MessagesModule();
-        module.attachFramework(framework, () -> {});
-        module.onModuleLoaded(proxy(XposedModuleInterface.ModuleLoadedParam.class, (self, method, args) ->
-                method.getName().equals("getProcessName") ? AsiModel.PACKAGE : false));
-        module.onPackageReady(proxy(XposedModuleInterface.PackageReadyParam.class, (self, method, args) ->
-                switch (method.getName()) {
-                    case "isFirstPackage" -> true;
-                    case "getPackageName" -> AsiModel.PACKAGE;
-                    case "getApplicationInfo" -> context.getApplicationInfo();
-                    case "getClassLoader" -> LOADER;
-                    default -> throw new AssertionError(method);
-                }));
+
+            @Override public void log(int priority, String tag, String message) {
+                states.add(message);
+            }
+
+            @Override public void subscribe(Context app, AsiHooks.ConfigObserver observer)
+                    throws Exception {
+                configObserver = observer;
+                modelLoader = CheckAsi.this::model;
+                prefs.registerOnSharedPreferenceChangeListener((source, key) -> {
+                    if (key == null || Engines.KEY.equals(key)
+                            || Engines.NOTIFICATIONS.equals(key)) {
+                        configObserver.update(modelLoader);
+                    }
+                });
+                observer.update(modelLoader);
+            }
+        };
+        require(AsiHooks.install(runtime, context.getApplicationInfo().sourceDir, LOADER),
+                "install ASI");
         require(callbacks.size() == 4, "ASI bindings " + states);
         Context service = new ContextWrapper(context) {
             @Override public Context getApplicationContext() { return context; }
@@ -142,7 +180,7 @@ public final class CheckAsi {
 
     private void change(String key, Object value, boolean ready) throws InterruptedException {
         choices.put(key, value);
-        listener.onSharedPreferenceChanged(prefs, key);
+        configObserver.update(modelLoader);
         expectState(ready);
     }
 
@@ -373,7 +411,7 @@ public final class CheckAsi {
         languages("OTPHelper");
         require(correct(suggest("Vahvistuskoodi on 314159."), "314159"), "plugin language");
         choices.put(Engines.KEY, "external:example/.Invalid\ninvalid");
-        listener.onSharedPreferenceChanged(prefs, Engines.KEY);
+        configObserver.update(modelLoader);
         String failure = states.poll(8, TimeUnit.SECONDS);
         require(failure != null && failure.contains("IllegalArgumentException"), "invalid profile");
         noPass(task, AsiModel.PACKAGE, 3, true, empty);

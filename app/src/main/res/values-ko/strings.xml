@@ -9,7 +9,7 @@
     <string name="notifications_only">선택한 규칙은 알림에만 적용됩니다. Google 메시지 앱에서는 기존 규칙을 계속 사용합니다.</string>
     <string name="notifications">Google 메시지 알림에서 인증 코드 복사 제안</string>
     <string name="notification_detail">시스템에서 복사를 제안하지 않으면 선택한 규칙을 사용합니다. 제안을 탭해야 복사됩니다.</string>
-    <string name="notification_setup">LSPosed에서 Android System Intelligence에 이 모듈을 사용 설정한 후 휴대전화를 다시 시작하세요.</string>
+    <string name="notification_setup">LSPosed에서 System Framework에 이 모듈을 사용 설정한 후 휴대전화를 다시 시작하세요.</string>
     <string name="notification_native">복사 제안을 추가하려면 2FHey 또는 플러그인을 선택하세요.</string>
     <string name="notification_twofhey">한국어, 중국어 등 여러 언어를 지원합니다.</string>
     <string name="system_only">시스템 제안만 사용</string>

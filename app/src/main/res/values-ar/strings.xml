@@ -9,7 +9,7 @@
     <string name="notifications_only">ينطبق اختيارك على الإشعارات فقط. يظل تطبيق رسائل Google يستخدم قواعده الخاصة.</string>
     <string name="notifications">اقتراح نسخ الرموز في إشعارات رسائل Google</string>
     <string name="notification_detail">تُستخدم القواعد المحددة إذا لم يقترح النظام النسخ. انقر على الاقتراح لنسخ الرمز.</string>
-    <string name="notification_setup">فعّل هذه الوحدة لتطبيق Android System Intelligence في LSPosed، ثم أعِد تشغيل هاتفك.</string>
+    <string name="notification_setup">فعّل هذه الوحدة لتطبيق System Framework في LSPosed، ثم أعِد تشغيل هاتفك.</string>
     <string name="notification_native">اختر 2FHey أو إضافة لتفعيل اقتراحات النسخ الإضافية.</string>
     <string name="notification_twofhey">يتعرّف على الرموز بالعربية والصينية ولغات أخرى.</string>
     <string name="system_only">اقتراحات النظام فقط</string>

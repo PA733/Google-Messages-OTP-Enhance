@@ -9,7 +9,7 @@
     <string name="notifications_only">Your selection applies only to notifications. Google Messages keeps its own rules in the app.</string>
     <string name="notifications">Suggest copying codes in Google Messages notifications</string>
     <string name="notification_detail">Use the selected rules when the system offers no copy option. Tap a suggestion to copy.</string>
-    <string name="notification_setup">Enable this module for Android System Intelligence in LSPosed, then restart your phone.</string>
+    <string name="notification_setup">Enable this module for System Framework in LSPosed, then restart your phone.</string>
     <string name="notification_native">Choose 2FHey or a plugin to add copy suggestions.</string>
     <string name="notification_twofhey">Recognizes codes in Chinese and other languages.</string>
     <string name="system_only">System suggestions only</string>

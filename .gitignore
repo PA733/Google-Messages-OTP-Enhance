@@ -2,6 +2,12 @@
 .work/
 .idea/
 **/build/
+.cxx/
+**/.cxx/
+.externalNativeBuild/
+.kotlin/
+.tmp/
+captures/
 local.properties
 *.iml
 *.apk
@@ -9,6 +15,8 @@ local.properties
 *.aab
 *.jks
 *.keystore
+*.log
+*.hprof
 
 .signing/
 dist/
