@@ -56,14 +56,14 @@ The module only extends OTP pattern recognition rules: in-app copy actions are p
 
 ### Build & Install
 
-To install prebuilt releases, download the signed `MessagesOTPEnhance.apk` (and optionally `OTPHelperPlugin.apk`) from the release page (`[TODO: 待补充]`).
+To install prebuilt releases, download the signed `MessagesOTPEnhance.apk` (and optionally `OTPHelperPlugin.apk`) from [GitHub Releases](https://github.com/PA733/Google-Messages-OTP-Enhance/releases).
 
 To build from source:
 
 ```sh
 # 1. Clone the repository
-git clone [TODO: 待补充]
-cd pixel-sms-otp
+git clone https://github.com/PA733/Google-Messages-OTP-Enhance.git
+cd Google-Messages-OTP-Enhance
 
 # 2. Set the Android SDK location
 export ANDROID_HOME="$HOME/Android/Sdk"

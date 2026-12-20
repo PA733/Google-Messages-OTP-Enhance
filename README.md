@@ -56,14 +56,14 @@
 
 ### 构建与安装
 
-若使用预编译发行包，请从发布页面（`[TODO: 待补充]`）获取已签名的 `MessagesOTPEnhance.apk`（及可选的 `OTPHelperPlugin.apk`）。
+若使用预编译发行包，请从 [GitHub Releases](https://github.com/PA733/Google-Messages-OTP-Enhance/releases) 获取已签名的 `MessagesOTPEnhance.apk`（及可选的 `OTPHelperPlugin.apk`）。
 
 从源码构建：
 
 ```sh
 # 1. 克隆仓库并进入目录
-git clone [TODO: 待补充]
-cd pixel-sms-otp
+git clone https://github.com/PA733/Google-Messages-OTP-Enhance.git
+cd Google-Messages-OTP-Enhance
 
 # 2. 指定 Android SDK 路径
 export ANDROID_HOME="$HOME/Android/Sdk"
