@@ -37,7 +37,8 @@
 
 7. **启动稳定性**  
    - `onSystemServerStarting` 可能早于系统上下文就绪，且模块刚覆盖安装时 LSPosed 返回的旧 `ApplicationInfo.sourceDir` 可能已被删除。`SystemServerPcc` 会从 `/proc/self/maps` 找出当前已加载的模块 APK，并回退到 `PackageManager` 查询；若仍不可用，则在主线程队列中有限重试安装 Hook。实机日志可见先记录 `PCC mount deferred. Module APK unavailable.`，约 13 秒后在重试中记录 `PCC system hook ready.`，随后首个 ASI PCC 进程绑定时正常执行 `PCC app factory prepared.`。
-   - `PccBootstrap` 在首次安装失败后会通过主线程消息队列有限重试（最多 5 次，间隔约 0.3–2 秒）；一旦安装成功即停止重试。`AsiHooks` 还会在 `onSuggestConversationActions` 首次进入时补做一次懒启动，避免服务 `onCreate` 早于 Hook 安装时错过订阅。
+   - ASI 的通知助理和通知监听服务都继承 `NotificationListenerService`。`PccEntryFactory.instantiateService()` 创建它们时，用先前保存的宿主 `Application` 触发预加载。此时新建的服务还没有可用的上下文。订阅和加载模型均在后台执行，两个服务共用一次订阅。若通知早于模型就绪，仍沿用系统建议，不阻塞通知或补扫旧消息。
+   - `PccBootstrap` 在首次安装失败后会通过主线程消息队列有限重试（最多 5 次，间隔约 0.3–2 秒），重试成功即补做预加载。未触发预加载或订阅失败时，文本分类服务的 `onCreate` 和 `onSuggestConversationActions` 仍可启动订阅。
    - `PccModelBridge` 不在 `onSystemServerStarting` 读取偏好，而是在 PCC 首次请求时读取并注册监听，避免开机早期拿到空默认值。
    - **安装/更新模块或更换签名后必须完整重启手机**。实测旧模块被替换后，仅软重启 zygote 时 LSPosed 的 `XposedProvider` 尚未向模块设置页发送服务 Binder，设置开关会保持灰色；完整重启后服务绑定恢复，开关即可使用。
 
@@ -45,7 +46,15 @@
 
 LSPlant 源码以 `35510e11ff50af206ff11d53fc6504318fe47d5a` 为基线，为当前 Android NDK 29 / CMake 工具链移除了 `import std` 并扁平化 JNI 目录；保留上游 Android 17 的 ART 兼容处理。来源与许可见 [lsplant/ORIGIN](../third_party/lsplant/ORIGIN)、[lsplant/LICENSE](../third_party/lsplant/LICENSE)、[xdl/ORIGIN](../third_party/xdl/ORIGIN) 和 [NOTICE.md](../NOTICE.md)。
 
-## 实机验证（2026-12-20 开发测试）
+## 首条通知预加载验证（2026-12-20）
+
+旧版在文本分类服务创建时才订阅。设备上一次 Google 信息通知入队 32 毫秒后系统才开始绑定该服务，补充模型的写入时间比通知入队晚 79 毫秒。按此顺序独立重放时，通知任务开始时模型尚不可用，没有建立请求关联，即使分类前模型已就绪也不会补充识别。
+
+在同一台 Pixel 11 Pro XL 上用本地测试证书覆盖安装主模块并完整重启。08:14:40.195 通知适配器就绪，08:14:41.904 记录 `Notification language rules ready.`。随后核对两项通知服务均已启动，文本分类服务尚未创建，开机以来还没有 Google 信息通知。常驻进程中的模型与 OTPHelper 模型摘要一致。Google 信息的主进程和 RCS 进程均已加载插件。此验证覆盖预加载时机，实际通知按钮仍需新来信确认。
+
+[独立进程测试](../tools/asi/README.md)用虚构短信验证了首次通知、重复创建服务和订阅失败回退。另用相同签名测试包，在手机上将四条已识别来信的数字替换为测试数字，分别作为每次新建适配器的首条通知重放。四次都在通知任务开始后才创建模拟分类服务，均执行一次补充分类并返回正确的测试复制建议。未发布通知或改写历史消息。
+
+## 并排测试包实机验证（2026-12-20）
 
 设备为 Pixel 11 Pro XL，Android 17（API 37，`CP4A.261205.008.B2`），ASI `17013181`，LSPosed `2.2.3`。为避免覆盖已安装的发布签名模块，使用并排安装的测试包 `com.ypemc.messagesotpenhance.pcctest`（只勾选 `system` 作用域并打开通知增强开关）：
 

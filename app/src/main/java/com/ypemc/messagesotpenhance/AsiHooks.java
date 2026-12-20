@@ -13,6 +13,7 @@ import java.util.List;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
  * Only active in the supported ASI process. Nothing is sent to Messages or a plugin.
@@ -54,8 +55,7 @@ final class AsiHooks {
     private final AsiHost host;
     private final ThreadPoolExecutor worker = new ThreadPoolExecutor(0, 1, 10, TimeUnit.SECONDS,
             new LinkedBlockingQueue<>(), task -> new Thread(task, "NotificationLanguages"));
-    private Context context;
-    private volatile boolean started;
+    private final AtomicBoolean subscriptionRequested = new AtomicBoolean();
     private volatile long revision;
     private volatile Active active;
 
@@ -70,17 +70,17 @@ final class AsiHooks {
         this.host = host;
     }
 
-    static boolean install(Runtime runtime, String path, ClassLoader loader) throws Exception {
+    static AsiHooks install(Runtime runtime, String path, ClassLoader loader) throws Exception {
         if (Build.VERSION.SDK_INT != 37 || !Process.myUserHandle().equals(
-                UserHandle.getUserHandleForUid(0))) return false;
+                UserHandle.getUserHandleForUid(0))) return null;
         AsiLocator.Spec spec = AsiLocator.scan(path);
-        return spec != null && install(runtime, spec, loader);
+        return spec == null ? null : install(runtime, spec, loader);
     }
 
-    static boolean install(Runtime runtime, AsiLocator.Spec spec, ClassLoader loader)
+    static AsiHooks install(Runtime runtime, AsiLocator.Spec spec, ClassLoader loader)
             throws Exception {
         if (Build.VERSION.SDK_INT != 37 || !Process.myUserHandle().equals(
-                UserHandle.getUserHandleForUid(0)) || spec == null) return false;
+                UserHandle.getUserHandleForUid(0)) || spec == null) return null;
         AsiHost host = new AsiHost(loader, spec);
         AsiHooks hooks = new AsiHooks(runtime, host);
         // Register as a group. A partial installation must never publish a classifier.
@@ -90,7 +90,7 @@ final class AsiHooks {
             handles.add(runtime.hook(host.serviceRequest, hooks::service));
             handles.add(runtime.hook(host.classify, hooks::suggest));
             handles.add(runtime.hook(host.serviceCreated, hooks::created));
-            return true;
+            return hooks;
         } catch (RuntimeException | Error failure) {
             for (Unregister handle : handles) handle.unhook();
             throw failure;
@@ -99,29 +99,44 @@ final class AsiHooks {
 
     private Object created(Chain chain) throws Throwable {
         Object original = chain.proceed();
-        try {
-            start(((Context) chain.thisObject()).getApplicationContext());
-        } catch (Exception | Error failure) {
-            runtime.log(Log.WARN, TAG,
-                    "Notification settings unavailable. Keeping system suggestions.");
-        }
+        if (chain.thisObject() instanceof Context service) preload(service);
         return original;
     }
 
-    private synchronized void start(Context app) throws Exception {
-        if (started || app == null || !AsiModel.PACKAGE.equals(app.getPackageName())) return;
-        context = app;
-        runtime.subscribe(app, this::schedule);
-        started = true;
+    // The assistant starts before the first notification binds the text classifier. Share
+    // one subscription with both classifier fallbacks, keeping Binder calls off the caller.
+    void preload(Context owner) {
+        if (owner == null || !subscriptionRequested.compareAndSet(false, true)) return;
+        try {
+            Context app = owner.getApplicationContext();
+            if (app == null || !AsiModel.PACKAGE.equals(app.getPackageName())) {
+                subscriptionRequested.set(false);
+                return;
+            }
+            worker.execute(() -> {
+                try {
+                    runtime.subscribe(app, loader -> schedule(app, loader));
+                } catch (Exception | Error failure) {
+                    subscriptionFailed();
+                }
+            });
+        } catch (Exception | Error failure) {
+            subscriptionFailed();
+        }
     }
 
-    private synchronized void schedule(ModelLoader loader) {
+    private void subscriptionFailed() {
+        subscriptionRequested.set(false);
+        runtime.log(Log.WARN, TAG, "Notification settings unavailable. Keeping system suggestions.");
+    }
+
+    private synchronized void schedule(Context app, ModelLoader loader) {
         long expected = ++revision;
         active = null; // Invalidate pending requests before updating the model provider.
-        worker.execute(() -> configure(expected, loader));
+        worker.execute(() -> configure(expected, app, loader));
     }
 
-    private void configure(long expected, ModelLoader loader) {
+    private void configure(long expected, Context context, ModelLoader loader) {
         if (expected != revision) return;
         try {
             byte[] data = loader == null ? null : loader.load(context);
@@ -152,17 +167,7 @@ final class AsiHooks {
     }
 
     private Object service(Chain chain) throws Throwable {
-        if (!started) {
-            Object receiver = chain.thisObject();
-            if (receiver instanceof Context) {
-                try {
-                    start(((Context) receiver).getApplicationContext());
-                } catch (Exception | Error failure) {
-                    runtime.log(Log.WARN, TAG,
-                            "Notification settings unavailable. Keeping system suggestions.");
-                }
-            }
-        }
+        if (chain.thisObject() instanceof Context service) preload(service);
         Active current = active;
         if (current != null && current.guard.hasPending())
             AsiHost.authorize(current.guard, (ConversationActions.Request) chain.arg(1));

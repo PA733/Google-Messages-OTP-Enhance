@@ -10,6 +10,7 @@ import android.content.Intent;
 import android.content.pm.ApplicationInfo;
 import android.os.Handler;
 import android.os.Looper;
+import android.service.notification.NotificationListenerService;
 import android.util.Log;
 
 import java.lang.reflect.Constructor;
@@ -22,6 +23,7 @@ import java.lang.reflect.Constructor;
 public final class PccEntryFactory extends AppComponentFactory {
     private volatile PccState state;
     private volatile AppComponentFactory delegate;
+    private volatile Application application;
 
     public PccEntryFactory() {}
 
@@ -60,17 +62,21 @@ public final class PccEntryFactory extends AppComponentFactory {
         Application app = current != null
                 ? current.instantiateApplication(cl, className)
                 : super.instantiateApplication(cl, className);
-        if (!installed && currentState != null) scheduleRetry(cl, currentState, 0);
+        application = app;
+        if (!installed && currentState != null) scheduleRetry(cl, currentState, app, 0);
         return app;
     }
 
-    private static void scheduleRetry(ClassLoader loader, PccState state, int attempt) {
+    private static void scheduleRetry(ClassLoader loader, PccState state, Application app, int attempt) {
         if (attempt >= 5) return;
         try {
             long delay = Math.min(2000L, 300L << attempt);
             new Handler(Looper.getMainLooper()).postDelayed(() -> {
-                if (!PccBootstrap.install(loader, state)) {
-                    scheduleRetry(loader, state, attempt + 1);
+                if (PccBootstrap.install(loader, state)) {
+                    // The assistant may already have been created during the retry delay.
+                    PccBootstrap.preload(app);
+                } else {
+                    scheduleRetry(loader, state, app, attempt + 1);
                 }
             }, delay);
         } catch (RuntimeException ignored) {
@@ -90,9 +96,13 @@ public final class PccEntryFactory extends AppComponentFactory {
     public Service instantiateService(ClassLoader cl, String className, Intent intent)
             throws InstantiationException, IllegalAccessException, ClassNotFoundException {
         AppComponentFactory current = delegate;
-        return current != null
+        Service service = current != null
                 ? current.instantiateService(cl, className, intent)
                 : super.instantiateService(cl, className, intent);
+        // Both ASI's notification assistant and its listener use this base class. Their
+        // Service contexts aren't attached yet, but the host Application is ready.
+        if (service instanceof NotificationListenerService) PccBootstrap.preload(application);
+        return service;
     }
 
     @Override

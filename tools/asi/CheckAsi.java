@@ -1,5 +1,6 @@
 package com.ypemc.messagesotpenhance;
 
+import android.app.Application;
 import android.app.Notification;
 import android.content.Context;
 import android.content.ContextWrapper;
@@ -8,6 +9,7 @@ import android.content.res.Resources;
 import android.os.Bundle;
 import android.os.Looper;
 import android.os.UserHandle;
+import android.service.notification.NotificationListenerService;
 import android.service.notification.StatusBarNotification;
 import android.view.textclassifier.ConversationAction;
 import android.view.textclassifier.ConversationActions;
@@ -28,6 +30,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * No installation and no Binder classification requests. Simulate the framework's hook
@@ -53,6 +56,9 @@ public final class CheckAsi {
     private final Object task;
     private final StatusBarNotification notification;
     private final Object empty;
+    private final AtomicInteger subscriptions = new AtomicInteger();
+    private Context service;
+    private boolean failFirstSubscription;
     private int passes;
     private Object model;
 
@@ -63,7 +69,9 @@ public final class CheckAsi {
             Object process = thread.getMethod("systemMain").invoke(null);
             Context system = (Context) thread.getMethod("getSystemContext").invoke(process);
             Context context = system.createPackageContext(AsiModel.PACKAGE, 0);
-            new CheckAsi(context, Path.of(args[0])).run();
+            Path directory = Path.of(args[0]);
+            new CheckAsi(context, directory).firstNotification();
+            new CheckAsi(context, directory).run();
             System.exit(0);
         } catch (Throwable failure) {
             failure.printStackTrace();
@@ -131,7 +139,7 @@ public final class CheckAsi {
         }
     }
 
-    private void install() throws Throwable {
+    private AsiHooks install() throws Throwable {
         prefs = proxy(SharedPreferences.class, (self, method, args) -> switch (method.getName()) {
             case "registerOnSharedPreferenceChangeListener" -> {
                 listener = (SharedPreferences.OnSharedPreferenceChangeListener) args[0];
@@ -151,6 +159,9 @@ public final class CheckAsi {
 
             @Override public void subscribe(Context app, AsiHooks.ConfigObserver observer)
                     throws Exception {
+                require(Looper.myLooper() != Looper.getMainLooper(), "subscription on main thread");
+                if (subscriptions.incrementAndGet() == 1 && failFirstSubscription)
+                    throw new java.io.IOException("simulated unavailable settings");
                 configObserver = observer;
                 modelLoader = CheckAsi.this::model;
                 prefs.registerOnSharedPreferenceChangeListener((source, key) -> {
@@ -162,14 +173,56 @@ public final class CheckAsi {
                 observer.update(modelLoader);
             }
         };
-        require(AsiHooks.install(runtime, context.getApplicationInfo().sourceDir, LOADER),
-                "install ASI");
+        AsiHooks hooks = AsiHooks.install(runtime, context.getApplicationInfo().sourceDir, LOADER);
+        require(hooks != null, "install ASI");
         require(callbacks.size() == 4, "ASI bindings " + states);
-        Context service = new ContextWrapper(context) {
+        return hooks;
+    }
+
+    private void createClassifierService() throws Throwable {
+        service = new ContextWrapper(context) {
             @Override public Context getApplicationContext() { return context; }
         };
         call(host.serviceCreated, service, null, null, instance -> null);
-        expectState(false);
+    }
+
+    public static final class FixtureApplication extends Application {
+        Context app;
+        @Override public Context getApplicationContext() { return app; }
+    }
+
+    public static final class FixtureListener extends NotificationListenerService {}
+
+    private void firstNotification() throws Throwable {
+        String data = Files.readString(dir.resolve("profile.txt")).trim();
+        choices.put(Engines.KEY, Engines.external("com.ypemc.messagesotpenhance.otphelper/.RulesService", data));
+        choices.put(Engines.NOTIFICATIONS, true);
+        AsiHooks hooks = install();
+        Class<?> assistant = Class.forName(
+                "com.google.android.apps.miphone.aiai.common.notification.service.AiAiNotificationAssistantService",
+                false, LOADER);
+        require(NotificationListenerService.class.isAssignableFrom(assistant), "ASI assistant type");
+        // Exercise the actual factory with the isolated dispatcher's four callbacks.
+        Field installed = PccBootstrap.class.getDeclaredField("installed");
+        installed.setAccessible(true);
+        require(installed.get(null) == null, "expected isolated bootstrap");
+        installed.set(null, hooks);
+        try {
+            PccEntryFactory factory = new PccEntryFactory();
+            FixtureApplication app = (FixtureApplication) factory.instantiateApplication(
+                    LOADER, FixtureApplication.class.getName());
+            app.app = context; // As on Android, only available after instantiateApplication.
+            factory.instantiateService(LOADER, FixtureListener.class.getName(), null);
+            factory.instantiateService(LOADER, FixtureListener.class.getName(), null);
+            expectState(true);
+            require(service == null, "classifier started before first notification");
+            Object result = suggest("【示例服务】您的验证码为314159，请勿泄露。");
+            require(service != null && passes == 1 && correct(result, "314159"), "first notification");
+            require(subscriptions.get() == 1, "duplicate notification subscriptions");
+            System.out.println("OTPHelper ready before classifier creation. First notification passed.");
+        } finally {
+            installed.set(null, null);
+        }
     }
 
     private void expectState(boolean ready) throws InterruptedException {
@@ -261,14 +314,16 @@ public final class CheckAsi {
         Object input = input(text, request.getExtras(), limit);
         Object originalClassifier = new Object();
         passes = 0;
-        return call(host.assistantTask, job, null, null, t ->
-                call(host.serviceRequest, null, null, request, s ->
-                        call(host.classify, originalClassifier, input, null, engine -> {
-                            if (engine == originalClassifier) return stock;
-                            model = engine;
-                            passes++;
-                            return host.classify.invoke(engine, input);
-                        })));
+        return call(host.assistantTask, job, null, null, t -> {
+            if (service == null) createClassifierService();
+            return call(host.serviceRequest, service, null, request, s ->
+                    call(host.classify, originalClassifier, input, null, engine -> {
+                        if (engine == originalClassifier) return stock;
+                        model = engine;
+                        passes++;
+                        return host.classify.invoke(engine, input);
+                    }));
+        });
     }
 
     private Object suggest(String text) throws Throwable {
@@ -397,7 +452,16 @@ public final class CheckAsi {
     }
 
     private void run() throws Throwable {
-        install();
+        failFirstSubscription = true;
+        AsiHooks hooks = install();
+        hooks.preload(new ContextWrapper(context) {
+            @Override public Context getApplicationContext() { return context; }
+        });
+        String warning = states.poll(8, TimeUnit.SECONDS);
+        require(warning != null && warning.contains("settings unavailable"), "failed preload");
+        createClassifierService();
+        expectState(false);
+        require(subscriptions.get() == 2, "classifier fallback after failed preload");
         noPass(task, AsiModel.PACKAGE, 3, true, empty);
         change(Engines.NOTIFICATIONS, true, true);
         controls();
