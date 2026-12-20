@@ -131,6 +131,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 ├── docs/                         # ASI 路由与提取分析、PCC 挂载实测、Gboard 自动填充边界与验证记录
 ├── Google-Messages-OTP.md        # Google 信息原生中文验证码漏识别原因的设备侧分析
 ├── otp-test-cases.csv            # 48 条虚构验证码与反例对照样本
+├── LICENSE                       # 主模块及仓库其余原创内容的 MIT 许可证
 └── NOTICE.md                     # 第三方组件、词表与上游项目许可声明
 ```
 
@@ -224,6 +225,6 @@ python3 tools/import_2fhey.py --check
 
 ### 协议
 
-- **主模块（`app/`）**：`[TODO: 待补充]`（当前仓库根目录未附带主模块许可证文件）
+- **主模块（`app/`）及仓库其余原创内容**：采用 [MIT](LICENSE) 协议分发
 - **OTPHelper 插件（`otphelper-plugin/`）**：采用 [AGPL-3.0-only](otphelper-plugin/LICENSE) 协议分发，改编说明见 [otphelper-plugin/NOTICE.md](otphelper-plugin/NOTICE.md)
-- **第三方代码与数据**：各上游组件与词表保留其原有许可证（包括 `third_party/2fhey` 的 [CC0 1.0](third_party/2fhey/LICENSE)、`third_party/lsplant` 的 [LGPL-3.0](third_party/lsplant/LICENSE)、`third_party/xdl` 的 [MIT](third_party/xdl/LICENSE) 等），完整来源与归属声明见 [NOTICE.md](NOTICE.md)
+- **第三方组件与数据（`third_party/` 及其他上游依赖）**：保持各自原始协议（包括 `third_party/2fhey` 的 [CC0 1.0](third_party/2fhey/LICENSE)、`third_party/lsplant` 的 [LGPL-3.0](third_party/lsplant/LICENSE)、`third_party/xdl` 的 [MIT](third_party/xdl/LICENSE) 等），完整来源与归属声明见 [NOTICE.md](NOTICE.md)

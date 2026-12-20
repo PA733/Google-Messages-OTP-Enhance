@@ -131,6 +131,7 @@ Enable the module on the device:
 ├── docs/                         # Technical analyses on ASI routing/extraction, PCC loading, Gboard autofill, and validation
 ├── Google-Messages-OTP.md        # Device-level analysis of missed Chinese OTPs in Google Messages (in Chinese)
 ├── otp-test-cases.csv            # 48 synthetic positive and negative OTP test samples
+├── LICENSE                       # MIT License for the main module and other first-party files
 └── NOTICE.md                     # Third-party attributions and license notices
 ```
 
@@ -226,6 +227,6 @@ python3 tools/import_2fhey.py --check
 
 ### License
 
-- **Main Module (`app/`)**: `[TODO: 待补充]` (no root `LICENSE` file for the main module is currently present in the repository)
+- **Main Module (`app/`) & Other First-Party Files**: Distributed under the [MIT License](LICENSE)
 - **OTPHelper Plugin (`otphelper-plugin/`)**: Distributed under [AGPL-3.0-only](otphelper-plugin/LICENSE); see [otphelper-plugin/NOTICE.md](otphelper-plugin/NOTICE.md) for upstream provenance and modifications
-- **Third-Party Code & Data**: Upstream components retain their respective licenses (including [CC0 1.0](third_party/2fhey/LICENSE) for `third_party/2fhey`, [LGPL-3.0](third_party/lsplant/LICENSE) for `third_party/lsplant`, and [MIT](third_party/xdl/LICENSE) for `third_party/xdl`); see [NOTICE.md](NOTICE.md) for complete attributions
+- **Third-Party Components & Data (`third_party/` and upstream dependencies)**: Retain their original licenses (including [CC0 1.0](third_party/2fhey/LICENSE) for `third_party/2fhey`, [LGPL-3.0](third_party/lsplant/LICENSE) for `third_party/lsplant`, and [MIT](third_party/xdl/LICENSE) for `third_party/xdl`); see [NOTICE.md](NOTICE.md) for complete attributions

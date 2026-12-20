@@ -12,7 +12,8 @@ plugin = root / "otphelper-plugin"
 
 def collect(project, extra):
     standard = [".gitignore", "build.gradle", "gradle.properties", "gradlew", "gradlew.bat",
-                "settings.gradle", "gradle/wrapper", "app/build.gradle", "app/src", "README.md", "NOTICE.md"]
+                "settings.gradle", "gradle/wrapper", "app/build.gradle", "app/src",
+                "README.md", "LICENSE", "NOTICE.md"]
     result = []
     for name in standard + extra:
         item = project / name
@@ -39,8 +40,8 @@ def bundle(name, base, files):
         print(name, len(archive.namelist()), "files")
 
 
-standalone = collect(plugin, [".gitattributes", "LICENSE"])
-combined = collect(root, ["docs", "tools", "third_party", "Google-Messages-OTP.md", "otp-test-cases.csv"])
+standalone = collect(plugin, [".gitattributes"])
+combined = collect(root, ["README.en.md", "docs", "tools", "third_party", "Google-Messages-OTP.md", "otp-test-cases.csv"])
 bundle("MessagesOTPEnhance-source", root, combined + standalone)
 bundle("OTPHelperPlugin-source", plugin, standalone)
 filenames = ["MessagesOTPEnhance.apk", "OTPHelperPlugin.apk",
