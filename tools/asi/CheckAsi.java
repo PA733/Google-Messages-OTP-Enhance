@@ -64,6 +64,11 @@ public final class CheckAsi {
 
     public static void main(String[] args) {
         try {
+            if (args.length == 2 && "--scan-only".equals(args[0])) {
+                require(AsiLocator.scan(args[1]) != null, "No unique ASI bindings found");
+                System.out.println("ASI structure matched. Runtime behavior was not tested.");
+                return;
+            }
             Looper.prepareMainLooper();
             Class<?> thread = Class.forName("android.app.ActivityThread");
             Object process = thread.getMethod("systemMain").invoke(null);

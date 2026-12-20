@@ -20,7 +20,9 @@
 
 系统先照常识别。没有复制建议且仍有位置时，才会尝试所选规则。关闭开关不影响应用内识别。选择 **Google 信息** 会暂停补充识别，切回扩展规则时恢复此前的开关选择。若只为系统框架启用模块，应用内仍使用原有规则，设置页将原生选项显示为 **仅使用系统原有建议**。通知助理启动时，模块会在后台提前加载规则。准备期间收到的通知仍沿用系统结果。安装、更新模块或更换签名后请**完整重启手机**。仅重启 zygote 时 LSPosed 设置服务可能尚未绑定，通知增强开关会暂时不可用。
 
-独立测试使用 Android 17（API 37）主用户、ASI `17013181` 和 ExtServices 内置的指定 v103 模型。增强只面向 Google 信息发出的合格消息通知，同包的 RCS 消息也可能符合条件。未验证的构建或模型保留原有建议。2026-12-20 的并排测试包已在 Pixel 11 Pro XL / Android 17 / LSPosed 2.2.3 上完成 system_server → PCC 挂载、LSPlant 初始化、4 个方法 Hook 和规则模型加载（日志见 [PCC 实机复核](docs/asi-pcc.md)）；真实来信在通知栏的按钮显示仍需按[验证边界](docs/asi-pcc.md)另行确认。
+通知增强需要 Android 17（API 37）主用户环境和 Android System Intelligence（ASI）。**开关不限定 ASI 版本号。** 每次 ASI 的 PCC 进程启动时，模块使用 DexKit 查找所需的类和方法。如果找不到唯一匹配、运行时类型不符或模型加载失败，通知仍使用系统原有建议。增强只面向 Google 信息发出的合格消息通知，同包的 RCS 消息也可能符合条件。
+
+[独立测试](tools/asi/README.md)中，ASI `17013181` 和出厂版 `16912473` 均通过结构检查。完整的虚构样本测试使用 `17013181` 和 ExtServices 内置的 v103 模型。2026-12-20 的并排测试包已在 Pixel 11 Pro XL / Android 17 / LSPosed 2.2.3 上完成 system_server → PCC 挂载、LSPlant 初始化、4 个方法 Hook 和规则模型加载（日志见 [PCC 实机复核](docs/asi-pcc.md)）。真实来信在通知栏的按钮显示仍需另行确认。
 
 Google 信息会话列表中的快捷按钮另有未读和最近两小时等条件。参见[两条实际来信复核](docs/notification-diagnosis.md)、[设备分析](Google-Messages-OTP.md)及 [Google 信息帮助](https://support.google.com/messages/answer/6089066?hl=zh-Hans)。
 

@@ -34,7 +34,7 @@ final class PccBootstrap {
                 return true;
             }
             if (!failureLogged) {
-                Log.w(AsiHooks.TAG, "Unverified ASI build. Keeping system suggestions.");
+                Log.w(AsiHooks.TAG, "No compatible ASI bindings found. Keeping system suggestions.");
                 failureLogged = true;
             }
             return false;

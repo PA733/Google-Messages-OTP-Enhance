@@ -70,17 +70,21 @@ final class AsiHooks {
         this.host = host;
     }
 
+    // Settings and the PCC process share this check. Only the host needs to scan the APK.
+    static boolean supportsCurrentUser() {
+        return Build.VERSION.SDK_INT == 37
+                && Process.myUserHandle().equals(UserHandle.getUserHandleForUid(0));
+    }
+
     static AsiHooks install(Runtime runtime, String path, ClassLoader loader) throws Exception {
-        if (Build.VERSION.SDK_INT != 37 || !Process.myUserHandle().equals(
-                UserHandle.getUserHandleForUid(0))) return null;
+        if (!supportsCurrentUser()) return null;
         AsiLocator.Spec spec = AsiLocator.scan(path);
         return spec == null ? null : install(runtime, spec, loader);
     }
 
     static AsiHooks install(Runtime runtime, AsiLocator.Spec spec, ClassLoader loader)
             throws Exception {
-        if (Build.VERSION.SDK_INT != 37 || !Process.myUserHandle().equals(
-                UserHandle.getUserHandleForUid(0)) || spec == null) return null;
+        if (!supportsCurrentUser() || spec == null) return null;
         AsiHost host = new AsiHost(loader, spec);
         AsiHooks hooks = new AsiHooks(runtime, host);
         // Register as a group. A partial installation must never publish a classifier.

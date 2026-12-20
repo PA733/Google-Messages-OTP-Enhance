@@ -5,13 +5,23 @@
 ```sh
 export ANDROID_HOME="$HOME/Android/Sdk"
 ./gradlew :app:test :app:lintRelease :app:assembleDebug :app:assembleRelease
+python3 tools/asi/check.py -s SERIAL --scan-only
+python3 tools/asi/check.py -s SERIAL --scan-only factory
 python3 tools/asi/check.py -s SERIAL
 python3 tools/asi/check.py -s SERIAL --release
 ```
 
-脚本默认使用当前项目的调试 APK，`--release` 使用未签名发行 APK。两者都使用 Gradle 缓存中的 libxposed API 102。只在设备 API、安装包和原生库与下表匹配时运行。手机需要开启 USB 调试，无需 root、通知权限或 LSPosed。测试不安装 APK，不发布通知，不请求真实分类服务，不读取短信或剪贴板。临时文件放在设备的随机目录，退出时清理。连接中断时可按 ADB 输出核对残留目录。
+脚本默认使用当前项目的调试 APK，`--release` 使用未签名发行 APK。两者都使用 Gradle 缓存中的 libxposed API 102。需要开启 USB 调试的 Android 17（API 37）arm64 设备，无需 root、通知权限或 LSPosed。测试不安装 APK，不发布通知，不请求真实分类服务，不读取短信或剪贴板。临时文件放在设备的随机目录，退出时清理。连接中断时可按 ADB 输出核对残留目录。
 
-## 检查内容
+## 检查其他 ASI 版本
+
+`--scan-only` 检查当前安装的 ASI，`--scan-only factory` 检查系统预装的 ASI，无需卸载更新。两种模式都直接调用模块的 [AsiLocator.scan](../../app/src/main/java/com/ypemc/messagesotpenhance/AsiLocator.java)，只读取基础 APK，不执行 ASI 的代码或加载其分类库。结构不匹配时脚本以非零状态退出。
+
+2026-12-20，当前安装的 `17013181` 和预装的 `16912473` 均通过结构检查。结果只说明 DexKit 能定位所需结构，运行时类型、模型行为和实际通知按钮仍需分别验证。
+
+## 完整回归测试
+
+省略 `--scan-only` 时，测试会构造并调用特定版本的 ASI 内部对象。为此，脚本要求 ASI 基础 APK 和原生库与下表的 SHA-256 一致。此要求仅用于完整回归测试，模块不按 ASI 版本号或这两项摘要限制通知增强。
 
 - 在独立 ART 进程中加载模块、手机已安装的 ASI 及其自带的分类库。用测试用的框架分发器接收模块注册的回调。进程内构造虚构的用户、通知、分类请求和原始结果。测试输入均来自本仓库，未接入真实通知。
 - 首条通知回归使用 OTPHelper。先核对设备上 ASI 通知助理的基类，再由模块的组件工厂创建两个模拟通知服务，检查只在后台订阅一次。等规则就绪后启动首条通知任务，在任务内部才创建文本分类服务，要求只补充识别一次并返回正确的复制建议。另模拟首次订阅失败，检查分类服务能重试且默认关闭时不添加建议。

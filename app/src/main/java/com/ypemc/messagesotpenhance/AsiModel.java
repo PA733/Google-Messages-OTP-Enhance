@@ -19,8 +19,6 @@ final class AsiModel {
     static final String PACKAGE = "com.google.android.as";
     static final String EXT = "com.google.android.ext.services";
     static final String ASSET = "textclassifier/actions_suggestions.universal.model";
-    /** The ASI version whose notification bindings and action model were verified. */
-    static final long VERSION = 17013181L;
     private static final int MIN_SIZE = 1024;
     private static final int MAX_SIZE = 512 * 1024;
     private static final int DROP_WHITESPACE = 8;

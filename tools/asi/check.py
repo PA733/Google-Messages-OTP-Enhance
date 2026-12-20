@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exercise the module and the installed ASI model on synthetic inputs in a separate ART VM."""
+"""Check the installed ASI structure or run the synthetic regression suite in a separate ART VM."""
 import argparse
 import csv
 import hashlib
@@ -85,39 +85,59 @@ def fixtures(work):
     shutil.copyfile(ROOT / 'app/src/test/resources/languages.tsv', work / 'languages.tsv')
 
 
-def check(work, serial):
+def asi_apk(adb, scan_only):
+    if scan_only:
+        # Query the base APK alone. Factory builds can have a product-specific file name.
+        flag = '--factory-only ' if scan_only == 'factory' else ''
+        packages = adb('shell', f'pm list packages -f {flag}com.google.android.as')
+        suffix = '=com.google.android.as'
+        paths = [line.removesuffix(suffix) for line in packages.splitlines() if line.endswith(suffix)]
+        if len(paths) != 1 or not re.fullmatch(r'package:/[A-Za-z0-9~._/+=-]+\.apk', paths[0]):
+            raise ValueError(f'Expected one {scan_only} ASI base APK')
+        return shlex.quote(paths[0].removeprefix('package:'))
+    package = adb('shell', 'pm path com.google.android.as')
+    if not re.fullmatch(r'package:/[A-Za-z0-9~._/+=-]+/base\.apk', package):
+        raise ValueError('Unexpected ASI base APK path')
+    return shlex.quote(package.removeprefix('package:'))
+
+
+def check(work, serial, scan_only=None):
     def adb(*args):
         return run('adb', '-s', serial, *args)
 
     if adb('shell', 'getprop ro.build.version.sdk') != '37':
-        raise ValueError('The checked ASI build requires Android 17')
-    package = adb('shell', 'pm path com.google.android.as')
-    if not re.fullmatch(r'package:/[A-Za-z0-9~._/+=-]+/base\.apk', package):
-        raise ValueError('Unexpected ASI base APK path')
-    apk = shlex.quote(package.removeprefix('package:'))
-    if adb('shell', f'sha256sum {apk}').split()[0] != ASI_DIGEST:
-        raise ValueError('Unverified ASI APK. Review its bindings before loading.')
-    jni = work / 'libtextclassifier3_jni_aiai.so'
-    jni.write_bytes(subprocess.check_output(
-        ['adb', '-s', serial, 'exec-out', f'unzip -p {apk} lib/arm64-v8a/{jni.name}']))
-    if digest(jni) != JNI_DIGEST:
-        raise ValueError('Unexpected ASI native library')
+        raise ValueError('The ASI adapter requires Android 17')
+    apk = asi_apk(adb, scan_only)
+    files = ['module.apk', 'classes.dex', 'libdexkit.so']
+    if not scan_only:
+        # The synthetic fixtures still call obfuscated methods specific to this build.
+        if adb('shell', f'sha256sum {apk}').split()[0] != ASI_DIGEST:
+            raise ValueError('Unexpected ASI APK for the full suite. Try --scan-only.')
+        jni = work / 'libtextclassifier3_jni_aiai.so'
+        jni.write_bytes(subprocess.check_output(
+            ['adb', '-s', serial, 'exec-out', f'unzip -p {apk} lib/arm64-v8a/{jni.name}']))
+        if digest(jni) != JNI_DIGEST:
+            raise ValueError('Unexpected ASI native library')
+        files.extend(['libotphook.so', jni.name, 'cases.tsv', 'profile.txt', 'languages.tsv'])
     directory = adb('shell', 'mktemp -d /data/local/tmp/asi-languages-XXXXXX')
     if not re.fullmatch(r'/data/local/tmp/asi-languages-[A-Za-z0-9]{6}', directory):
         raise ValueError('Unexpected scratch directory')
     try:
-        for name in ['module.apk', 'classes.dex', 'libdexkit.so', 'libotphook.so', jni.name,
-                     'cases.tsv', 'profile.txt', 'languages.tsv']:
+        for name in files:
             file = work / name
             dst = f'{directory}/{name}'
             adb('push', file, dst)
             if adb('shell', f'chmod 400 {dst} && sha256sum {dst}').split()[0] != digest(file):
                 raise ValueError('Scratch file check failed')
-        cmd = (f'LD_LIBRARY_PATH={directory} CLASSPATH={directory}/classes.dex:{directory}/module.apk:{apk} '
-               f'app_process /system/bin {APP}.CheckAsi {directory}')
+        loader = f'LD_LIBRARY_PATH={directory} CLASSPATH={directory}/classes.dex:{directory}/module.apk'
+        if scan_only:
+            # ASI is a data file here. Keep its code and native library out of the test VM.
+            cmd = f'{loader} app_process /system/bin {APP}.CheckAsi --scan-only {apk}'
+            subprocess.run(['adb', '-s', serial, 'shell', cmd], check=True, timeout=80)
+            return
+        cmd = f'{loader}:{apk} app_process /system/bin {APP}.CheckAsi {directory}'
         subprocess.run(['adb', '-s', serial, 'shell', cmd], check=True, timeout=80)
-        hook_cmd = (f'LD_LIBRARY_PATH={directory} CLASSPATH={directory}/classes.dex:{directory}/module.apk '
-                    f'app_process /system/bin {APP}.CheckPcc')
+        hook_cmd = f'{loader} app_process /system/bin {APP}.CheckPcc'
         subprocess.run(['adb', '-s', serial, 'shell', hook_cmd], check=True, timeout=40)
     finally:
         adb('shell', f'rm -r {directory}')
@@ -127,12 +147,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('-s', '--serial', required=True, help='ADB test device serial')
     parser.add_argument('--release', action='store_true', help='Test the unsigned release build')
+    parser.add_argument('--scan-only', nargs='?', const='installed', choices=('installed', 'factory'),
+                        help='Check the installed or factory APK with DexKit without running ASI code')
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix='asi-languages-') as tmp:
         work = Path(tmp)
         build(work, args.release)
-        fixtures(work)
-        check(work, args.serial)
+        if not args.scan_only:
+            fixtures(work)
+        check(work, args.serial, args.scan_only)
 
 
 if __name__ == '__main__':

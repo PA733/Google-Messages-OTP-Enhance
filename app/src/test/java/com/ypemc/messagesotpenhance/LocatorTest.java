@@ -54,6 +54,14 @@ public class LocatorTest {
         assertEquals(3,hits.get());
     }
 
+    @Test public void asiRejectsApkWithoutNativeClassifier() throws Exception {
+        File apk = folder.newFile("base.apk");
+        writeZip(apk, 7);
+        assertNull(AsiLocator.scan(apk.getPath()));
+        assertThrows(ClassNotFoundException.class, () ->
+                new AsiHost(getClass().getClassLoader(), apk.getPath()));
+    }
+
     @Test public void asiLocatorAnchorsAndAmbiguityGuards() throws Exception {
         assertTrue(AsiLocator.matchesTaskStrings(List.of(
                 "SmartSuggestionsProcessor.java", "notificationKey", "key_contextual_actions")));

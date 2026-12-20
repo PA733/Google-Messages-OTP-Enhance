@@ -15,10 +15,7 @@ import android.graphics.Insets;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
-import android.os.Build;
 import android.os.Bundle;
-import android.os.Process;
-import android.os.UserHandle;
 import android.text.SpannableString;
 import android.text.Spanned;
 import android.text.style.ForegroundColorSpan;
@@ -123,10 +120,9 @@ public final class SettingsActivity extends Activity {
         messagesScope = asiScope = notifications = false;
         asiPresent = asiSupported = false;
         try {
-            long version = getPackageManager().getPackageInfo(AsiModel.PACKAGE, 0).getLongVersionCode();
+            getPackageManager().getPackageInfo(AsiModel.PACKAGE, 0);
             asiPresent = true;
-            asiSupported = Build.VERSION.SDK_INT == 37 && version == AsiModel.VERSION
-                    && Process.myUserHandle().equals(UserHandle.getUserHandleForUid(0));
+            asiSupported = AsiHooks.supportsCurrentUser();
         } catch (PackageManager.NameNotFoundException | SecurityException ignored) {
             // Devices without ASI keep the original settings page.
         }
