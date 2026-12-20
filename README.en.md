@@ -215,8 +215,7 @@ Note: The in-repository engineering notes below are currently written in Chinese
 
 ### Contributing
 
-- Issue Tracker & Pull Requests: `[TODO: 待补充]`
-- Contribution Guidelines: `[TODO: 待补充]`
+- Contribution Guidelines: Please write the PR title and description **by hand**; this is the most basic respect for a project.
 - Before submitting changes, run the local checks and test suites across both projects:
 
 ```sh

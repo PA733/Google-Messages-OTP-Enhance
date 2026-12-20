@@ -213,8 +213,7 @@ python3 tools/asi/check.py -s SERIAL [--release] [--scan-only [installed|factory
 
 ### 贡献
 
-- 问题反馈与 Pull Request 入口：`[TODO: 待补充]`
-- 贡献指南：`[TODO: 待补充]`
+- 贡献指南：请在 PR 正文及标题中 **手写** 描述，这是对一个项目最基本的尊重。
 - 提交更改前，建议在本地通过以下命令确认构建、静态检查与单元测试均正常通过：
 
 ```sh
