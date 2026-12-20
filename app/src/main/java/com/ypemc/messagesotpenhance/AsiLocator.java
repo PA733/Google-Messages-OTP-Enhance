@@ -122,9 +122,7 @@ final class AsiLocator {
 
     static Spec scan(String apk) {
         if (apk == null || !hasNativeClassifier(apk)) return null;
-        System.loadLibrary("dexkit");
-        try (DexKitBridge bridge = DexKitBridge.create(apk)) {
-            bridge.setThreadNum(3);
+        try (DexKitBridge bridge = HostCode.open(apk)) {
             ClassData service = uniqueClass(bridge, SERVICE);
             ClassData classifier = uniqueClass(bridge, CLASSIFIER);
             if (service == null || classifier == null || !validService(service)) return null;

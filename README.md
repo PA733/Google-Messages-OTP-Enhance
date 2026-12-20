@@ -29,7 +29,7 @@
 
 ## 核心特性
 
-- **Google 信息应用内多语言规则扩展**：通过 DexKit 动态定位宿主规则加载器并缓存定位结果，在内存中将扩展规则前置到原生规则表之前；未命中时回退至 Google 信息原生规则，不修改宿主偏好设置或短信数据库。
+- **Google 信息应用内与通知栏多语言规则扩展**：应用内通过 DexKit 动态定位宿主规则加载器并缓存结果，在内存中前置多语言规则，未命中时回退至原生规则；通知栏支持 Android 12L–16（ExtServices 及独立运行的 ASI）与 Android 17（`system_server` + ASI PCC），支持简/繁体中文与最多 8 位验证码（保留前导零），避免重复建议与多验证码误选。
 - **可插拔词表与免重启切换**：内置 `2FHey`（默认，基于固定版本 2FHey 词表扩展中文全角分隔符、繁体、数字在前及日/韩/阿语等模板）和 `Google 信息`（仅原生规则）两种选项，并支持通过 Android `Messenger` IPC 从独立的 `OTPHelper` 插件加载静态词表（`otp-language/1` 协议）。
 - **零权限声明**：主模块与插件均不申请任何 Android 权限，不访问网络。
 
@@ -39,10 +39,12 @@
 
 **设备运行环境：**
 
-- Android 13 至 Android 17（`minSdk 32`，`targetSdk 37`）
+- Android 12L 至 Android 17（API 32–37，`minSdk 32`，`targetSdk 37`）
 - 支持 `libxposed API 102`（含静态作用域与 `RemotePreferences`）的 LSPosed 框架
 - Google 信息（`com.google.android.apps.messaging`）
-- 若需启用“通知复制建议”功能：需 Android 17（API 37）主用户环境并安装 Android System Intelligence（`com.google.android.as`，不限定 ASI 版本号；每次 ASI 的 PCC 进程启动时由 DexKit 动态定位目标结构，未命中或类型不符时自动回退至系统原有建议，详见 [docs/asi-extraction.md](docs/asi-extraction.md) 与 [docs/asi-pcc.md](docs/asi-pcc.md)）
+- 若需启用“通知复制建议”功能（需主用户环境）：
+  - **Android 12L–16（API 32–36）**：支持 ExtServices（`android.ext.services` / `com.google.android.ext.services`）及独立运行的 Android System Intelligence（`com.google.android.as`）
+  - **Android 17（API 37）**：通过 `system_server` 挂载至 ASI 的 PCC 进程，不限定 ASI 版本号；每次 PCC 启动时由 DexKit 动态定位目标结构，未命中或类型不符时自动回退至系统原有建议（详见 [docs/asi-extraction.md](docs/asi-extraction.md) 与 [docs/asi-pcc.md](docs/asi-pcc.md)）
 
 **本地构建环境：**
 
@@ -95,7 +97,10 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 2. 强制停止并重新打开 Google 信息（首次启用或更新模块后需重启宿主进程）。
 3. 从桌面或 LSPosed 模块设置页打开 **信息验证码增强**，确认识别方式为 **2FHey**（默认）。此后新收到的受支持短信即可触发扩展规则。
 4. *（可选）启用 OTPHelper 插件*：构建并安装 `otphelper-plugin`（例如 `(cd otphelper-plugin && ./gradlew assembleDebug) && adb install -r otphelper-plugin/app/build/outputs/apk/debug/app-debug.apk`），无需为其勾选 LSPosed 作用域；回到主模块设置页点选 **OTPHelper** 即可加载并缓存词表。
-5. *（可选）启用通知复制建议*：在 LSPosed 中额外勾选 **系统框架 / System Framework**（`system`，无需勾选 SystemUI、ExtServices 或 ASI），**完整重启手机**（安装、更新或更换签名后均需完整重启，仅软重启 zygote 可能导致 LSPosed 设置服务未绑定）。满足运行环境要求且当前规则为 `2FHey` 或 `OTPHelper` 时自动生效，无需单独开启开关；若仅勾选 `system` 作用域，应用内仍保留 Google 信息原有规则。
+5. *（可选）启用通知复制建议*：
+   - **Android 12L–16（API 32–36）**：在 LSPosed 中额外勾选设备当前使用的通知助理作用域——ExtServices（`android.ext.services` 或 `com.google.android.ext.services`）或独立运行的 ASI（`com.google.android.as`），无需勾选 `system`；重启对应进程或重启手机。
+   - **Android 17（API 37）**：在 LSPosed 中额外勾选 **系统框架 / System Framework**（`system`，无需勾选 SystemUI、ExtServices 或 ASI），**完整重启手机**（安装、更新或更换签名后均需完整重启，仅软重启 zygote 可能导致 LSPosed 设置服务未绑定）。
+   - 满足运行环境要求且当前规则为 `2FHey` 或 `OTPHelper` 时自动生效（支持热切换），无需单独开启开关；若仅勾选通知相关作用域，应用内仍保留 Google 信息原有规则。
 
 ## 项目结构
 
@@ -104,7 +109,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 ├── app/                          # 主模块工程（com.ypemc.messagesotpenhance）
 │   ├── build.gradle              # 主模块构建与依赖配置（libxposed、DexKit、Dobby、FlatBuffers）
 │   └── src/
-│       ├── main/java/...         # Google 信息规则注入、设置界面、插件客户端、system_server 与 ASI PCC 桥接
+│       ├── main/java/...         # Google 信息规则注入、设置界面、插件客户端、ExtServices 与 ASI PCC 通知适配
 │       ├── main/cpp/             # libotphook.so 原生层（封装静态链接的 LSPlant、xDL 与 Dobby）
 │       ├── main/res/             # 界面样式与 21 套本地化字符串资源
 │       ├── main/resources/META-INF/xposed/ # libxposed API 102 模块声明与静态作用域（scope.list）
@@ -122,7 +127,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 │   ├── hybrid_sign.py            # 使用已有密钥执行 API 32–36 v3 与 API 37 v3.2 混合签名及验签
 │   ├── package_sources.py        # 按白名单打包主模块与插件源码归档并生成 SHA256SUMS
 │   ├── compat/                   # Google 信息多版本 APK 规则加载器兼容性独立 ART 检查工具
-│   └── asi/                      # Android 17 设备端 ASI 文本分类与 LSPlant 原生桥接独立 ART 检查工具
+│   └── asi/                      # Android 12L–17 设备端 ASI / ExtServices 分类与 LSPlant 原生桥接独立 ART 检查工具
 ├── docs/                         # ASI 路由与提取分析、PCC 挂载实测、Gboard 自动填充边界与验证记录
 ├── Google-Messages-OTP.md        # Google 信息原生中文验证码漏识别原因的设备侧分析
 ├── otp-test-cases.csv            # 48 条虚构验证码与反例对照样本
@@ -158,10 +163,11 @@ python3 tools/package_sources.py
 # 校验本地 Google 信息基础 APK 签名（--verify-only），或在指定设备独立 ART 进程中测试规则加载器（无需 root）
 python3 tools/compat/check.py (--verify-only | -s SERIAL) [--module dist/MessagesOTPEnhance.apk] /path/to/messages/*.apk
 
-# 在已开启 USB 调试的 Android 17 设备独立 ART 进程中复核 ASI 分类补充与 LSPlant Hook
+# 在已开启 USB 调试的 Android 12L–17 设备独立 ART 进程中复核 ASI / ExtServices 分类补充与 LSPlant Hook
 # 默认测 Debug 包，--release 测未签名 Release 包
 # --scan-only [installed|factory]：仅用 DexKit 对当前安装版或系统预装版 ASI APK 做结构检查，不执行 ASI 代码
-python3 tools/asi/check.py -s SERIAL [--release] [--scan-only [installed|factory]]
+# --ext：针对 ExtServices 通知助理适配器运行虚构请求回归测试（与 --scan-only 互斥）
+python3 tools/asi/check.py -s SERIAL [--release] [--scan-only [installed|factory] | --ext]
 ```
 
 ### 环境变量
@@ -181,14 +187,16 @@ python3 tools/asi/check.py -s SERIAL [--release] [--scan-only [installed|factory
 **LSPosed 静态作用域（`app/src/main/resources/META-INF/xposed/scope.list`）：**
 
 - `com.google.android.apps.messaging`：作用于 Google 信息主进程及 `:rcs` 进程，负责应用内验证码识别增强。
-- `system`：可选，作用于 `system_server`，用于在 ASI PCC 进程启动时挂载模块并通过匿名 Binder 下发编译后的规则模型。
+- `system`：可选（仅 Android 17 / API 37），作用于 `system_server`，用于在 ASI PCC 进程启动时挂载模块并通过匿名 Binder 下发编译后的规则模型。
+- `android.ext.services` / `com.google.android.ext.services`：可选（Android 12L–16 / API 32–36），作用于 AOSP / Google ExtServices 通知助理。
+- `com.google.android.as`：可选（Android 12L–16 / API 32–36），作用于独立运行的 ASI 通知助理。
 
 **可选识别规则模式：**
 
-| 模式 | 应用内行为（Google 信息） | 通知栏行为（启用 `system` 作用域后） |
+| 模式 | 应用内行为（Google 信息） | 通知栏行为（启用对应通知作用域后） |
 |---|---|---|
 | **2FHey**（默认） | 优先匹配扩展后的多语言规则，未命中时回退至 Google 原生规则 | 系统未生成复制建议且仍有槽位时，使用 2FHey 扩展规则尝试补充 |
-| **Google 信息**（仅启用 `system` 作用域时显示为 **仅使用原有规则**） | 仅使用宿主原有规则，原始配置不做改动 | 不补充扩展规则，仅保留系统原有建议 |
+| **Google 信息**（仅启用通知作用域时显示为 **仅使用原有规则**） | 仅使用宿主原有规则，原始配置不做改动 | 不补充扩展规则，仅保留系统原有建议 |
 | **OTPHelper**（外部插件） | 优先使用插件提供的词表与排除项（如排除“发票验证码”），未命中时回退至原生规则 | 系统未生成复制建议且仍有槽位时，使用已缓存的插件词表尝试补充 |
 
 > 开发第三方词表插件可参考 [otphelper-plugin/README.md](otphelper-plugin/README.md#ipc-约定) 中的 `com.ypemc.messagesotpenhance.action.LANGUAGE_RULES` 服务协议说明。

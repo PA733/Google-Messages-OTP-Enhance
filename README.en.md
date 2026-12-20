@@ -29,7 +29,7 @@ The module only extends OTP pattern recognition rules: in-app copy actions are p
 
 ## Features
 
-- **In-app multilingual rule extension for Google Messages**: Dynamically locates and caches the host rule loader via DexKit, prepending additional language patterns in memory ahead of the native configuration while falling back to Google's original rules when unmatched, without modifying Google Messages preferences or message databases.
+- **In-app and notification multilingual rule extension**: Dynamically locates and caches the Google Messages rule loader via DexKit, prepending multilingual patterns in memory while falling back to native rules when unmatched; for notifications, supports Android 12L–16 (ExtServices and standalone ASI) as well as Android 17 (`system_server` + ASI PCC), covering Simplified/Traditional Chinese and up to 8-digit codes with leading zeros preserved, while avoiding duplicate suggestions and ambiguous multi-code selections.
 - **Pluggable rule profiles with live switching**: Ships with `2FHey` (default, adapted from a pinned 2FHey vocabulary and extended for Chinese full-width separators, Traditional Chinese, leading-code layouts, Japanese, Korean, Arabic, etc.) and `Google Messages` (native rules only), and supports loading declarative vocabularies (`otp-language/1` protocol) over Android `Messenger` IPC from the standalone `OTPHelper` plugin.
 - **Zero Android permissions**: Neither APK requests any Android permissions or accesses the network.
 
@@ -39,10 +39,12 @@ The module only extends OTP pattern recognition rules: in-app copy actions are p
 
 **Device Runtime Requirements:**
 
-- Android 13 to Android 17 (`minSdk 32`, `targetSdk 37`)
+- Android 12L to Android 17 (API 32–37, `minSdk 32`, `targetSdk 37`)
 - LSPosed framework supporting `libxposed API 102` (including static scopes and `RemotePreferences`)
 - Google Messages (`com.google.android.apps.messaging`)
-- For notification copy suggestions: Android 17 (API 37) primary user profile with Android System Intelligence (`com.google.android.as`) installed. No specific ASI version is enforced; each time ASI's PCC process starts, DexKit dynamically locates the required classes and methods, falling back to system suggestions if no unique match is found or runtime types mismatch (see [docs/asi-extraction.md](docs/asi-extraction.md) and [docs/asi-pcc.md](docs/asi-pcc.md))
+- For notification copy suggestions (primary user profile required):
+  - **Android 12L–16 (API 32–36)**: Supports ExtServices (`android.ext.services` / `com.google.android.ext.services`) and standalone Android System Intelligence (`com.google.android.as`)
+  - **Android 17 (API 37)**: Attaches to ASI's PCC process via `system_server` with no ASI version restriction; each time PCC starts, DexKit dynamically locates the required classes and methods, falling back to system suggestions if no unique match is found or runtime types mismatch (see [docs/asi-extraction.md](docs/asi-extraction.md) and [docs/asi-pcc.md](docs/asi-pcc.md))
 
 **Build Environment Requirements:**
 
@@ -95,7 +97,10 @@ Enable the module on the device:
 2. Force-stop and reopen Google Messages (required on initial activation or after updating the module).
 3. Open **Messages OTP Enhance** from the launcher or LSPosed module settings and verify that **2FHey** (Default) is selected. Newly received messages will now use the extended rules.
 4. *(Optional) Enable the OTPHelper plugin*: Build and install `otphelper-plugin` (e.g., `(cd otphelper-plugin && ./gradlew assembleDebug) && adb install -r otphelper-plugin/app/build/outputs/apk/debug/app-debug.apk`). It does not require an LSPosed scope; open the main module's settings and select **OTPHelper** to fetch and cache its vocabulary.
-5. *(Optional) Enable notification copy suggestions*: Also enable **System Framework** (`system`) in LSPosed (do not select SystemUI, ExtServices, or ASI) and **perform a full device reboot** (required after installation, update, or re-signing; a soft zygote restart may leave the LSPosed settings service unbound). Notification suggestions activate automatically whenever runtime requirements are met and `2FHey` or `OTPHelper` is selected—no separate toggle is needed. If only the `system` scope is enabled, Google Messages keeps its original in-app rules.
+5. *(Optional) Enable notification copy suggestions*:
+   - **Android 12L–16 (API 32–36)**: Also enable the notification assistant scope used by your device in LSPosed—ExtServices (`android.ext.services` or `com.google.android.ext.services`) or standalone ASI (`com.google.android.as`); do not select `system`. Restart the target process or reboot the device.
+   - **Android 17 (API 37)**: Also enable **System Framework** (`system`) in LSPosed (do not select SystemUI, ExtServices, or ASI) and **perform a full device reboot** (required after installation, update, or re-signing; a soft zygote restart may leave the LSPosed settings service unbound).
+   - Notification suggestions activate automatically with live switching whenever runtime requirements are met and `2FHey` or `OTPHelper` is selected—no separate toggle is needed. If only notification scope(s) are enabled, Google Messages keeps its original in-app rules.
 
 ## Project Structure
 
@@ -104,7 +109,7 @@ Enable the module on the device:
 ├── app/                          # Main module project (com.ypemc.messagesotpenhance)
 │   ├── build.gradle              # Module build config & dependencies (libxposed, DexKit, Dobby, FlatBuffers)
 │   └── src/
-│       ├── main/java/...         # Google Messages rule injection, settings UI, plugin client, system_server & ASI PCC bridge
+│       ├── main/java/...         # Google Messages rule injection, settings UI, plugin client, ExtServices & ASI PCC adapters
 │       ├── main/cpp/             # libotphook.so native layer (statically linked LSPlant, xDL, and Dobby)
 │       ├── main/res/             # Themes and UI strings across 21 locales
 │       ├── main/resources/META-INF/xposed/ # libxposed API 102 metadata and static scopes (scope.list)
@@ -122,7 +127,7 @@ Enable the module on the device:
 │   ├── hybrid_sign.py            # Signs release APKs with existing API 32–36 v3 & API 37 v3.2 hybrid keys
 │   ├── package_sources.py        # Packages allowlisted source archives and generates dist/SHA256SUMS
 │   ├── compat/                   # Isolated ART compatibility checker across Google Messages APK versions
-│   └── asi/                      # Isolated ART harness for Android 17 ASI classification & LSPlant hooks
+│   └── asi/                      # Isolated ART harness for Android 12L–17 ASI / ExtServices classification & LSPlant hooks
 ├── docs/                         # Technical analyses on ASI routing/extraction, PCC loading, Gboard autofill, and validation
 ├── Google-Messages-OTP.md        # Device-level analysis of missed Chinese OTPs in Google Messages (in Chinese)
 ├── otp-test-cases.csv            # 48 synthetic positive and negative OTP test samples
@@ -158,10 +163,11 @@ python3 tools/package_sources.py
 # Verify local Google Messages base APK certificates (--verify-only), or test rule loader compatibility in an isolated ART VM over ADB (no root required)
 python3 tools/compat/check.py (--verify-only | -s SERIAL) [--module dist/MessagesOTPEnhance.apk] /path/to/messages/*.apk
 
-# Exercise ASI rule supplementation and LSPlant native hooks in an isolated ART VM on an Android 17 device over ADB
+# Exercise ASI / ExtServices rule supplementation and LSPlant native hooks in an isolated ART VM on an Android 12L–17 device over ADB
 # Defaults to debug APK; --release tests the unsigned release APK
 # --scan-only [installed|factory]: Check the installed or factory ASI APK with DexKit without executing ASI code
-python3 tools/asi/check.py -s SERIAL [--release] [--scan-only [installed|factory]]
+# --ext: Run synthetic regression checks against the ExtServices assistant adapter (mutually exclusive with --scan-only)
+python3 tools/asi/check.py -s SERIAL [--release] [--scan-only [installed|factory] | --ext]
 ```
 
 ### Environment Variables
@@ -181,14 +187,16 @@ python3 tools/asi/check.py -s SERIAL [--release] [--scan-only [installed|factory
 **LSPosed Static Scopes (`app/src/main/resources/META-INF/xposed/scope.list`):**
 
 - `com.google.android.apps.messaging`: Targets the main Google Messages process and `:rcs` process for in-app OTP recognition.
-- `system`: Optional; targets `system_server` to mount the module into ASI's PCC process on bind and deliver compiled rule models over an anonymous Binder channel.
+- `system`: Optional (Android 17 / API 37 only); targets `system_server` to mount the module into ASI's PCC process on bind and deliver compiled rule models over an anonymous Binder channel.
+- `android.ext.services` / `com.google.android.ext.services`: Optional (Android 12L–16 / API 32–36); targets the AOSP / Google ExtServices notification assistant.
+- `com.google.android.as`: Optional (Android 12L–16 / API 32–36); targets standalone ASI as the notification assistant.
 
 **Available Rule Profiles:**
 
-| Profile | In-App Behavior (Google Messages) | Notification Behavior (with `system` scope enabled) |
+| Profile | In-App Behavior (Google Messages) | Notification Behavior (with notification scope enabled) |
 |---|---|---|
 | **2FHey** (Default) | Tries extended multilingual rules first, then falls back to Google Messages native rules | Supplies a copy suggestion via 2FHey rules when the system offers none and slots remain |
-| **Google Messages** (shown as **Original rules only** when only `system` scope is enabled) | Uses only the original Google Messages rules without modifying native config | Disables extra recognition and keeps system suggestions only |
+| **Google Messages** (shown as **Original rules only** when only notification scope is enabled) | Uses only the original Google Messages rules without modifying native config | Disables extra recognition and keeps system suggestions only |
 | **OTPHelper** (Plugin) | Tries the plugin's vocabulary and exclusions (e.g., invoice verification labels), then falls back to native rules | Supplies a copy suggestion using the saved plugin vocabulary when the system offers none |
 
 > For developing compatible third-party vocabulary plugins, see the `com.ypemc.messagesotpenhance.action.LANGUAGE_RULES` IPC specification in [otphelper-plugin/README.md](otphelper-plugin/README.md).

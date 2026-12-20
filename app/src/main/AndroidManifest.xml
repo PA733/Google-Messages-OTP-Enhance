@@ -2,6 +2,8 @@
     xmlns:tools="http://schemas.android.com/tools">
     <queries>
         <package android:name="com.google.android.as" />
+        <package android:name="android.ext.services" />
+        <package android:name="com.google.android.ext.services" />
         <intent>
             <action android:name="com.ypemc.messagesotpenhance.action.LANGUAGE_RULES" />
         </intent>

@@ -2,16 +2,18 @@ package com.ypemc.messagesotpenhance;
 
 import android.content.SharedPreferences;
 import android.content.pm.ApplicationInfo;
+import android.os.Build;
 import android.util.Log;
 import io.github.libxposed.api.XposedModule;
 import java.io.File;
 import java.lang.reflect.Method;
 
-/** Dispatch only to the two verified hosts. Neither branch handles the clipboard. */
+/** Route each scope to its own adapter. No branch handles the clipboard. */
 public final class MessagesModule extends XposedModule {
     private static final String TAG = "MessagesOTPEnhance";
     private boolean installed;
     private boolean handlesMessages;
+    private String assistantProcess;
     private boolean handlesSystem;
     // Android stores preference listeners weakly. Keep this listener for the process lifetime.
     private SharedPreferences.OnSharedPreferenceChangeListener listener;
@@ -21,6 +23,7 @@ public final class MessagesModule extends XposedModule {
         String name = param.getProcessName();
         handlesMessages = GrammarLocator.PACKAGE.equals(name)
                 || (GrammarLocator.PACKAGE + ":rcs").equals(name);
+        if (NotificationTargets.direct(Build.VERSION.SDK_INT, name)) assistantProcess = name;
         log(Log.INFO, TAG, "Module loaded.");
     }
 
@@ -55,12 +58,20 @@ public final class MessagesModule extends XposedModule {
 
     @Override
     public synchronized void onPackageReady(PackageReadyParam param) {
-        if (!handlesMessages || installed || !param.isFirstPackage()) return;
-        String expected = GrammarLocator.PACKAGE;
+        if (installed || !param.isFirstPackage()) return;
+        String expected = handlesMessages ? GrammarLocator.PACKAGE : assistantProcess;
+        if (expected == null) return;
         if (!expected.equals(param.getPackageName())) return;
         try {
             ApplicationInfo app = param.getApplicationInfo();
             if (!expected.equals(app.packageName) || app.sourceDir == null) return;
+            if (!handlesMessages) {
+                installed = DirectNotificationRuntime.install(this, app, param.getClassLoader());
+                log(installed ? Log.INFO : Log.WARN, TAG, installed
+                        ? "Notification adapter ready."
+                        : "No compatible notification adapter. Keeping system suggestions.");
+                return;
+            }
             File dir = app.dataDir == null ? null : new File(app.dataDir, "code_cache");
             Method loader = LocatorCache.locate(new File(app.sourceDir), dir,
                     param.getClassLoader(), GrammarLocator::scan);

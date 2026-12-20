@@ -11,6 +11,41 @@ public final class AsiRequestGuardTest {
     private static final List<String> HINT = List.of("notification");
     private final AsiRequestGuard guard = new AsiRequestGuard();
 
+    @Test public void localClassificationMustBelongToThisFrameAndCanOnlyRunOnce() {
+        var first = guard.begin(KEY, true);
+        var foreign = new AsiRequestGuard().begin(KEY, true);
+        assertFalse(guard.claimLocal(null, KEY, HINT, 2, true));
+        assertFalse(guard.claimLocal(foreign, KEY, HINT, 2, true));
+        assertFalse(guard.claimLocal(first, "other", HINT, 2, true));
+        assertFalse(guard.claimLocal(first, KEY, List.of("in_app"), 2, true));
+        assertFalse(guard.claimLocal(first, KEY, HINT, 0, true));
+        assertFalse(guard.claimLocal(first, KEY, HINT, 2, false));
+        assertTrue(guard.claimLocal(first, KEY, HINT, 2, true));
+        assertTrue(first.hasRoom(1));
+        assertFalse(first.hasRoom(2));
+        assertFalse(guard.claimLocal(first, KEY, HINT, 2, true));
+        var update = guard.begin(KEY, false);
+        assertFalse(guard.live(first));
+        assertFalse(guard.claimLocal(update, KEY, HINT, 2, true));
+        guard.finish(first);
+        guard.finish(update);
+        assertFalse(guard.hasPending());
+    }
+
+    @Test public void localAndBinderRequestsCannotConsumeEachOthersTickets() {
+        var first = guard.begin(KEY, true);
+        Object extras = new Object();
+        guard.authorize(KEY, extras, AsiModel.PACKAGE, HINT, 1, true);
+        assertFalse(guard.claimLocal(first, KEY, HINT, 2, true));
+        assertSame(first, guard.claim(extras));
+        guard.finish(first);
+        var next = guard.begin(KEY, true);
+        assertTrue(guard.claimLocal(next, KEY, HINT, -1, true));
+        guard.authorize(KEY, extras, AsiModel.PACKAGE, HINT, 2, true);
+        assertNull(guard.claim(extras));
+        guard.finish(next);
+    }
+
     @Test public void requireSourceAndCallerAndIdentityAcrossThreads() {
         Object extras = new String("metadata");
         guard.authorize(KEY, extras, AsiModel.PACKAGE, HINT, 2, true);

@@ -15,6 +15,7 @@ import android.graphics.Insets;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
+import android.os.Build;
 import android.os.Bundle;
 import android.text.SpannableString;
 import android.text.Spanned;
@@ -113,16 +114,20 @@ public final class SettingsActivity extends Activity {
         super.onStop();
     }
 
-    private boolean supportsSystemScope(List<String> scope) {
-        if (!scope.contains(PccProtocol.SYSTEM_SCOPE)
-                && !scope.contains(PccProtocol.LEGACY_SYSTEM_SCOPE)) return false;
-        if (!AsiHooks.supportsCurrentUser()) return false;
-        try {
-            getPackageManager().getPackageInfo(AsiModel.PACKAGE, 0);
-            return true;
-        } catch (PackageManager.NameNotFoundException | SecurityException ignored) {
-            return false;
+    private boolean supportsNotificationScope(List<String> scope) {
+        if (!NotificationTargets.primaryUser()) return false;
+        for (String target : scope) {
+            boolean pcc = Build.VERSION.SDK_INT == 37 && (PccProtocol.SYSTEM_SCOPE.equals(target)
+                    || PccProtocol.LEGACY_SYSTEM_SCOPE.equals(target));
+            if (!pcc && !NotificationTargets.direct(Build.VERSION.SDK_INT, target)) continue;
+            try {
+                getPackageManager().getPackageInfo(pcc ? AsiModel.PACKAGE : target, 0);
+                return true;
+            } catch (PackageManager.NameNotFoundException | SecurityException ignored) {
+                // Another selected notification host may be present.
+            }
         }
+        return false;
     }
 
     private void refresh() {
@@ -135,7 +140,7 @@ public final class SettingsActivity extends Activity {
             try {
                 List<String> scope = service.getScope();
                 messagesScope = scope.contains(GrammarLocator.PACKAGE);
-                if (messagesScope || supportsSystemScope(scope)) {
+                if (messagesScope || supportsNotificationScope(scope)) {
                     prefs = service.getRemotePreferences(Engines.GROUP);
                     selection = Engines.selection(prefs);
                 }
@@ -148,8 +153,8 @@ public final class SettingsActivity extends Activity {
 
     private void render() {
         options.removeAllViews();
-        boolean systemOnly = !messagesScope && prefs != null;
-        if (!systemOnly) {
+        boolean notificationsOnly = !messagesScope && prefs != null;
+        if (!notificationsOnly) {
             int state = prefs != null ? R.string.connected
                     : checking ? R.string.connecting : R.string.missing;
             TextView status = text(state, 14, prefs != null ? accent : secondary);
@@ -157,11 +162,11 @@ public final class SettingsActivity extends Activity {
             add(options, status, 12);
         }
         section(R.string.built_in);
-        option(getString(R.string.twofhey), getString(systemOnly
+        option(getString(R.string.twofhey), getString(notificationsOnly
                         ? R.string.twofhey_short_desc : R.string.twofhey_desc),
                 Engines.DEFAULT.equals(selection), () -> save(Engines.DEFAULT), true);
-        option(getString(systemOnly ? R.string.original_rules : R.string.native_name),
-                systemOnly ? "" : getString(R.string.native_desc),
+        option(getString(notificationsOnly ? R.string.original_rules : R.string.native_name),
+                notificationsOnly ? "" : getString(R.string.native_desc),
                 Engines.NATIVE.equals(selection), () -> save(Engines.NATIVE), false);
         section(R.string.plugins);
         Set<String> seen = new HashSet<>();

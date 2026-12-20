@@ -26,9 +26,7 @@ final class GrammarLocator {
     }
 
     static Method scan(String apk, ClassLoader loader) throws ReflectiveOperationException {
-        System.loadLibrary("dexkit");
-        try (DexKitBridge bridge = DexKitBridge.create(apk)) {
-            bridge.setThreadNum(3);
+        try (DexKitBridge bridge = HostCode.open(apk)) {
             MethodData match = null;
             for (MethodData data : bridge.findMethod(FindMethod.create().matcher(
                     MethodMatcher.create().returnType(boolean.class).paramTypes(byte[].class)
@@ -45,8 +43,7 @@ final class GrammarLocator {
 
     static Method resolve(ClassLoader loader, String owner, String name)
             throws ReflectiveOperationException {
-        Class<?> type = Class.forName(owner, false, loader);
-        if (type.getClassLoader() != loader) return null;
+        Class<?> type = HostCode.load(loader, owner);
         Method method = type.getDeclaredMethod(name, byte[].class);
         int flags = method.getModifiers();
         return method.getReturnType() == boolean.class && !Modifier.isStatic(flags)

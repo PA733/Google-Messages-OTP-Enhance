@@ -58,6 +58,15 @@ final class AsiModel {
     }
 
     static byte[] build(InputStream asset, String selection) throws IOException {
+        return build(asset, selection, false);
+    }
+
+    static byte[] buildForExtServices(InputStream asset, String selection) throws IOException {
+        return build(asset, selection, true);
+    }
+
+    private static byte[] build(InputStream asset, String selection, boolean detectLanguage)
+            throws IOException {
         String[] expressions = patterns(selection);
         if (expressions == null) throw new IllegalArgumentException("No language rules");
         byte[] factory = read(asset);
@@ -84,6 +93,21 @@ final class AsiModel {
             builder.addOffset(0, vector, 0);
             builder.addBoolean(1, false, true); // Compile before publishing the classifier.
             int rulesModel = builder.endTable();
+            // ExtServices detects the language of each message. Very short inputs such as
+            // "OTP 01234567" can have no language tag. The supplemental grammar works without
+            // one. Only extend a factory table with all-default preconditions, preserving
+            // custom thresholds (including sensitivity) on any other model.
+            int preconditions = 0;
+            if (detectLanguage && hasField(source, root, 6)) {
+                int table = ref(source, root, 6);
+                int vtable = table - source.getInt(table);
+                if (source.getShort(vtable) == 4 && source.getShort(vtable + 2) == 4) {
+                    builder.startTable(8);
+                    builder.addBoolean(6, true, false); // handle_missing_locale_as_supported
+                    builder.addBoolean(7, true, false); // handle_unknown_locale_as_supported
+                    preconditions = builder.endTable();
+                }
+            }
             // The factory model opts out of exact-match deduplication. Use TC3's defaults
             // here so two labels for one span (e.g. 验证码（OTP）) give one candidate.
             builder.startTable(7); // RankingOptions
@@ -93,7 +117,9 @@ final class AsiModel {
             // schema. Do not import unrelated rules or annotation mappings.
             builder.addOffset(0, base - ref(source, root, 0), 0);
             for (int slot : new int[]{2, 4, 6, 11, 12, 13}) {
-                if (hasField(source, root, slot)) {
+                if (slot == 6 && preconditions != 0) {
+                    builder.addOffset(slot, preconditions, 0);
+                } else if (hasField(source, root, slot)) {
                     builder.addOffset(slot, base - ref(source, root, slot), 0);
                 }
             }

@@ -46,9 +46,8 @@ final class AsiRequestGuard {
 
     synchronized void authorize(String key, Object extras, String caller, List<String> hints,
                                 int limit, boolean copyAllowed) {
-        if (!AsiModel.PACKAGE.equals(caller) || extras == null || !copyAllowed
-                || hints == null || hints.size() != 1 || !"notification".equals(hints.get(0))
-                || limit == 0 || limit < -1) return;
+        if (!AsiModel.PACKAGE.equals(caller) || extras == null
+                || !eligible(hints, limit, copyAllowed)) return;
         for (Ticket ticket : pending) {
             if (ticket.cancelled || !ticket.key.equals(key)) continue;
             if (ticket.extras != null) {
@@ -59,6 +58,23 @@ final class AsiRequestGuard {
             ticket.limit = limit;
             return;
         }
+    }
+
+    private static boolean eligible(List<String> hints, int limit, boolean copyAllowed) {
+        return copyAllowed && hints != null && hints.size() == 1 && "notification".equals(hints.get(0))
+                && (limit == -1 || limit > 0);
+    }
+
+    // ExtServices calls the platform session synchronously on the assistant's thread.
+    // Require the exact ticket for that stack frame, not just a matching notification key.
+    synchronized boolean claimLocal(Ticket ticket, String key, List<String> hints,
+                                    int limit, boolean copyAllowed) {
+        if (ticket == null || ticket.cancelled || ticket.used || ticket.extras != null
+                || !pending.contains(ticket) || !ticket.key.equals(key)
+                || !eligible(hints, limit, copyAllowed)) return false;
+        ticket.used = true;
+        ticket.limit = limit;
+        return true;
     }
 
     synchronized Ticket claim(Object extras) {

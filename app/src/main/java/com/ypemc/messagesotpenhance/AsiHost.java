@@ -49,13 +49,13 @@ final class AsiHost {
 
     AsiHost(ClassLoader loader, AsiLocator.Spec spec) throws ReflectiveOperationException {
         if (loader == null || spec == null) throw new ClassNotFoundException("Missing ASI spec");
-        Class<?> service = loadHosted(AsiLocator.SERVICE, loader);
-        Class<?> task = loadHosted(spec.taskClass, loader);
-        Class<?> classifier = loadHosted(AsiLocator.CLASSIFIER, loader);
-        Class<?> request = loadHosted(spec.requestClass, loader);
-        Class<?> action = loadHosted(spec.actionClass, loader);
-        Class<?> options = loadHosted(spec.optionsClass, loader);
-        Class<?> model = loadHosted(spec.modelClass, loader);
+        Class<?> service = HostCode.load(loader, AsiLocator.SERVICE);
+        Class<?> task = HostCode.load(loader, spec.taskClass);
+        Class<?> classifier = HostCode.load(loader, AsiLocator.CLASSIFIER);
+        Class<?> request = HostCode.load(loader, spec.requestClass);
+        Class<?> action = HostCode.load(loader, spec.actionClass);
+        Class<?> options = HostCode.load(loader, spec.optionsClass);
+        Class<?> model = HostCode.load(loader, spec.modelClass);
         if (!Runnable.class.isAssignableFrom(task) || !Closeable.class.isAssignableFrom(model))
             throw new ClassNotFoundException("Unexpected ASI type hierarchy");
 
@@ -102,13 +102,6 @@ final class AsiHost {
             throws ClassNotFoundException {
         if (spec == null) throw new ClassNotFoundException("Incompatible ASI build");
         return spec;
-    }
-
-    private static Class<?> loadHosted(String name, ClassLoader loader)
-            throws ClassNotFoundException {
-        Class<?> cls = Class.forName(name, false, loader);
-        if (cls.getClassLoader() != loader) throw new ClassNotFoundException(name);
-        return cls;
     }
 
     private static Method concreteMethod(Class<?> owner, boolean isStatic, String name,
@@ -255,7 +248,10 @@ final class AsiHost {
     }
 
     AsiRequestGuard.Ticket begin(AsiRequestGuard guard, Object task) throws IllegalAccessException {
-        StatusBarNotification item = (StatusBarNotification) notification.get(task);
+        return beginNotification(guard, (StatusBarNotification) notification.get(task));
+    }
+
+    static AsiRequestGuard.Ticket beginNotification(AsiRequestGuard guard, StatusBarNotification item) {
         if (item == null || !GrammarLocator.PACKAGE.equals(item.getPackageName())
                 || !Process.myUserHandle().equals(item.getUser())
                 || !UserHandle.getUserHandleForUid(0).equals(item.getUser())) return null;
@@ -340,7 +336,7 @@ final class AsiHost {
         }
     }
 
-    private static AssetFileDescriptor memfd(byte[] data) throws Exception {
+    static AssetFileDescriptor memfd(byte[] data) throws Exception {
         FileDescriptor fd = Os.memfd_create("notification-languages", OsConstants.MFD_CLOEXEC);
         try {
             for (int at = 0; at < data.length;) {
