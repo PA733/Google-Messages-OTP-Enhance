@@ -4,7 +4,7 @@
 
 ## 使用
 
-1. 安装主模块，在 LSPosed 中为 **Google 信息** 启用模块。首次启用或升级模块后重新启动 Google 信息。只需应用内识别时，保留这一个作用域即可。
+1. 安装主模块，在 LSPosed 中选择作用域。**Google 信息** 用于应用内识别，首次启用或升级后重新启动 Google 信息。**系统框架 / System Framework**（`system`）用于通知栏，启用、升级或更换签名后请完整重启手机。无需勾选 SystemUI、ExtServices 或 ASI。
 2. 打开“信息验证码增强”，或通过 LSPosed 的模块设置进入。选择一种识别方式。切换从下一次识别开始生效，无需重启，不会重新扫描旧短信。
 3. 如需 OTPHelper，再安装 `OTPHelperPlugin.apk`，返回设置页选择 **OTPHelper**。插件没有独立启动器，不需要 LSPosed 作用域。更新插件后再次点选它，即可刷新规则。
 
@@ -14,13 +14,9 @@
 | **Google 信息** | 只使用应用原本的验证码规则，原始配置不作任何改动。 |
 | **OTPHelper** | 使用独立插件提供的词表和匹配方向，再回退到 Google 原有规则。插件只在用户选择它时提供词表。 |
 
-## 可选的通知复制建议
+## 通知栏与会话列表
 
-**默认关闭。** 在 LSPosed 中额外勾选 **系统框架 / System Framework**（作用域名 `system`），重启手机。在模块设置中选择 **2FHey** 或 **OTPHelper**，打开 **在 Google 信息通知中补充复制建议**。无需勾选 SystemUI、ExtServices 或 ASI（`com.google.android.as`）。
-
-系统先照常识别。没有复制建议且仍有位置时，才会尝试所选规则。关闭开关不影响应用内识别。选择 **Google 信息** 会暂停补充识别，切回扩展规则时恢复此前的开关选择。若只为系统框架启用模块，应用内仍使用原有规则，设置页将原生选项显示为 **仅使用系统原有建议**。通知助理启动时，模块会在后台提前加载规则。准备期间收到的通知仍沿用系统结果。安装、更新模块或更换签名后请**完整重启手机**。仅重启 zygote 时 LSPosed 设置服务可能尚未绑定，通知增强开关会暂时不可用。
-
-通知增强需要 Android 17（API 37）主用户环境和 Android System Intelligence（ASI）。**开关不限定 ASI 版本号。** 每次 ASI 的 PCC 进程启动时，模块使用 DexKit 查找所需的类和方法。如果找不到唯一匹配、运行时类型不符或模型加载失败，通知仍使用系统原有建议。增强只面向 Google 信息发出的合格消息通知，同包的 RCS 消息也可能符合条件。
+通知栏识别需要 Android 17（API 37）主用户环境和 Android System Intelligence（ASI）。Google 信息发出的短信和 RCS 消息都可能显示复制按钮。点按按钮才会复制。仅启用系统框架时，Google 信息应用内仍使用原有规则。
 
 [独立测试](tools/asi/README.md)中，ASI `17013181` 和出厂版 `16912473` 均通过结构检查。完整的虚构样本测试使用 `17013181` 和 ExtServices 内置的 v103 模型。2026-12-20 的并排测试包已在 Pixel 11 Pro XL / Android 17 / LSPosed 2.2.3 上完成 system_server → PCC 挂载、LSPlant 初始化、4 个方法 Hook 和规则模型加载（日志见 [PCC 实机复核](docs/asi-pcc.md)）。真实来信在通知栏的按钮显示仍需另行确认。
 

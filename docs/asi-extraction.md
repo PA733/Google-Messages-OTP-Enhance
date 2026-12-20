@@ -32,7 +32,8 @@
 
 ## 生效范围与回退
 
-- 设置页检查是否安装 ASI，并与 [AsiHooks](../app/src/main/java/com/ypemc/messagesotpenhance/AsiHooks.java) 共用 Android 17（API 37）和主用户检查。开关不限定 ASI 版本号，仅表示用户希望尝试补充建议。
+- [AsiHooks](../app/src/main/java/com/ypemc/messagesotpenhance/AsiHooks.java) 限定 Android 17（API 37）主用户，不限定 ASI 版本号。只启用系统框架时，设置页还会检查是否安装了 ASI，再允许选择识别规则。
+- [PccModelBridge](../app/src/main/java/com/ypemc/messagesotpenhance/PccModelBridge.java) 直接使用当前识别规则。未保存选择时使用 2FHey，选择原生规则时仅保留系统建议。切回 2FHey 或有效的插件词表后自动恢复。旧版的通知偏好不再参与判断，无需打开设置页。
 - 系统框架在 [ASI 的 PCC 进程绑定时](asi-pcc.md)挂载模块。[AsiLocator](../app/src/main/java/com/ypemc/messagesotpenhance/AsiLocator.java) 检查基础 APK 中是否包含分类库，并用 DexKit 根据方法签名、字段类型和字符串特征查找唯一匹配。[AsiHost](../app/src/main/java/com/ypemc/messagesotpenhance/AsiHost.java) 再核对运行时类型。缺少匹配、匹配不唯一或类型不符时，保留系统原有建议。
 - [来源检查](../app/src/main/java/com/ypemc/messagesotpenhance/AsiRequestGuard.java)只观察现有调用。主用户的 Google 信息必须同时是通知所属包和实际发出包。要求是允许系统操作的消息通知，排除保密、分组摘要、常驻及自带上下文操作的通知。模块没有读短信数据库来区分 SMS 和 RCS。
 - 通知助理和分类服务可能处于不同线程。只在该通知任务执行期间临时关联通知标识和请求附加信息的对象身份。要求系统报告的调用包为 ASI、场景为通知、请求允许复制。未知来源、重叠更新、过期、重复消费或任一校验失败都沿用原结果。通知任务结束时清理关联，不记入日志。

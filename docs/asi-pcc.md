@@ -40,7 +40,7 @@
    - ASI 的通知助理和通知监听服务都继承 `NotificationListenerService`。`PccEntryFactory.instantiateService()` 创建它们时，用先前保存的宿主 `Application` 触发预加载。此时新建的服务还没有可用的上下文。订阅和加载模型均在后台执行，两个服务共用一次订阅。若通知早于模型就绪，仍沿用系统建议，不阻塞通知或补扫旧消息。
    - `PccBootstrap` 在首次安装失败后会通过主线程消息队列有限重试（最多 5 次，间隔约 0.3–2 秒），重试成功即补做预加载。未触发预加载或订阅失败时，文本分类服务的 `onCreate` 和 `onSuggestConversationActions` 仍可启动订阅。
    - `PccModelBridge` 不在 `onSystemServerStarting` 读取偏好，而是在 PCC 首次请求时读取并注册监听，避免开机早期拿到空默认值。
-   - **安装/更新模块或更换签名后必须完整重启手机**。实测旧模块被替换后，仅软重启 zygote 时 LSPosed 的 `XposedProvider` 尚未向模块设置页发送服务 Binder，设置开关会保持灰色；完整重启后服务绑定恢复，开关即可使用。
+   - **安装/更新模块或更换签名后必须完整重启手机**。实测旧模块被替换后，仅软重启 zygote 时 LSPosed 的 `XposedProvider` 尚未向模块设置页发送服务 Binder，无法切换识别规则。完整重启后服务绑定恢复。
 
 ## 构建与来源
 

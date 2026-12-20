@@ -16,7 +16,6 @@ import android.view.textclassifier.ConversationActions;
 import android.view.textclassifier.TextClassifier;
 
 import io.github.libxposed.api.XposedInterface;
-import io.github.libxposed.api.XposedModuleInterface;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.InvocationHandler;
@@ -48,8 +47,6 @@ public final class CheckAsi {
     private final Map<String,Object> choices = new HashMap<>();
     private SharedPreferences.OnSharedPreferenceChangeListener listener;
     private SharedPreferences prefs;
-    private AsiHooks.ConfigObserver configObserver;
-    private AsiHooks.ModelLoader modelLoader;
     private final AsiHost host;
     private final Context context;
     private final Path dir;
@@ -135,8 +132,7 @@ public final class CheckAsi {
     }
 
     private byte[] model(Context app) throws Exception {
-        if (!Boolean.TRUE.equals(choices.get(Engines.NOTIFICATIONS))) return null;
-        String selection = (String) choices.getOrDefault(Engines.KEY, Engines.DEFAULT);
+        String selection = Engines.selection(prefs);
         if (AsiModel.patterns(selection) == null) return null;
         Resources resources = app.getPackageManager().getResourcesForApplication(AsiModel.EXT);
         try (InputStream asset = resources.getAssets().open(AsiModel.ASSET)) {
@@ -150,7 +146,7 @@ public final class CheckAsi {
                 listener = (SharedPreferences.OnSharedPreferenceChangeListener) args[0];
                 yield null;
             }
-            case "getString", "getBoolean" -> choices.getOrDefault(args[0], args[1]);
+            case "getString" -> choices.getOrDefault(args[0], args[1]);
             default -> throw new AssertionError(method);
         });
         AsiHooks.Runtime runtime = new AsiHooks.Runtime() {
@@ -167,15 +163,10 @@ public final class CheckAsi {
                 require(Looper.myLooper() != Looper.getMainLooper(), "subscription on main thread");
                 if (subscriptions.incrementAndGet() == 1 && failFirstSubscription)
                     throw new java.io.IOException("simulated unavailable settings");
-                configObserver = observer;
-                modelLoader = CheckAsi.this::model;
                 prefs.registerOnSharedPreferenceChangeListener((source, key) -> {
-                    if (key == null || Engines.KEY.equals(key)
-                            || Engines.NOTIFICATIONS.equals(key)) {
-                        configObserver.update(modelLoader);
-                    }
+                    if (Engines.affectsSelection(key)) observer.update(CheckAsi.this::model);
                 });
-                observer.update(modelLoader);
+                observer.update(CheckAsi.this::model);
             }
         };
         AsiHooks hooks = AsiHooks.install(runtime, context.getApplicationInfo().sourceDir, LOADER);
@@ -201,7 +192,8 @@ public final class CheckAsi {
     private void firstNotification() throws Throwable {
         String data = Files.readString(dir.resolve("profile.txt")).trim();
         choices.put(Engines.KEY, Engines.external("com.ypemc.messagesotpenhance.otphelper/.RulesService", data));
-        choices.put(Engines.NOTIFICATIONS, true);
+        // A saved opt-out from the old UI must not suppress the selected profile on upgrade.
+        choices.put("notifications.v1", false);
         AsiHooks hooks = install();
         Class<?> assistant = Class.forName(
                 "com.google.android.apps.miphone.aiai.common.notification.service.AiAiNotificationAssistantService",
@@ -236,10 +228,9 @@ public final class CheckAsi {
                 .equals(event), "unexpected adapter state: " + event);
     }
 
-    private void change(String key, Object value, boolean ready) throws InterruptedException {
-        choices.put(key, value);
-        configObserver.update(modelLoader);
-        expectState(ready);
+    private void select(String value) {
+        choices.put(Engines.KEY, value);
+        listener.onSharedPreferenceChanged(prefs, Engines.KEY);
     }
 
     private StatusBarNotification sample(String pkg, String op, int user, boolean allow) {
@@ -464,35 +455,34 @@ public final class CheckAsi {
         });
         String warning = states.poll(8, TimeUnit.SECONDS);
         require(warning != null && warning.contains("settings unavailable"), "failed preload");
-        createClassifierService();
-        expectState(false);
-        require(subscriptions.get() == 2, "classifier fallback after failed preload");
+        // This first task has no model yet. Creating the service retries with empty preferences.
         noPass(task, AsiModel.PACKAGE, 3, true, empty);
-        change(Engines.NOTIFICATIONS, true, true);
+        expectState(true);
+        require(subscriptions.get() == 2, "classifier fallback after failed preload");
         controls();
         corpus("2FHey");
         languages("2FHey");
         String data = Files.readString(dir.resolve("profile.txt")).trim();
         String value = Engines.external("com.ypemc.messagesotpenhance.otphelper/.RulesService", data);
-        change(Engines.KEY, value, true);
+        select(value);
+        expectState(true);
         corpus("OTPHelper");
         platformAction();
         languages("OTPHelper");
         require(correct(suggest("Vahvistuskoodi on 314159."), "314159"), "plugin language");
-        choices.put(Engines.KEY, "external:example/.Invalid\ninvalid");
-        configObserver.update(modelLoader);
+        select("external:example/.Invalid\ninvalid");
         String failure = states.poll(8, TimeUnit.SECONDS);
         require(failure != null && failure.contains("IllegalArgumentException"), "invalid profile");
         noPass(task, AsiModel.PACKAGE, 3, true, empty);
-        change(Engines.KEY, Engines.NATIVE, false);
+        select(Engines.NATIVE);
+        expectState(false);
         noPass(task, AsiModel.PACKAGE, 3, true, empty);
-        change(Engines.KEY, Engines.DEFAULT, true);
+        select(Engines.DEFAULT);
+        expectState(true);
         require(correct(suggest(SAMPLE), "314159"), "reloaded built-in rules");
         require(suggest("Vahvistuskoodi on 314159.") == empty, "plugin disabled");
         require(suggest("验证码：314159。验证码：271828。") == empty, "ambiguous result");
         require(suggest("验证码：".repeat(1024)) == empty, "long non-match");
-        change(Engines.NOTIFICATIONS, false, false);
-        noPass(task, AsiModel.PACKAGE, 3, true, empty);
-        System.out.println("Default off, engine switches, system mode and toggle off passed.");
+        System.out.println("Default rules, engine switches and system mode passed.");
     }
 }

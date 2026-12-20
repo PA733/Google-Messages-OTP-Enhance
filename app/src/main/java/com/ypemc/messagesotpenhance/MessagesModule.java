@@ -28,9 +28,9 @@ public final class MessagesModule extends XposedModule {
         try {
             SharedPreferences prefs = getRemotePreferences(Engines.GROUP);
             listener = (source, key) -> {
-                if (key != null && !Engines.KEY.equals(key)) return;
+                if (!Engines.affectsSelection(key)) return;
                 try {
-                    String mode = source.getString(Engines.KEY, Engines.DEFAULT);
+                    String mode = Engines.selection(source);
                     engines.select(mode);
                     log(Log.INFO, TAG, "Active profile: " + Engines.name(mode));
                 } catch (RuntimeException ignored) {

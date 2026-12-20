@@ -92,10 +92,7 @@ final class PccModelBridge extends Binder {
                 if (value == null) return false;
                 if (listener == null) {
                     listener = (source, key) -> {
-                        if (key == null || Engines.KEY.equals(key)
-                                || Engines.NOTIFICATIONS.equals(key)) {
-                            scheduleRefresh();
-                        }
+                        if (Engines.affectsSelection(key)) scheduleRefresh();
                     };
                     value.registerOnSharedPreferenceChangeListener(listener);
                 }
@@ -125,10 +122,9 @@ final class PccModelBridge extends Binder {
                 current = prefs;
             }
             if (current == null) return;
-            String selection = current.getString(Engines.KEY, Engines.DEFAULT);
-            boolean enabled = current.getBoolean(Engines.NOTIFICATIONS, false);
+            String selection = Engines.selection(current);
             byte[] next = null;
-            if (enabled && AsiModel.patterns(selection) != null) {
+            if (AsiModel.patterns(selection) != null) {
                 Context context = systemContext();
                 if (context == null) {
                     Log.w(TAG, "Model bridge waiting for system context.");

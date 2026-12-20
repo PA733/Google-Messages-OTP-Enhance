@@ -1,16 +1,25 @@
 package com.ypemc.messagesotpenhance;
 
+import android.content.SharedPreferences;
+
 /** A single RemotePreferences value makes a mode/profile change atomic. */
 final class Engines {
     static final String GROUP = "languages";
     static final String KEY = "engine.v1";
-    static final String NOTIFICATIONS = "notifications.v1";
     static final String DEFAULT = "2fhey";
     static final String NATIVE = "google";
     static final String EXTERNAL = "external:";
 
     private String active;
     private GrammarExtension rules;
+
+    static String selection(SharedPreferences prefs) {
+        return prefs.getString(KEY, DEFAULT);
+    }
+
+    static boolean affectsSelection(String key) {
+        return key == null || KEY.equals(key);
+    }
 
     static String external(String component, String data) {
         if (component == null || component.isEmpty() || component.length() > 512

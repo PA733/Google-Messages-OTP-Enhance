@@ -2,15 +2,44 @@ package com.ypemc.messagesotpenhance;
 
 import static org.junit.Assert.*;
 
+import android.content.SharedPreferences;
+
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
+import java.lang.reflect.Proxy;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.regex.Pattern;
 import org.junit.Test;
 
 public final class AsiModelTest {
     private static final String EXAMPLE = "otp-language/1\ninline\t验证码\njoin\t为";
+
+    @Test public void notificationRulesFollowOnlyTheSelectedEngine() {
+        Map<String, Object> saved = new HashMap<>();
+        SharedPreferences prefs = (SharedPreferences) Proxy.newProxyInstance(
+                getClass().getClassLoader(), new Class<?>[]{SharedPreferences.class},
+                (proxy, method, args) -> {
+                    assertEquals("getString", method.getName());
+                    assertEquals(Engines.KEY, args[0]);
+                    return saved.getOrDefault(args[0], args[1]);
+                });
+        String legacyKey = "notifications.v1";
+        assertTrue(Engines.affectsSelection(Engines.KEY));
+        assertTrue(Engines.affectsSelection(null));
+        assertFalse(Engines.affectsSelection(legacyKey));
+        assertEquals(Engines.DEFAULT, Engines.selection(prefs));
+        saved.put(legacyKey, false);
+        assertArrayEquals(AsiModel.patterns(Engines.DEFAULT), AsiModel.patterns(Engines.selection(prefs)));
+        String plugin = Engines.external("example/.Plugin", EXAMPLE);
+        saved.put(Engines.KEY, plugin);
+        assertArrayEquals(AsiModel.patterns(plugin), AsiModel.patterns(Engines.selection(prefs)));
+        saved.put(legacyKey, true);
+        saved.put(Engines.KEY, Engines.NATIVE);
+        assertNull(AsiModel.patterns(Engines.selection(prefs)));
+    }
 
     @Test public void hostSpecificRulesDoNotMutateMessagesRules() {
         String[] before = Languages.patterns();

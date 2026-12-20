@@ -30,7 +30,6 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RadioButton;
 import android.widget.ScrollView;
-import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -49,7 +48,7 @@ public final class SettingsActivity extends Activity {
     private String pendingId;
     private int primary, secondary, accent, selected, card;
     private boolean checking = true;
-    private boolean messagesScope, asiScope, asiPresent, asiSupported, notifications;
+    private boolean messagesScope;
     private final Runnable finishCheck = () -> { checking = false; refresh(); };
 
     @Override protected void onCreate(Bundle state) {
@@ -114,30 +113,31 @@ public final class SettingsActivity extends Activity {
         super.onStop();
     }
 
+    private boolean supportsSystemScope(List<String> scope) {
+        if (!scope.contains(PccProtocol.SYSTEM_SCOPE)
+                && !scope.contains(PccProtocol.LEGACY_SYSTEM_SCOPE)) return false;
+        if (!AsiHooks.supportsCurrentUser()) return false;
+        try {
+            getPackageManager().getPackageInfo(AsiModel.PACKAGE, 0);
+            return true;
+        } catch (PackageManager.NameNotFoundException | SecurityException ignored) {
+            return false;
+        }
+    }
+
     private void refresh() {
         prefs = null;
         selection = Engines.DEFAULT;
-        messagesScope = asiScope = notifications = false;
-        asiPresent = asiSupported = false;
-        try {
-            getPackageManager().getPackageInfo(AsiModel.PACKAGE, 0);
-            asiPresent = true;
-            asiSupported = AsiHooks.supportsCurrentUser();
-        } catch (PackageManager.NameNotFoundException | SecurityException ignored) {
-            // Devices without ASI keep the original settings page.
-        }
+        messagesScope = false;
         XposedService service = app.service;
         if (service != null) {
             checking = false;
             try {
                 List<String> scope = service.getScope();
                 messagesScope = scope.contains(GrammarLocator.PACKAGE);
-                asiScope = scope.contains(PccProtocol.SYSTEM_SCOPE)
-                        || scope.contains(PccProtocol.LEGACY_SYSTEM_SCOPE);
-                if (messagesScope || (asiScope && asiSupported)) {
+                if (messagesScope || supportsSystemScope(scope)) {
                     prefs = service.getRemotePreferences(Engines.GROUP);
-                    selection = prefs.getString(Engines.KEY, Engines.DEFAULT);
-                    notifications = Boolean.TRUE.equals(prefs.getAll().get(Engines.NOTIFICATIONS));
+                    selection = Engines.selection(prefs);
                 }
             } catch (RuntimeException ignored) {
                 prefs = null;
@@ -148,20 +148,20 @@ public final class SettingsActivity extends Activity {
 
     private void render() {
         options.removeAllViews();
-        boolean connected = messagesScope && prefs != null;
-        boolean onlyNotifications = !messagesScope && asiScope && prefs != null;
-        int state = connected ? R.string.connected : checking ? R.string.connecting
-                : onlyNotifications ? R.string.notifications_only : R.string.missing;
-        TextView status = text(state, 14, connected ? accent : secondary);
-        status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
-        add(options, status, 12);
-        if (asiPresent || asiScope) notificationOption();
+        boolean systemOnly = !messagesScope && prefs != null;
+        if (!systemOnly) {
+            int state = prefs != null ? R.string.connected
+                    : checking ? R.string.connecting : R.string.missing;
+            TextView status = text(state, 14, prefs != null ? accent : secondary);
+            status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+            add(options, status, 12);
+        }
         section(R.string.built_in);
-        option(getString(R.string.twofhey), getString(onlyNotifications
-                        ? R.string.notification_twofhey : R.string.twofhey_desc),
+        option(getString(R.string.twofhey), getString(systemOnly
+                        ? R.string.twofhey_short_desc : R.string.twofhey_desc),
                 Engines.DEFAULT.equals(selection), () -> save(Engines.DEFAULT), true);
-        option(getString(onlyNotifications ? R.string.system_only : R.string.native_name),
-                onlyNotifications ? "" : getString(R.string.native_desc),
+        option(getString(systemOnly ? R.string.original_rules : R.string.native_name),
+                systemOnly ? "" : getString(R.string.native_desc),
                 Engines.NATIVE.equals(selection), () -> save(Engines.NATIVE), false);
         section(R.string.plugins);
         Set<String> seen = new HashSet<>();
@@ -186,45 +186,6 @@ public final class SettingsActivity extends Activity {
         } else if (seen.isEmpty()) {
             add(options, text(R.string.empty, 15, secondary), 8);
         }
-    }
-
-    private void notificationOption() {
-        Switch toggle = new Switch(this);
-        boolean available = asiSupported && prefs != null && asiScope && !Engines.NATIVE.equals(selection);
-        toggle.setText(R.string.notifications);
-        toggle.setTextColor(available ? primary : secondary);
-        toggle.setTextSize(16);
-        toggle.setTypeface(Typeface.DEFAULT_BOLD);
-        toggle.setSwitchPadding(dp(12));
-        toggle.setMinHeight(dp(48));
-        int[][] states = {{-android.R.attr.state_enabled}, {android.R.attr.state_checked}, {}};
-        toggle.setThumbTintList(new ColorStateList(states, new int[]{
-                (secondary & 0xffffff) | 0x99000000, accent, secondary}));
-        toggle.setTrackTintList(new ColorStateList(states, new int[]{
-                (secondary & 0xffffff) | 0x33000000, (accent & 0xffffff) | 0x66000000,
-                (secondary & 0xffffff) | 0x44000000}));
-        toggle.setChecked(available && notifications);
-        toggle.setEnabled(available && pending == null);
-        toggle.setOnCheckedChangeListener((button, next) -> {
-            boolean saved = false;
-            try {
-                saved = prefs != null && prefs.edit().putBoolean(Engines.NOTIFICATIONS, next).commit();
-            } catch (RuntimeException ignored) {
-                // Use the last confirmed state if the service disconnected.
-            }
-            if (saved) notifications = next;
-            else {
-                render();
-                Toast.makeText(this, R.string.write_error, Toast.LENGTH_LONG).show();
-            }
-        });
-        add(options, toggle, 14);
-        int hint = !asiSupported ? R.string.notification_unsupported
-                : checking ? R.string.connecting
-                : !asiScope ? R.string.notification_setup
-                : Engines.NATIVE.equals(selection) ? R.string.notification_native
-                : R.string.notification_detail;
-        add(options, text(hint, 14, secondary), 0);
     }
 
     private void load(ServiceInfo info, String id) {
