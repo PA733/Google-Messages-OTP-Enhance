@@ -68,6 +68,7 @@ python3 tools/hybrid_sign.py --verify
 - [1.1.0 的 ASI 识别适配与实测结果](docs/asi-extraction.md)、[Android 17 PCC/LSPlant 加载链](docs/asi-pcc.md)和[独立 ART 复核工具](tools/asi/README.md)
 - [1.1.0 签名与安装验证及 1.0.0 发行记录](docs/validation.md)
 - [Pixel 上的通知复制建议由谁决定](docs/asi-routing.md)
+- [Gboard 上的短信验证码从哪里来，为什么有复制按钮却没有填充建议](docs/gboard-autofill.md)
 - [ASI 与 1.0.0 模块的兼容性评估](docs/asi-module-review.md)
 - [Android System Intelligence 的初步对照及语言设置](docs/asi-check.md)
 - [八版本 DexKit 定位记录、复核脚本和归档出处](tools/compat/README.md)
