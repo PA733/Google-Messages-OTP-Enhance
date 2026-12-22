@@ -4,7 +4,12 @@
 
 面向 Android（LSPosed）用户的 Google 信息（Google Messages）验证码识别规则扩展模块，用于解决原生规则无法处理中文等其他语言的验证码短信的问题。
 
-![](docs/assets/screenshot-hypergryph.jpg) ![](docs/assets/screenshot-bochk.jpg)
+```html
+<p align="center">
+  <img src="./docs/assets/screenshot-hypergryph.jpg" width="48%">
+  <img src="./docs/assets/screenshot-bochk.jpg" width="48%">
+</p>
+```
 
 ## 目录
 
