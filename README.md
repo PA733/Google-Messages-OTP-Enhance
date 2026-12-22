@@ -4,12 +4,10 @@
 
 面向 Android（LSPosed）用户的 Google 信息（Google Messages）验证码识别规则扩展模块，用于解决原生规则无法处理中文等其他语言的验证码短信的问题。
 
-```html
 <p align="center">
-  <img src="./docs/assets/screenshot-hypergryph.jpg" width="48%">
-  <img src="./docs/assets/screenshot-bochk.jpg" width="48%">
+  <img src="./docs/assets/screenshot-hypergryph.jpg" width="48%" alt="鹰角网络短信通知中的验证码复制按钮">
+  <img src="./docs/assets/screenshot-bochk.jpg" width="48%" alt="中银香港短信通知中用于复制最新验证码的按钮">
 </p>
-```
 
 ## 目录
 
