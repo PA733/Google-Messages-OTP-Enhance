@@ -5,8 +5,8 @@
 An Android (LSPosed) module that extends Google Messages verification code (OTP) recognition rules to handle Chinese and other non-English OTP SMS messages that native rules miss.
 
 <p align="center">
-  <img src="./docs/assets/screenshot-bochk.jpg" width="48%" alt="BOCHK notification with a button to copy the latest verification code">
-  <img src="./docs/assets/screenshot-hypergryph.jpg" width="48%" alt="Hypergryph notification with a button to copy the verification code">
+  <img src="./docs/assets/screenshot-bochk.jpg" width="48%" align="top" alt="BOCHK notification with a button to copy the latest verification code">
+  <img src="./docs/assets/screenshot-hypergryph.jpg" width="48%" align="top" alt="Hypergryph notification with a button to copy the verification code">
 </p>
 
 ## Table of Contents
